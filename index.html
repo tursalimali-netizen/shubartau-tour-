@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Шұбартау — Киелі мекендерге 3D саяхат</title>
+
+  <!-- Leaflet CSS (Тегін карта) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  
+  <!-- Meshopt декодері (Tripo AI модельдерін кез келген браузерде ашу үшін) -->
+  <script>
+    self.ModelViewerElement = self.ModelViewerElement || {};
+    self.ModelViewerElement.meshoptDecoderLocation = 'https://cdn.jsdelivr.net/npm/meshoptimizer@0.20.0/meshopt_decoder.js';
+  </script>
+  <!-- Google Model-Viewer (3D модельдерге арналған) -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --accent: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body, html { height: 100%; width: 100%; overflow: hidden; background: var(--bg); color: var(--text); }
+
+    header {
+      position: absolute; top: 12px; left: 12px; right: 12px; z-index: 1000;
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px);
+      padding: 12px 16px; border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .header-title h1 { font-size: 16px; font-weight: 700; color: var(--primary); }
+    .header-title p { font-size: 12px; color: var(--muted); }
+
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: none; border-radius: 10px; padding: 8px 12px; font-size: 13px;
+      font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #172554; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #b45309; }
+    .btn-outline { background: #e2e8f0; color: var(--text); }
+
+    #map { height: 100%; width: 100%; z-index: 1; }
+
+    .character-marker {
+      font-size: 30px; text-align: center; line-height: 36px;
+      background: #fff; border: 3px solid var(--accent); border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3); transition: transform 0.2s;
+    }
+
+    .bottom-sheet {
+      position: absolute; bottom: 16px; left: 12px; right: 12px; z-index: 1000;
+      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .bottom-sheet::-webkit-scrollbar { display: none; }
+
+    .place-card {
+      min-width: 260px; background: var(--card); border-radius: 14px;
+      padding: 12px 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      border: 2px solid transparent; cursor: pointer; flex-shrink: 0;
+    }
+    .place-card.active { border-color: var(--primary); background: #eff6ff; }
+    .place-badge {
+      display: inline-block; background: var(--primary); color: #fff;
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-bottom: 6px;
+    }
+    .place-card h3 { font-size: 14px; margin-bottom: 4px; }
+    .place-card p { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .card-actions { display: flex; gap: 6px; }
+    .card-actions button { flex: 1; justify-content: center; font-size: 12px; padding: 6px 8px; }
+
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85);
+      z-index: 2000; display: none; flex-direction: column;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-header {
+      background: #fff; padding: 14px 18px; display: flex;
+      justify-content: space-between; align-items: center;
+    }
+    .modal-header h2 { font-size: 16px; color: var(--primary); }
+
+    .viewer-container {
+      position: relative; flex: 1; background: radial-gradient(circle, #e2e8f0 0%, #94a3b8 100%);
+    }
+    model-viewer { width: 100%; height: 100%; --poster-color: transparent; }
+
+    .guide-panel {
+      background: #fff; padding: 16px 20px; border-top-left-radius: 20px; border-top-right-radius: 20px;
+      max-height: 45vh; overflow-y: auto;
+    }
+    .guide-tabs { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 4px; }
+    .guide-tab {
+      background: #f1f5f9; color: var(--text); padding: 7px 14px;
+      border-radius: 20px; font-size: 12.5px; white-space: nowrap;
+    }
+    .guide-tab.active { background: var(--accent); color: #fff; }
+    .guide-content h4 { font-size: 15px; color: var(--primary); margin-bottom: 6px; }
+    .guide-content p { font-size: 13.5px; line-height: 1.55; color: #1e293b; margin-bottom: 8px; }
+    .poem-box {
+      background: #fffbeb; border-left: 3px solid var(--accent);
+      padding: 8px 12px; margin: 8px 0; font-style: italic;
+      font-size: 13px; line-height: 1.5; color: #78350f; border-radius: 0 8px 8px 0;
+    }
+
+    .toast {
+      position: fixed; top: 80px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 8px 16px; border-radius: 20px;
+      font-size: 13px; z-index: 1500; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      text-align: center; max-width: 90%;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-title">
+      <h1>Шұбартау — Бақанас 3D Гид</h1>
+      <p id="route-status">4 тарихи нысан • Виртуалды және GPS саяхат</p>
+    </div>
+    <div class="controls">
+      <button class="btn-accent" onclick="startVirtualWalk()">🚶 Виртуалды сапар</button>
+      <button class="btn-primary" onclick="locateUser()">📍 Менің GPS орным</button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast"></div>
+  <div id="map"></div>
+
+  <div class="bottom-sheet" id="cards-container"></div>
+
+  <div class="modal-overlay" id="modal-3d">
+    <div class="modal-header">
+      <h2 id="modal-title">Нысан атауы</h2>
+      <button class="btn-outline" onclick="close3DModal()">✕ Жабу</button>
+    </div>
+
+    <div class="viewer-container">
+      <model-viewer id="mv" src="" alt="3D модель" auto-rotate camera-controls shadow-intensity="1" ar>
+      </model-viewer>
+    </div>
+
+    <div class="guide-panel">
+      <div class="guide-tabs" id="guide-tabs"></div>
+      <div class="guide-content" id="guide-content"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    const places = [
+      {
+        id: 1,
+        name: "Жаманбала Садырбай мазары",
+        shortDesc: "1860–1870 жж. салынған қос шошақ күмбезді кесене",
+        lat: 47.479386,
+        lng: 79.034511,
+        model: "sadyrbai_mazar-v1.glb",
+        guides: [
+          {
+            title: "📜 Тарихы және «Біржан–Сара» айтысы",
+            html: `<p>Жаманбала мен Садырбайдың есімдері Әріп Тәңірбергенұлы нұсқасындағы <b>«Біржан мен Сара айтысында»</b> Найман ішіндегі ықпалды тұлғалар ретінде аталады (Әлбеков, 2013: 183):</p>
+                   <div class="poem-box">Садырбай, Жаманбала, Арқабайым,<br>Төлемген екі енені марқадайын,<br>Есілге, Едіреймен қамалған қу,<br>Көкмайса жерің бар ма Арқадайын.</div>
+                   <p>Олар XIX ғасырдың ортасында дүниеден озған соң, <b>Серікбай қажы 1860–1870 жылдары</b> арнайы кесене тұрғызған. Садырбай қайтыс болар алдында жерленетін орнын өзі көрсетіп кеткен.</p>`
+          },
+          {
+            title: "🧭 Орналасуы және кіру бағыты",
+            html: `<p>Маршрутымыз осы бірінші нүктеден басталады. Кесене Кіндікті төбесінен шамамен <b>2 км солтүстік-батысқа қарай, Бақанас өзенінің жағасында</b> орналасқан.</p>
+                   <p>Өзенге жақын салынғанымен, табиғи жер бедерінің ерекшелігіне байланысты айналасына су жиналмайды. Алдыңғы аласа қоршау қабырғасындағы ойық арқылы ішкі аулаға кіресіз. Келесі нысан — Кіндікті мешіті оңтүстік-шығыста 1,8 км жерде.</p>`
+          },
+          {
+            title: "🏛 3D Сәулеті және қасиетті қорым",
+            html: `<p>3D модельде айқын көрініп тұрғандай, мазар қатар тұрған <b>қос шошақ күмбезден</b> және кең қоршаудан тұрады.</p>
+                   <p>Қазіргі уақытта кесене маңы өңірдің дәстүрлі қорымына айналған — далалық бақылау нәтижесінде оның айналасында <b>жетпіске жуық жерлеу орны</b> анықталды.</p>`
+          }
+        ]
+      },
+      {
+        id: 2,
+        name: "Серікбай қажы ашқан Кіндікті мешіті",
+        shortDesc: "1870 жылы салынған өңірдегі исламдық білім ордасы",
+        lat: 47.464712,
+        lng: 79.043753,
+        model: "meshit_medresse.glb",
+        guides: [
+          {
+            title: "📜 Тарихы және Бұхарамен байланыс",
+            html: `<p>XIX ғасырдың екінші жартысында Серікбай қажы Семіз-Найман ішіндегі қоғамдық және діни-ағартушылық істердің басты ұйымдастырушысына айналды. <b>1870 жылы</b> өзінің Кіндікті қыстауында мешіт пен медресе салдырды.</p>
+                   <p>Медресеге дәстүрлі исламдық білім беру орталығы саналатын <b>Бұхарадан</b> қожа әулетінің өкілі, білікті мударис <b>Ғалиақпар Мұхаметжанұлын</b> арнайы шақыртты (Кәрібаев, 2013: 41). Жергілікті халық бұл нысанды <b>«Қажы мешіті»</b> немесе <b>«Кіндікті мешіті»</b> деп атайды.</p>`
+          },
+          {
+            title: "🧭 Кіреберіс және келесі бағыт",
+            html: `<p>Мешіт Кіндікті төбесінде орналасқан. Ғимаратқа шығыс беткейіндегі негізгі есік арқылы кіресіз, ал төргі қабырға оңтүстік-батысқа — Құбылаға бағытталған.</p>
+                   <p>Мешіттен оңтүстік-шығысқа қарай небәрі 215 метр төмен түссеңіз, 3-нүкте — Серікбай қажы әулетінің қорымына жетесіз.</p>`
+          },
+          {
+            title: "🏛 3D Мешіт-медресе сәулеті",
+            html: `<p>3D модельді айналдырып қараңыз: бұл нысан тек құлшылық орны ғана емес, шәкірттер тұрақты білім алған медресе кешені болғандықтан, бірнеше бөлмелі құрылымнан тұрады.</p>`
+          }
+        ]
+      },
+      {
+        id: 3,
+        name: "Серікбай қажы әулетіне қарасты қорым",
+        shortDesc: "XIX ғ. соңындағы әулеттік пантеон (20–30 жерлеу орны)",
+        lat: 47.463354,
+        lng: 79.045773,
+        model: "qorym-v1.glb",
+        guides: [
+          {
+            title: "📜 Серікбай қажының тарихи тұлғасы",
+            html: `<p>1898 жылы Ақшатаудағы Көшбике қонысында өткен Қоңыркөкше болысының сайлауы кезінде Абайға қарсы жасалған күш көрсету оқиғасынан кейін кінәлілерге билік айтып, құн кескен беделді билердің қатарында <b>Серікбай қажы</b> да болған.</p>
+                   <p>Ақын Уәйіс Абайды денесімен жауып қорғаса, Серікбай қажы дау-жанжалдың құқықтық тұрғыдан әділ шешілуіне тікелей қатысқан (Әлбеков, 2013: 183). Осы әділ билігіне қатысты Уәйіс ақынның мына өлең жолдары сақталған:</p>
+                   <div class="poem-box">«Абайдың қасына айттың әділ билік,<br>Қажеке, бір ісің жоқ бұған жетер...»</div>`
+          },
+          {
+            title: "🧭 Орналасуы және кіру тәртібі",
+            html: `<p>Қорым Серікбай қажы салдырған мешіт-медресе орналасқан <b>Кіндікті төбесінің оңтүстік беткейінде</b> орналасқан.</p>
+                   <p>Қорымға арнайы белгіленген кіреберіс тұсынан әдеп сақтап кіру керек. Осы жерден оңтүстік-шығысқа қарай 1,45 км жүргенде маршруттың соңғы нүктесі — Бақанастағы алғашқы жаңашыл мектепке жетесіз.</p>`
+          },
+          {
+            title: "🏛 3D Құрылымы мен пантеон",
+            html: `<p>Далалық зерттеу барысында қорым аумағында Серікбай қажы әулетіне жататын шамамен <b>20–30 жерлеу орны</b> тіркелді. 3D модельден көрініп тұрғандай, қорым бірнеше бөліктен тұратын төртбұрышты қабырғалармен қоршалып, әулеттік пантеон қызметін атқарған.</p>`
+          }
+        ]
+      },
+      {
+        id: 4,
+        name: "Бақанастағы алғашқы жаңашыл мектеп",
+        shortDesc: "1920 жылы ашылған өңірдегі алғашқы білім ордасы",
+        lat: 47.451535,
+        lng: 79.053514,
+        model: "mektepp-v1.glb",
+        guides: [
+          {
+            title: "📜 Тарихы мен негізін қалаушылар",
+            html: `<p>Бұл мектептің негізін <b>1920 жылы</b> қазақтың ерте оянған ұлдары білім алған әйгілі <b>«Ғалия» медресесінің түлегі</b>, Алаш мектебінің мұғалімі <b>Әбілғазы Иманбеков</b> пен жергілікті мұғалімдер <b>Нұрмади Жиылысов</b> және <b>Шериаздан Сәметов</b> ашқан.</p>
+                   <p>Бұл білім ордасында Бақанас өңірінің мақтаныштары — <b>Сәкен Нұғыманов</b> пен белгілі тарихшы-ғалым <b>Тілеуқажы Шойынбаев</b> білім алған.</p>`
+          },
+          {
+            title: "🧭 Бағыт-бағдар және кіреберіс",
+            html: `<p>Бақанас өзенінің жағалауындағы орталық жолдан оңтүстік-шығыс беткейге қарай бұрыласыз. Негізгі кіреберіс ғимараттың алдыңғы қасбетінен басталады.</p>
+                   <p>Бұл — оқушылар саяхатын қорытындылайтын 4-нүкте. XIX ғасырдағы рухани-діни орталықтан XX ғасыр басындағы Алаш зиялылары ашқан жаңашыл білім ордасына дейінгі сабақтастықты осы жерден көреміз.</p>`
+          },
+          {
+            title: "🏛 3D Сәулет ерекшелігі",
+            html: `<p>3D модельді саусақпен айналдырып қараңыз: ескі мектеп іргетасы табиғи тастан қаланып, қабырғалары жергілікті тәсілмен тұрғызылған. Терезе ойықтары сынып бөлмелеріне күн сәулесі молынан түсетіндей етіп орналастырылған.</p>`
+          }
+        ]
+      }
+    ];
+
+    const map = L.map('map', { zoomControl: false }).setView([47.464712, 79.043753], 14);
+
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Esri Satellite'
+    }).addTo(map);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      opacity: 0.35,
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    const cardsContainer = document.getElementById('cards-container');
+    const routeCoords = places.map(p => [p.lat, p.lng]);
+
+    const routeLine = L.polyline(routeCoords, {
+      color: '#f59e0b', weight: 5, opacity: 0.9, dashArray: '10, 8'
+    }).addTo(map);
+
+    places.forEach((place, index) => {
+      const markerHtml = `<div style="background:#1e3a8a;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.4);">${place.id}</div>`;
+      const icon = L.divIcon({ html: markerHtml, className: '', iconSize: [30, 30], iconAnchor: [15, 15] });
+
+      const marker = L.marker([place.lat, place.lng], { icon }).addTo(map);
+      marker.bindPopup(`<b>${place.id}. ${place.name}</b><br><button onclick="open3DModal(${index})" style="margin-top:6px;background:#d97706;color:#fff;border:none;padding:5px 10px;border-radius:6px;cursor:pointer;">🏛 3D Нұсқаулықты ашу</button>`);
+
+      const card = document.createElement('div');
+      card.className = 'place-card';
+      card.id = `card-${index}`;
+      card.innerHTML = `
+        <span class="place-badge">${place.id}-нүкте</span>
+        <h3>${place.name}</h3>
+        <p>${place.shortDesc}</p>
+        <div class="card-actions">
+          <button class="btn-outline" onclick="focusPlace(${index})">🗺 Картадан</button>
+          <button class="btn-accent" onclick="open3DModal(${index})">🏛 3D Гид</button>
+          <button class="btn-primary" onclick="buildRouteTo(${index})">🧭 Бағыт</button>
+        </div>
+      `;
+      cardsContainer.appendChild(card);
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 3500);
+    }
+
+    function focusPlace(index) {
+      const p = places[index];
+      map.flyTo([p.lat, p.lng], 16, { duration: 1.2 });
+      document.querySelectorAll('.place-card').forEach(c => c.classList.remove('active'));
+      document.getElementById(`card-${index}`).classList.add('active');
+    }
+
+    const charIcon = L.divIcon({
+      html: `<div class="character-marker">🧑‍🎓</div>`,
+      className: '', iconSize: [40, 40], iconAnchor: [20, 20]
+    });
+    let charMarker = L.marker(routeCoords[0], { icon: charIcon, zIndexOffset: 1000 }).addTo(map);
+    let walkInterval = null;
+
+    function startVirtualWalk() {
+      if (walkInterval) clearInterval(walkInterval);
+      showToast("🚶 Жас зерттеуші Бақанас маршрутымен сапарға шықты!");
+
+      let segment = 0;
+      let step = 0;
+      const stepsPerSegment = 60;
+
+      focusPlace(0);
+
+      walkInterval = setInterval(() => {
+        if (segment >= routeCoords.length - 1) {
+          clearInterval(walkInterval);
+          showToast("🎉 Барлық 4 тарихи нысанға саяхат аяқталды!");
+          open3DModal(routeCoords.length - 1);
+          return;
+        }
+
+        const start = routeCoords[segment];
+        const end = routeCoords[segment + 1];
+        const t = step / stepsPerSegment;
+
+        const lat = start[0] + (end[0] - start[0]) * t;
+        const lng = start[1] + (end[1] - start[1]) * t;
+
+        charMarker.setLatLng([lat, lng]);
+        map.panTo([lat, lng], { animate: false });
+
+        step++;
+        if (step > stepsPerSegment) {
+          step = 0;
+          segment++;
+          focusPlace(segment);
+          showToast(`📍 Жеттік: ${places[segment].name}`);
+        }
+      }, 60);
+    }
+
+    let userMarker = null;
+    let navLine = null;
+    let userCoords = null;
+
+    function locateUser() {
+      if (!navigator.geolocation) {
+        showToast("Браузер GPS-ті қолдамайды");
+        return;
+      }
+      showToast("📡 Сіздің нақты орныңыз анықталуда...");
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userCoords = [pos.coords.latitude, pos.coords.longitude];
+          if (userMarker) map.removeLayer(userMarker);
+          userMarker = L.circleMarker(userCoords, {
+            radius: 9, fillColor: "#2563eb", color: "#fff", weight: 3, fillOpacity: 1
+          }).addTo(map).bindPopup("Сіз осындасыз").openPopup();
+
+          map.flyTo(userCoords, 15);
+          showToast("✅ GPS орныңыз анықталды! Енді нысаннан «Бағыт» түймесін басыңыз.");
+        },
+        () => {
+          showToast("⚠️ GPS қосылмаған. Телефонда геолокацияға рұқсат беріңіз.");
+        },
+        { enableHighAccuracy: true }
+      );
+    }
+
+    async function buildRouteTo(index) {
+      const target = places[index];
+      if (!userCoords) {
+        showToast("Алдымен «Менің GPS орным» батырмасын басыңыз, әзірге 1-нүктеден бағыт сызылды.");
+        userCoords = [places[0].lat, places[0].lng];
+      }
+
+      const url = `https://router.project-osrm.org/route/v1/driving/${userCoords[1]},${userCoords[0]};${target.lng},${target.lat}?overview=full&geometries=geojson`;
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.routes && data.routes.length > 0) {
+          const route = data.routes[0];
+          const coords = route.geometry.coordinates.map(c => [c[1], c[0]]);
+          if (navLine) map.removeLayer(navLine);
+
+          navLine = L.polyline(coords, { color: '#2563eb', weight: 6 }).addTo(map);
+          map.fitBounds(navLine.getBounds(), { padding: [60, 60] });
+
+          const distKm = (route.distance / 1000).toFixed(2);
+          const mins = Math.ceil(route.duration / 60);
+          document.getElementById('route-status').textContent = `Бағыт: ${target.name} • ${distKm} км (~${mins} мин)`;
+          showToast(`🧭 Бағыт сызылды: ${distKm} км`);
+        }
+      } catch (e) {
+        showToast("Интернет байланысын тексеріңіз");
+      }
+    }
+
+    function open3DModal(index) {
+      const place = places[index];
+      document.getElementById('modal-title').textContent = `${place.id}. ${place.name}`;
+      const mv = document.getElementById('mv');
+      mv.src = place.model;
+
+      const tabsEl = document.getElementById('guide-tabs');
+      const contentEl = document.getElementById('guide-content');
+      tabsEl.innerHTML = '';
+
+      place.guides.forEach((g, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `guide-tab ${idx === 0 ? 'active' : ''}`;
+        btn.textContent = g.title;
+        btn.onclick = () => {
+          document.querySelectorAll('.guide-tab').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          contentEl.innerHTML = `<h4>${g.title}</h4>${g.html}`;
+        };
+        tabsEl.appendChild(btn);
+      });
+
+      contentEl.innerHTML = `<h4>${place.guides[0].title}</h4>${place.guides[0].html}`;
+      document.getElementById('modal-3d').classList.add('open');
+    }
+
+    function close3DModal() {
+      document.getElementById('modal-3d').classList.remove('open');
+    }
+
+    map.fitBounds(routeLine.getBounds(), { padding: [70, 70] });
+  </script>
+</body>
+</html>
