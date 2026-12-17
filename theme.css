@@ -75,124 +75,124 @@ header {
 .toast { top: 74px; }
 
 @media (max-width: 759px) {
-  /* Төменгі негізгі панель + автор/әзірлеуші жолы бірге */
+  /* Төменгі навигация жолағы: 3 батырма бір қатарда */
   .controls #nav {
     position: fixed;
     left: 0; right: 0; bottom: 0;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 6px;
-    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
     background: var(--ink);
-    border-top: 2px solid #c9a462;
+    border-top: 1.5px solid #c9a462;
   }
 
-  /* 3 батырма: жеке-жеке жіңішке, нәзік сопақша жиек */
-  #nav > button {
+  /* Әр батырма — бір қатарда, жіңішке нәзік алтын сопақша (овал) жиекпен */
+  #nav button {
     display: flex;
-    flex-direction: row;
     align-items: center;
     justify-content: center;
     width: 100%;
-    min-height: 36px;
-    padding: 5px 12px;
-    font-size: 11.5px;
-    line-height: 1.2;
-    border-radius: 999px !important;
-    border: 1px solid rgba(201, 164, 98, 0.55) !important;
-    background: rgba(255, 255, 255, 0.03) !important;
-  }
-  #nav > button:active {
-    background: rgba(201, 164, 98, 0.18) !important;
-    border-color: #d9b36c !important;
-  }
-
-  /* Батырмаларды 3 бағанға қатар қою */
-  #nav {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-areas:
-      "b1 b2 b3"
-      "cr cr cr";
-    column-gap: 6px;
-    row-gap: 7px;
-  }
-  #nav > button:nth-child(1) { grid-area: b1; }
-  #nav > button:nth-child(2) { grid-area: b2; }
-  #nav > button:nth-child(3) { grid-area: b3; }
-
-  /* Автор мен әзірлеуші — батырмалардың астында өте жинақы қатар */
-  #nav .credits-box {
-    grid-area: cr;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    min-width: 0;
-    width: 100%;
-    padding: 4px 6px 0;
-    margin: 0;
-    background: transparent !important;
-    border: 0 !important;
-    border-top: 1px solid rgba(201, 164, 98, 0.25) !important;
-    border-radius: 0 !important;
-  }
-  #nav .credit-person {
-    flex: 1;
-    min-width: 0;
-    padding: 2px 4px;
-    gap: 6px;
-    color: #f3ecdc;
-  }
-  #nav .credit-avatar {
-    width: 24px;
-    height: 24px;
-    border-width: 1px;
-  }
-  #nav .credit-role,
-  #nav .credits-note {
-    display: none;
-  }
-  #nav .credit-name {
-    font-size: 10px;
+    min-height: 34px;
+    padding: 4px 8px;
+    font-size: 10.5px;
+    line-height: 1.15;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    border-radius: 999px !important;
+    border: 1px solid rgba(217, 179, 108, 0.75) !important;
+    background: rgba(217, 179, 108, 0.06) !important;
+    color: #f3ecdc !important;
   }
-  #nav .credit-ig {
-    font-size: 9.5px;
-    color: var(--sand);
-    margin-top: 0;
+  #nav button:active {
+    background: rgba(217, 179, 108, 0.22) !important;
+    border-color: #e6c27a !important;
   }
 
-  #map { top: 64px; bottom: 86px; }
+  /* Карта толық ашық, төменгі панель 48px биіктікте */
+  #map { top: 64px; bottom: 50px; }
 
-  /* Нысан карточкалары — өзіне сай аласа әрі сүйкімді */
+  /* Нысан карточкалары мен авторлар блогы: бастапқыда тек нәзік шеті көрінеді, төмен тартқанда/жылжытқанда толық ашылады */
   .bottom-sheet {
-    align-items: flex-end;
-    bottom: calc(94px + env(safe-area-inset-bottom));
-    background-image: none;
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(52px + env(safe-area-inset-bottom));
+    max-height: 30px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 0;
+    background: transparent !important;
+    background-image: none !important;
     scroll-snap-type: x mandatory;
-    padding-bottom: 4px;
+    transition: max-height 0.25s ease, bottom 0.25s ease;
   }
+  .bottom-sheet:hover,
+  .bottom-sheet:focus-within,
+  .bottom-sheet.expanded {
+    max-height: 220px;
+    overflow-y: auto;
+    padding-bottom: 6px;
+  }
+
   .place-card {
-    min-width: 235px;
-    padding: 9px 11px;
-    border-top-width: 3px;
-    border-radius: 12px;
+    min-width: 225px;
+    padding: 8px 11px;
+    border-top-width: 2.5px;
+    border-radius: 14px;
     scroll-snap-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.22);
   }
   .place-card p { display: none; }
   .place-card h3 {
-    font-size: 13.5px;
+    font-size: 13px;
     margin-bottom: 6px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .place-badge { font-size: 10.5px; margin-bottom: 2px; }
-  .card-actions button { min-height: 32px; padding: 4px 7px; font-size: 11px; }
+  .place-badge { font-size: 10px; margin-bottom: 2px; }
+  .card-actions button { min-height: 30px; padding: 3px 7px; font-size: 11px; border-radius: 999px; }
+
+  /* Автор мен әзірлеуші: екі карточка да нәзік алтын жиекпен, аттары толық көрінеді */
+  .credits-box {
+    min-width: 268px;
+    max-width: 285px;
+    padding: 8px 10px;
+    gap: 6px;
+    border-radius: 14px;
+    border: 1px solid rgba(217, 179, 108, 0.75);
+    border-top: 2px solid #d9b36c;
+    scroll-snap-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+  }
+  .credit-person {
+    padding: 4px 7px;
+    gap: 7px;
+    border-radius: 10px;
+    border: 1px solid rgba(217, 179, 108, 0.55);
+    background: rgba(217, 179, 108, 0.04);
+  }
+  .credit-avatar {
+    width: 28px;
+    height: 28px;
+    border-width: 1.5px;
+    border-color: #d9b36c;
+  }
+  .credit-role { font-size: 9px; letter-spacing: 0.3px; }
+  .credit-name {
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+  .credit-ig { font-size: 10px; margin-top: 1px; }
+  .credits-note {
+    display: block;
+    font-size: 9.5px;
+    line-height: 1.35;
+    padding-top: 5px;
+    white-space: normal;
+  }
 
   .modal-header { padding: 8px 10px; gap: 6px; }
   .modal-header h2 { width: 100%; font-size: 14px; }

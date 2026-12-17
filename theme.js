@@ -18,24 +18,26 @@
 
   controls.append(nav, document.getElementById('audio-toggle'), menu, tools);
 
-  const placeCredits = () => {
-    const credits = document.querySelector('.credits-box');
-    const sheet = document.getElementById('cards-container');
-    if (!credits || !sheet) return;
-    if (window.innerWidth <= 759) {
-      if (credits.parentElement !== nav) nav.appendChild(credits);
-    } else {
-      if (credits.parentElement !== sheet) sheet.appendChild(credits);
-    }
-  };
-  placeCredits();
-  window.addEventListener('resize', placeCredits);
-
   menu.onclick = () => tools.classList.toggle('open');
   document.addEventListener('click', e => {
     if (e.target.closest('.lang-switch')) label();
     if (!e.target.closest('#menu-btn, #tools')) tools.classList.remove('open');
   });
+
+  // Телефонда карточкаларды төмен тартқанда/басқанда толық ашу
+  const sheet = document.getElementById('cards-container');
+  let touchStartY = 0;
+  if (sheet) {
+    sheet.addEventListener('touchstart', e => {
+      if (window.innerWidth <= 759) touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    sheet.addEventListener('touchmove', e => {
+      if (window.innerWidth > 759) return;
+      const dy = e.touches[0].clientY - touchStartY;
+      if (dy > 14) sheet.classList.add('expanded');
+      else if (dy < -14) sheet.classList.remove('expanded');
+    }, { passive: true });
+  }
 
   map.invalidateSize();
   map.fitBounds(routeLine.getBounds(), { padding: [50, 50] });
