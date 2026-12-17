@@ -17,46 +17,67 @@
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
 
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:ital,wght@0,500;0,700;1,400&display=swap');
+
     :root {
-      --primary: #1e3a8a;
-      --accent: #d97706;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
+      --primary: #2f5d58;
+      --accent: #9a6b32;
+      --bg: #e8e6e0;
+      --card: #faf9f5;
+      --text: #232a2c;
+      --muted: #5d6667;
+      --ink: #232a2c;
+      --sand: #d8c9a8;
+      --topo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' fill='none' stroke='%23d8c9a8' stroke-opacity='.13'%3E%3Cpath d='M0 30C60 0 100 70 160 40s60-10 80-10M0 70c50-30 110 50 160 10s60 0 80-10M0 120c70-40 90 30 150 0s70-10 90 0'/%3E%3C/svg%3E");
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans', system-ui, sans-serif; }
+    h1, h2, h3, h4, .header-title h1 { font-family: 'Noto Serif', Georgia, serif; }
     body, html { height: 100%; width: 100%; overflow: hidden; background: var(--bg); color: var(--text); }
 
     header {
-      position: absolute; top: 12px; left: 12px; right: 12px; z-index: 1000;
-      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px);
-      padding: 12px 16px; border-radius: 16px;
+      position: absolute; top: 0; left: 0; right: 0; z-index: 1000;
+      background: var(--ink) var(--topo);
+      border-bottom: 3px solid var(--accent);
+      padding: 12px 20px; border-radius: 0;
       box-shadow: 0 4px 20px rgba(0,0,0,0.12);
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
-    .header-title h1 { font-size: 16px; font-weight: 700; color: var(--primary); }
-    .header-title p { font-size: 12px; color: var(--muted); }
+    .header-title h1 { font-size: 19px; font-weight: 700; color: #f3ecdc; }
+    .header-title p { font-size: 12px; color: var(--sand); }
 
     .controls { display: flex; gap: 8px; flex-wrap: wrap; }
     button {
-      border: none; border-radius: 10px; padding: 8px 12px; font-size: 13px;
+      border: none; border-radius: 6px; padding: 8px 12px; font-size: 13px; min-height: 36px;
       font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px;
     }
+    button:focus-visible { outline: 3px solid #c9973f; outline-offset: 2px; }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: #172554; }
+    .btn-primary:hover { background: #234743; }
     .btn-accent { background: var(--accent); color: #fff; }
-    .btn-accent:hover { background: #b45309; }
-    .btn-outline { background: #e2e8f0; color: var(--text); }
+    .btn-accent:hover { background: #7d5526; }
+    .btn-outline { background: transparent; border: 1px solid #b9b2a1; color: var(--text); }
 
-    #map { height: 100%; width: 100%; z-index: 1; }
+    #map { position: absolute; inset: 76px 0 0 0; height: auto; width: auto; z-index: 1; }
 
     .character-marker {
-      font-size: 30px; text-align: center; line-height: 36px;
-      background: #fff; border: 3px solid var(--accent); border-radius: 50%;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3); transition: transform 0.2s;
+      font-size: 0; width: 22px; height: 22px; margin: 9px;
+      background: #c9973f; border: 4px solid #fff; border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      animation: pulse 2s infinite;
     }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 #c9973fcc; }
+      100% { box-shadow: 0 0 0 18px #c9973f00; }
+    }
+
+    .leaflet-marker-icon > div:not(.character-marker) {
+      background: var(--ink) !important;
+      border-color: var(--sand) !important;
+      font-family: 'Noto Serif', serif;
+    }
+    .leaflet-popup-content-wrapper { border-radius: 8px; background: var(--card); }
+    .leaflet-popup-content button { background: var(--accent) !important; }
 
     .bottom-sheet {
       position: absolute; bottom: 16px; left: 12px; right: 12px; z-index: 1000;
@@ -66,60 +87,131 @@
     .bottom-sheet::-webkit-scrollbar { display: none; }
 
     .place-card {
-      min-width: 260px; background: var(--card); border-radius: 14px;
-      padding: 12px 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);
-      border: 2px solid transparent; cursor: pointer; flex-shrink: 0;
+      min-width: 272px; background: var(--card); border-radius: 8px;
+      padding: 12px 14px; box-shadow: 0 8px 24px #1a201f33;
+      border: 1px solid #c9c2b0; border-top: 4px solid var(--sand);
+      cursor: pointer; flex-shrink: 0;
     }
-    .place-card.active { border-color: var(--primary); background: #eff6ff; }
+    .place-card.active { border-color: var(--accent); background: #fffdf6; }
+    .place-card.visited { border-top-color: var(--primary); }
     .place-badge {
-      display: inline-block; background: var(--primary); color: #fff;
-      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-bottom: 6px;
+      display: inline-block; background: none; color: var(--accent);
+      font-size: 12px; font-weight: 700; padding: 0; margin-bottom: 6px;
     }
-    .place-card h3 { font-size: 14px; margin-bottom: 4px; }
+    .place-card h3 { font-size: 15px; line-height: 1.4; margin-bottom: 4px; }
     .place-card p { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
     .card-actions { display: flex; gap: 6px; }
-    .card-actions button { flex: 1; justify-content: center; font-size: 12px; padding: 6px 8px; }
+    .card-actions button { flex: 1; justify-content: center; font-size: 12px; padding: 6px; }
 
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85);
-      z-index: 2000; display: none; flex-direction: column;
+      position: fixed; inset: 0; background: var(--card);
+      z-index: 2000; display: none;
     }
-    .modal-overlay.open { display: flex; }
+    .modal-overlay.open {
+      display: grid;
+      grid-template: auto minmax(0, 1fr) minmax(0, 45%) / minmax(0, 1fr);
+    }
 
     .modal-header {
-      background: #fff; padding: 14px 18px; display: flex;
-      justify-content: space-between; align-items: center;
+      background: var(--ink) var(--topo); border-bottom: 3px solid var(--accent);
+      padding: 12px 18px; display: flex;
+      justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
-    .modal-header h2 { font-size: 16px; color: var(--primary); }
+    .modal-header h2 { font-size: 18px; color: #f3ecdc; }
+    .modal-header .btn-outline { color: #f3ecdc; border-color: #b9b2a1; }
+
+    .view-switch {
+      display: flex; gap: 6px; background: #ffffff1a; padding: 4px; border-radius: 8px;
+    }
+    .view-switch button {
+      padding: 6px 14px; border-radius: 6px; font-size: 12.5px;
+      background: transparent; color: var(--sand);
+    }
+    .view-switch button.active {
+      background: var(--accent); color: #fff; box-shadow: none;
+    }
 
     .viewer-container {
-      position: relative; flex: 1; background: radial-gradient(circle, #e2e8f0 0%, #94a3b8 100%);
+      position: relative; flex: 1; min-height: 0;
+      background: radial-gradient(circle at 50% 40%, #f1ede3, #b8b2a3);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
     model-viewer { width: 100%; height: 100%; --poster-color: transparent; }
 
+    #photo-view {
+      display: none; width: 100%; height: 100%;
+      align-items: center; justify-content: center; padding: 16px;
+      background: var(--ink);
+    }
+    #photo-view img {
+      max-width: 100%; max-height: 100%;
+      object-fit: contain; border-radius: 8px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    }
+
     .guide-panel {
-      background: #fff; padding: 16px 20px; border-top-left-radius: 20px; border-top-right-radius: 20px;
-      max-height: 45vh; overflow-y: auto;
+      background: var(--card); padding: 20px; border-radius: 0;
+      max-height: none; overflow-y: auto;
     }
     .guide-tabs { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 4px; }
     .guide-tab {
-      background: #f1f5f9; color: var(--text); padding: 7px 14px;
-      border-radius: 20px; font-size: 12.5px; white-space: nowrap;
+      background: none; color: var(--muted); padding: 7px 14px;
+      border-radius: 0; border-bottom: 3px solid transparent;
+      font-size: 12.5px; white-space: nowrap;
     }
-    .guide-tab.active { background: var(--accent); color: #fff; }
-    .guide-content h4 { font-size: 15px; color: var(--primary); margin-bottom: 6px; }
-    .guide-content p { font-size: 13.5px; line-height: 1.55; color: #1e293b; margin-bottom: 8px; }
+    .guide-tab.active { background: none; color: var(--text); border-color: var(--accent); }
+    .guide-content { max-width: 68ch; }
+    .guide-content h4 { font-size: 19px; color: var(--text); margin-bottom: 10px; }
+    .guide-content p { font-size: 15px; line-height: 1.7; color: #1e293b; margin-bottom: 8px; }
     .poem-box {
-      background: #fffbeb; border-left: 3px solid var(--accent);
-      padding: 8px 12px; margin: 8px 0; font-style: italic;
-      font-size: 13px; line-height: 1.5; color: #78350f; border-radius: 0 8px 8px 0;
+      font-family: 'Noto Serif', serif;
+      background: #f0e9d8; border-left: 3px solid var(--accent);
+      padding: 12px 16px; margin: 10px 0; font-style: italic;
+      font-size: 14.5px; line-height: 1.6; color: #4d3a1d; border-radius: 0 8px 8px 0;
     }
+    .next-btn { margin-top: 12px; }
 
     .toast {
-      position: fixed; top: 80px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #fff; padding: 8px 16px; border-radius: 20px;
+      position: fixed; top: 92px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: #fff; border: 1px solid var(--accent);
+      padding: 8px 16px; border-radius: 6px;
       font-size: 13px; z-index: 1500; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
       text-align: center; max-width: 90%;
+    }
+
+    .intro {
+      position: fixed; inset: 0; z-index: 3000;
+      background: var(--ink) var(--topo); color: #f3ecdc;
+      display: flex; align-items: center; padding: 8vw; overflow: auto;
+    }
+    .intro div { max-width: 620px; margin: auto 0; }
+    .intro h2 { font-size: clamp(30px, 6vw, 58px); line-height: 1.2; margin-bottom: 18px; }
+    .intro p { color: var(--sand); line-height: 1.7; margin-bottom: 28px; }
+    .intro button { margin: 0 8px 8px 0; padding: 12px 20px; }
+    .intro .btn-outline { color: #f3ecdc; }
+
+    @media (max-width: 759px) {
+      header { padding: 10px 12px; }
+      .controls { width: 100%; }
+      .controls button { flex: 1; justify-content: center; }
+      #map { top: 118px; }
+      .toast { top: 128px; width: 90%; }
+    }
+    @media (min-width: 760px) {
+      #map { left: 340px; }
+      .bottom-sheet {
+        top: 76px; bottom: 0; left: 0; right: auto; width: 340px;
+        flex-direction: column; overflow-y: auto; overflow-x: hidden;
+        padding: 14px; background: var(--bg);
+      }
+      .place-card { min-width: 0; box-shadow: none; }
+    }
+    @media (min-width: 960px) {
+      .modal-overlay.open { grid-template: auto minmax(0, 1fr) / minmax(0, 3fr) minmax(360px, 2fr); }
+      .modal-header { grid-column: 1 / -1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
@@ -128,7 +220,7 @@
   <header>
     <div class="header-title">
       <h1>Шұбартау — Бақанас 3D Гид</h1>
-      <p id="route-status">4 тарихи нысан • Виртуалды және GPS саяхат</p>
+      <p id="route-status">4 тарихи нысан. Зерттелгені: 0</p>
     </div>
     <div class="controls">
       <button class="btn-accent" onclick="startVirtualWalk()">🚶 Виртуалды сапар</button>
@@ -144,12 +236,19 @@
   <div class="modal-overlay" id="modal-3d">
     <div class="modal-header">
       <h2 id="modal-title">Нысан атауы</h2>
+      <div class="view-switch">
+        <button id="btn-view-3d" class="active" onclick="switchView('3d')">🏛 3D Модель</button>
+        <button id="btn-view-photo" onclick="switchView('photo')">📸 Нақты фото</button>
+      </div>
       <button class="btn-outline" onclick="close3DModal()">✕ Жабу</button>
     </div>
 
     <div class="viewer-container">
       <model-viewer id="mv" src="" alt="3D модель" auto-rotate camera-controls shadow-intensity="1" ar>
       </model-viewer>
+      <div id="photo-view">
+        <img id="modal-photo" src="" alt="Тарихи нысанның нақты фотосуреті" />
+      </div>
     </div>
 
     <div class="guide-panel">
@@ -169,6 +268,7 @@
         lat: 47.479386,
         lng: 79.034511,
         model: "sadyrbai_mazar-v1.glb",
+        photo: "sadyrbai.JPG",
         guides: [
           {
             title: "📜 Тарихы және «Біржан–Сара» айтысы",
@@ -195,6 +295,7 @@
         lat: 47.464712,
         lng: 79.043753,
         model: "meshit_medresse.glb",
+        photo: "meshit.JPG",
         guides: [
           {
             title: "📜 Тарихы және Бұхарамен байланыс",
@@ -219,6 +320,7 @@
         lat: 47.463354,
         lng: 79.045773,
         model: "qorym-v1.glb",
+        photo: "qorym.JPG",
         guides: [
           {
             title: "📜 Серікбай қажының тарихи тұлғасы",
@@ -244,6 +346,7 @@
         lat: 47.451535,
         lng: 79.053514,
         model: "mektepp-v1.glb",
+        photo: "mektep.JPG",
         guides: [
           {
             title: "📜 Тарихы мен негізін қалаушылар",
@@ -327,7 +430,7 @@
 
     function startVirtualWalk() {
       if (walkInterval) clearInterval(walkInterval);
-      showToast("🚶 Жас зерттеуші Бақанас маршрутымен сапарға шықты!");
+      showToast("Жас зерттеуші Бақанас маршрутымен сапарға шықты!");
 
       let segment = 0;
       let step = 0;
@@ -338,7 +441,7 @@
       walkInterval = setInterval(() => {
         if (segment >= routeCoords.length - 1) {
           clearInterval(walkInterval);
-          showToast("🎉 Барлық 4 тарихи нысанға саяхат аяқталды!");
+          showToast("Барлық 4 тарихи нысанға саяхат аяқталды!");
           open3DModal(routeCoords.length - 1);
           return;
         }
@@ -358,7 +461,7 @@
           step = 0;
           segment++;
           focusPlace(segment);
-          showToast(`📍 Жеттік: ${places[segment].name}`);
+          showToast(`Жеттік: ${places[segment].name}`);
         }
       }, 60);
     }
@@ -372,7 +475,7 @@
         showToast("Браузер GPS-ті қолдамайды");
         return;
       }
-      showToast("📡 Сіздің нақты орныңыз анықталуда...");
+      showToast("Сіздің нақты орныңыз анықталуда...");
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           userCoords = [pos.coords.latitude, pos.coords.longitude];
@@ -382,10 +485,10 @@
           }).addTo(map).bindPopup("Сіз осындасыз").openPopup();
 
           map.flyTo(userCoords, 15);
-          showToast("✅ GPS орныңыз анықталды! Енді нысаннан «Бағыт» түймесін басыңыз.");
+          showToast("GPS орныңыз анықталды! Енді нысаннан «Бағыт» түймесін басыңыз.");
         },
         () => {
-          showToast("⚠️ GPS қосылмаған. Телефонда геолокацияға рұқсат беріңіз.");
+          showToast("GPS қосылмаған. Телефонда геолокацияға рұқсат беріңіз.");
         },
         { enableHighAccuracy: true }
       );
@@ -413,18 +516,43 @@
           const distKm = (route.distance / 1000).toFixed(2);
           const mins = Math.ceil(route.duration / 60);
           document.getElementById('route-status').textContent = `Бағыт: ${target.name} • ${distKm} км (~${mins} мин)`;
-          showToast(`🧭 Бағыт сызылды: ${distKm} км`);
+          showToast(`Бағыт сызылды: ${distKm} км`);
         }
       } catch (e) {
         showToast("Интернет байланысын тексеріңіз");
       }
     }
 
+    function switchView(mode) {
+      const mv = document.getElementById('mv');
+      const photoView = document.getElementById('photo-view');
+      const btn3d = document.getElementById('btn-view-3d');
+      const btnPhoto = document.getElementById('btn-view-photo');
+
+      if (mode === '3d') {
+        mv.style.display = 'block';
+        photoView.style.display = 'none';
+        btn3d.classList.add('active');
+        btnPhoto.classList.remove('active');
+      } else {
+        mv.style.display = 'none';
+        photoView.style.display = 'flex';
+        btnPhoto.classList.add('active');
+        btn3d.classList.remove('active');
+      }
+    }
+
     function open3DModal(index) {
       const place = places[index];
       document.getElementById('modal-title').textContent = `${place.id}. ${place.name}`;
+      
       const mv = document.getElementById('mv');
       mv.src = place.model;
+
+      const photoImg = document.getElementById('modal-photo');
+      photoImg.src = place.photo;
+
+      switchView('3d');
 
       const tabsEl = document.getElementById('guide-tabs');
       const contentEl = document.getElementById('guide-content');
@@ -451,6 +579,72 @@
     }
 
     map.fitBounds(routeLine.getBounds(), { padding: [70, 70] });
+
+    // Claude жасаған кәсіби дизайн және экспедиция логикасы
+    (() => {
+      const plain = s => s.replace(/^[^\p{L}\p{N}]+/u, '');
+      const visited = new Set();
+      const status = document.getElementById('route-status');
+      status.textContent = '4 тарихи нысан. Зерттелгені: 0';
+      document.querySelector('meta[name=viewport]').content = 'width=device-width, initial-scale=1';
+      document.querySelectorAll('.controls button, .view-switch button, .card-actions button, .modal-header .btn-outline')
+        .forEach(b => b.textContent = plain(b.textContent));
+
+      let timer;
+      window.showToast = msg => {
+        const t = document.getElementById('toast');
+        t.textContent = plain(msg);
+        t.style.display = 'block';
+        clearTimeout(timer);
+        timer = setTimeout(() => t.style.display = 'none', 3500);
+      };
+
+      const openOriginal = window.open3DModal;
+      window.open3DModal = index => {
+        openOriginal(index);
+        visited.add(index);
+        document.getElementById(`card-${index}`).classList.add('visited');
+        status.textContent = `${places.length} тарихи нысан. Зерттелгені: ${visited.size}`;
+        const content = document.getElementById('guide-content');
+        const addNext = () => {
+          content.querySelector('h4').textContent = plain(content.querySelector('h4').textContent);
+          if (index >= places.length - 1) return;
+          const b = document.createElement('button');
+          b.className = 'btn-primary next-btn';
+          b.textContent = 'Келесі нысанға өту';
+          b.onclick = () => { focusPlace(index + 1); open3DModal(index + 1); };
+          content.appendChild(b);
+        };
+        document.querySelectorAll('.guide-tab').forEach(tab => {
+          tab.textContent = plain(tab.textContent);
+          tab.addEventListener('click', addNext);
+        });
+        addNext();
+        document.querySelector('.guide-panel').scrollTop = 0;
+      };
+
+      const routeOriginal = window.buildRouteTo;
+      window.buildRouteTo = async index => {
+        const hadGps = !!userCoords;
+        const job = routeOriginal(index);
+        if (!hadGps) userCoords = null;
+        await job;
+      };
+
+      const intro = document.createElement('div');
+      intro.className = 'intro';
+      intro.innerHTML = `<div><h2>Шұбартаудың киелі мекендеріне экспедиция</h2>
+        <p>Бақанас бойымен төрт тарихи нысанды зерттеңіз: кесене, мешіт, қорым және алғашқы жаңашыл мектеп.</p>
+        <button class="btn-accent">Виртуалды сапарды бастау</button>
+        <button class="btn-outline">Картаны ашу</button></div>`;
+      document.body.appendChild(intro);
+      const [start, explore] = intro.querySelectorAll('button');
+      start.onclick = () => { intro.remove(); startVirtualWalk(); };
+      explore.onclick = () => intro.remove();
+
+      map.invalidateSize();
+      map.fitBounds(routeLine.getBounds(), { padding: [50, 50] });
+    })();
   </script>
 </body>
 </html>
