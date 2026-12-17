@@ -1124,8 +1124,10 @@
     }
 
     const selfies = [null, null, null, null];
-    const signatureImg = new Image();
-    signatureImg.src = 'signature.png';
+    const certGoldImg = new Image();
+    certGoldImg.src = 'cert-gold.jpg';
+    const certPremImg = new Image();
+    certPremImg.src = 'cert-prem.jpg';
 
     function loadSelfie(idx, input) {
       const file = input.files[0];
@@ -1149,124 +1151,53 @@
       const school = document.getElementById(type === 'gold' ? 'gold-school' : 'prem-school').value.trim();
       const supervisor = document.getElementById(type === 'gold' ? 'gold-supervisor' : 'prem-supervisor').value.trim();
       if (!name) { showToast("Аты-жөніңізді жазыңыз!"); return; }
-      if (type === 'prem' && selfies.some(s => !s)) {
-        showToast("Премиум сертификат үшін барлық 4 селфиді жүктеңіз!");
-        return;
-      }
 
       const canvas = document.getElementById('cert-canvas');
       const ctx = canvas.getContext('2d');
       const W = canvas.width, H = canvas.height;
 
-      // Фон
-      ctx.fillStyle = type === 'prem' ? '#1f2526' : '#faf5e8';
-      ctx.fillRect(0, 0, W, H);
-
-      // Жиек
-      const borderColor = type === 'prem' ? '#d4a359' : '#9a6b32';
-      ctx.strokeStyle = borderColor;
-      ctx.lineWidth = 10;
-      ctx.strokeRect(24, 24, W - 48, H - 48);
-      ctx.lineWidth = 2;
-      ctx.strokeRect(40, 40, W - 80, H - 80);
-
-      // Мәтін түсі
-      const mainText = type === 'prem' ? '#f3ecdc' : '#232a2c';
-      const subText = type === 'prem' ? '#d8c9a8' : '#5d4a2f';
-
-      ctx.textAlign = 'center';
-      ctx.fillStyle = borderColor;
-      ctx.font = 'bold 20px "Noto Sans", sans-serif';
-      ctx.fillText('ШҰБАРТАУ — БАҚАНАС 3D ТАРИХИ ЭКСПЕДИЦИЯСЫ', W / 2, 100);
-
-      ctx.fillStyle = mainText;
-      ctx.font = 'bold 52px "Noto Serif", serif';
-      ctx.fillText(type === 'prem' ? 'ПРЕМИУМ СЕРТИФИКАТ' : 'АЛТЫН СЕРТИФИКАТ', W / 2, 175);
-
-      ctx.fillStyle = subText;
-      ctx.font = 'italic 22px "Noto Serif", serif';
-      ctx.fillText(type === 'prem' ? 'Далалық экспедицияны толық аяқтаған зерттеушіге' : 'Ғылыми мақала бойынша викторинадан сәтті өткені үшін', W / 2, 220);
-
-      ctx.fillStyle = borderColor;
-      ctx.font = 'bold 42px "Noto Serif", serif';
-      ctx.fillText(name, W / 2, 305);
-
-      if (school) {
-        ctx.fillStyle = subText;
-        ctx.font = '20px "Noto Sans", sans-serif';
-        ctx.fillText(school, W / 2, 342);
+      const bgImg = type === 'prem' ? certPremImg : certGoldImg;
+      if (!bgImg.complete || bgImg.naturalWidth === 0) {
+        showToast("Сертификат шаблоны жүктелуде, 1 секундтан соң қайта басыңыз!");
+        return;
       }
 
-      if (supervisor) {
-        ctx.fillStyle = mainText;
-        ctx.font = 'italic 19px "Noto Serif", serif';
-        ctx.fillText(`Жетекшісі: ${supervisor}`, W / 2, school ? 372 : 345);
-      }
+      // Негізгі дизайнды (суретті) фонға салу
+      ctx.drawImage(bgImg, 0, 0, W, H);
 
-      if (type === 'gold') {
-        ctx.fillStyle = mainText;
-        ctx.font = '22px "Noto Sans", sans-serif';
-        ctx.fillText(`«Серікбай қажының ағартушылық қызметі» мақаласы бойынша`, W / 2, 440);
-        ctx.fillText(`${quizScore} / ${quizData.length} сұраққа (${Math.round(quizScore / quizData.length * 100)}%) дұрыс жауап беріп,`, W / 2, 478);
-        ctx.fillText(`«Шұбартаудың жас өлкетанушысы» атағын иеленді.`, W / 2, 516);
-      } else {
-        // 4 селфи коллаж
-        const labels = ['Садырбай мазары', 'Кіндікті мешіті', 'Әулеттік қорым', 'Бақанас мектебі'];
-        const slotW = 240, slotH = 170, gap = 28;
-        const startX = (W - (slotW * 4 + gap * 3)) / 2;
-        const startY = 400;
-        selfies.forEach((img, i) => {
-          const x = startX + i * (slotW + gap);
-          ctx.strokeStyle = borderColor;
-          ctx.lineWidth = 3;
-          ctx.strokeRect(x - 3, startY - 3, slotW + 6, slotH + 6);
-          ctx.drawImage(img, x, startY, slotW, slotH);
-          ctx.fillStyle = subText;
-          ctx.font = '15px "Noto Sans", sans-serif';
-          ctx.fillText(labels[i], x + slotW / 2, startY + slotH + 26);
-        });
-      }
-
-      // Төменгі бөлім (жоба авторы, қолтаңба және күн)
-      const today = new Date().toLocaleDateString('kk-KZ');
-      const code = `SHB-${type === 'prem' ? 'PREM' : 'GOLD'}-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-
-      ctx.strokeStyle = borderColor;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(100, 680);
-      ctx.lineTo(W - 100, 680);
-      ctx.stroke();
-
+      const textColor = '#1f2326';
       ctx.textAlign = 'left';
-      ctx.fillStyle = mainText;
-      ctx.font = 'bold 18px "Noto Serif", serif';
-      ctx.fillText('Жоба авторы:', 110, 725);
-      ctx.fillStyle = borderColor;
-      ctx.font = 'bold 20px "Noto Serif", serif';
-      ctx.fillText('Нұртөлеуов Сұлтанбейбарыс Талғатұлы', 110, 755);
+      ctx.fillStyle = textColor;
 
-      // Досыңыздың қолтаңбасын салу
-      if (signatureImg.complete && signatureImg.naturalWidth > 0) {
-        ctx.save();
-        if (type === 'prem') {
-          ctx.filter = 'invert(1) brightness(1.1)';
-        } else {
-          ctx.globalCompositeOperation = 'multiply';
-        }
-        ctx.drawImage(signatureImg, 470, 688, 170, 95);
-        ctx.restore();
+      // 1. Оқушының аты-жөні (сызықтың үстіне)
+      ctx.font = 'bold 26px "Noto Serif", serif';
+      ctx.fillText(name, 595, 360);
+
+      // 2. Мектебі мен сыныбы
+      if (school) {
+        ctx.font = '600 22px "Noto Sans", sans-serif';
+        ctx.fillText(school, 635, 412);
       }
 
-      ctx.textAlign = 'right';
-      ctx.fillStyle = subText;
-      ctx.font = '17px "Noto Sans", sans-serif';
-      ctx.fillText(`Берілген күні: ${today}`, W - 110, 725);
-      ctx.fillText(`Сертификат № ${code}`, W - 110, 755);
+      // 3. Жетекшісі
+      if (supervisor) {
+        ctx.font = '600 22px "Noto Sans", sans-serif';
+        ctx.fillText(supervisor, 560, 464);
+      }
+
+      // 4. Күні және нөмірі (төменгі оң жақ)
+      const today = new Date().toLocaleDateString('kk-KZ');
+      const num = Math.floor(1000 + Math.random() * 9000);
+      const year = new Date().getFullYear();
+
+      ctx.font = 'bold 20px "Noto Sans", sans-serif';
+      ctx.fillText(today, 895, 695);
+      ctx.fillText(`${year}-${num}`, 978, 750);
 
       document.getElementById('cert-preview').style.display = 'block';
     }
 
+  
     function downloadCert() {
       const canvas = document.getElementById('cert-canvas');
       const link = document.createElement('a');
