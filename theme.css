@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Old+Turkic&display=swap');
 
 :root {
-  --rock: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27300%27%20fill%3D%27none%27%20stroke%3D%27%23a98a55%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.18%27%3E%3Cpath%20d%3D%27M30%2070h50l14-18M30%2070l-8%2020M42%2070l-3%2022M68%2070l3%2022M80%2070l8%2020M94%2052l12%204M94%2052C90%2020%2055%2018%2048%2040M94%2052C98%2028%2080%2022%2070%2030M30%2070l-9-10%27/%3E%3Ccircle%20cx%3D%27215%27%20cy%3D%2775%27%20r%3D%2714%27/%3E%3Cpath%20d%3D%27M215%2045v-10M237%2055l8-8M247%2075h11M193%2055l-8-8M183%2075h-11M215%2089v45M190%20108l25-8%2025%208M215%20134l-18%2028M215%20134l18%2028%27/%3E%3Cpath%20d%3D%27M60%20225h60l16-20%2014%205M60%20225l-12%2025M75%20225l-4%2027M108%20225l5%2027M120%20225l14%2022M60%20225l-16%208M92%20225v-30M92%20195l-14%2014M92%20202l30-22%27/%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%27186%27%20r%3D%277%27/%3E%3Cpath%20d%3D%27M215%20235c-25%200-25-35%200-30s15%2030%200%2020M215%20235c25%200%2025-35%200-30s-15%2030%200%2020M215%20235v30%27/%3E%3C/svg%3E");
+  --rock: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27300%27%20fill%3D%27none%27%20stroke%3D%27%23a98a55%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.18%27%3E%3Cpath%20d%3D%27M30%2070h50l14-18M30%2070l-8%2020M42%2070l-3%2022M68%2070l3%2022M80%2070l8%2020M94%2052l12%204M94%2052C90%2020%2055%2018%2048%2040M94%2052C98%2028%2080%2022%2070%2030M30%2070l-9-10%27/%3E%3Ccircle%20cx%3D%27215%27%20cy%3D%2775%27%20r%3D%2714%27/%3E%3Cpath%20d%3D%27M215%2045v-10M237%2055l8-8M247%2075h11M193%2055l-8-8M183%2075h-11M215%2089v45M190%20108l25-8%2025%208M215%20134l-18%2028M215%20134l18%2028%27/%3E%3Cpath%20d%3D%27M60%20225h60l16-20%2014%205M60%20225l-12%2025M75%20225l-4%2027M108%20225l5%2027M120%20225l14%2022M60%20225l-16%208M92%20225v-30M92%20195l-14%2014M92%20202l30-22%27/%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%27186%27%20r%3D%277%27/%3E%3Cpath%20d%3D%27M215%20235c-25%200-25-35%200-30s15%2030%200%2020M215%20235c25%200-25-35%200-30s-15%2030%200%2020M215%20235v30%27/%3E%3C/svg%3E");
 }
 
 header {
@@ -75,67 +75,124 @@ header {
 .toast { top: 74px; }
 
 @media (max-width: 759px) {
+  /* Төменгі негізгі панель + автор/әзірлеуші жолы бірге */
   .controls #nav {
     position: fixed;
     left: 0; right: 0; bottom: 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-    padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
     background: var(--ink);
     border-top: 2px solid #c9a462;
   }
-  #nav button {
-    flex-direction: column;
-    min-height: 52px;
-    font-size: 11px;
-    line-height: 1.2;
-    padding: 6px 2px;
-  }
-  #map { top: 64px; bottom: 60px; }
 
+  /* 3 батырма: жеке-жеке жіңішке, нәзік сопақша жиек */
+  #nav > button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 36px;
+    padding: 5px 12px;
+    font-size: 11.5px;
+    line-height: 1.2;
+    border-radius: 999px !important;
+    border: 1px solid rgba(201, 164, 98, 0.55) !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+  }
+  #nav > button:active {
+    background: rgba(201, 164, 98, 0.18) !important;
+    border-color: #d9b36c !important;
+  }
+
+  /* Батырмаларды 3 бағанға қатар қою */
+  #nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas:
+      "b1 b2 b3"
+      "cr cr cr";
+    column-gap: 6px;
+    row-gap: 7px;
+  }
+  #nav > button:nth-child(1) { grid-area: b1; }
+  #nav > button:nth-child(2) { grid-area: b2; }
+  #nav > button:nth-child(3) { grid-area: b3; }
+
+  /* Автор мен әзірлеуші — батырмалардың астында өте жинақы қатар */
+  #nav .credits-box {
+    grid-area: cr;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+    width: 100%;
+    padding: 4px 6px 0;
+    margin: 0;
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(201, 164, 98, 0.25) !important;
+    border-radius: 0 !important;
+  }
+  #nav .credit-person {
+    flex: 1;
+    min-width: 0;
+    padding: 2px 4px;
+    gap: 6px;
+    color: #f3ecdc;
+  }
+  #nav .credit-avatar {
+    width: 24px;
+    height: 24px;
+    border-width: 1px;
+  }
+  #nav .credit-role,
+  #nav .credits-note {
+    display: none;
+  }
+  #nav .credit-name {
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #nav .credit-ig {
+    font-size: 9.5px;
+    color: var(--sand);
+    margin-top: 0;
+  }
+
+  #map { top: 64px; bottom: 86px; }
+
+  /* Нысан карточкалары — өзіне сай аласа әрі сүйкімді */
   .bottom-sheet {
     align-items: flex-end;
-    bottom: calc(68px + env(safe-area-inset-bottom));
+    bottom: calc(94px + env(safe-area-inset-bottom));
     background-image: none;
     scroll-snap-type: x mandatory;
-    padding-bottom: 6px;
+    padding-bottom: 4px;
   }
-
   .place-card {
-    min-width: 245px;
-    padding: 10px 12px;
+    min-width: 235px;
+    padding: 9px 11px;
     border-top-width: 3px;
     border-radius: 12px;
     scroll-snap-align: center;
   }
   .place-card p { display: none; }
   .place-card h3 {
-    font-size: 14px;
+    font-size: 13.5px;
     margin-bottom: 6px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .place-badge { font-size: 11px; margin-bottom: 3px; }
-  .card-actions button { min-height: 34px; padding: 4px 8px; font-size: 11.5px; }
-
-  .credits-box {
-    min-width: 255px;
-    padding: 10px 12px;
-    gap: 6px;
-    border-radius: 12px;
-    scroll-snap-align: center;
-  }
-  .credit-avatar { width: 34px; height: 34px; }
-  .credit-person { padding: 3px 4px; gap: 8px; }
-  .credit-name { font-size: 12px; }
-  .credits-note {
-    font-size: 10px;
-    line-height: 1.35;
-    padding-top: 6px;
-    white-space: normal;
-  }
+  .place-badge { font-size: 10.5px; margin-bottom: 2px; }
+  .card-actions button { min-height: 32px; padding: 4px 7px; font-size: 11px; }
 
   .modal-header { padding: 8px 10px; gap: 6px; }
   .modal-header h2 { width: 100%; font-size: 14px; }

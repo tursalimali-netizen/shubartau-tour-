@@ -3,11 +3,9 @@
   const make = (tag, id) => Object.assign(document.createElement(tag), { id });
   const nav = make('nav', 'nav'), tools = make('div', 'tools'), menu = make('button', 'menu-btn');
 
-  // 3 негізгі бөлім (төменгі панельде қалатындар)
   ['btn-article', 'btn-quiz', 'btn-next']
     .forEach(id => nav.appendChild(document.getElementById(id)));
 
-  // Мәзір ішінде: Аудио-шежіре, Тіл, Түн режимі, GPS
   tools.append(
     document.getElementById('btn-shezhire'),
     document.querySelector('.lang-switch'),
@@ -18,8 +16,20 @@
   const label = () => menu.textContent = currentLang === 'en' ? '☰ Menu' : '☰ Мәзір';
   label();
 
-  // Реті: [3 бөлім] [🔊 Әуен] [☰ Мәзір]
   controls.append(nav, document.getElementById('audio-toggle'), menu, tools);
+
+  const placeCredits = () => {
+    const credits = document.querySelector('.credits-box');
+    const sheet = document.getElementById('cards-container');
+    if (!credits || !sheet) return;
+    if (window.innerWidth <= 759) {
+      if (credits.parentElement !== nav) nav.appendChild(credits);
+    } else {
+      if (credits.parentElement !== sheet) sheet.appendChild(credits);
+    }
+  };
+  placeCredits();
+  window.addEventListener('resize', placeCredits);
 
   menu.onclick = () => tools.classList.toggle('open');
   document.addEventListener('click', e => {
