@@ -160,6 +160,53 @@
     .card-actions { display: flex; gap: 6px; }
     .card-actions button { flex: 1; justify-content: center; font-size: 12px; padding: 6px; }
 
+    /* Жоба авторы мен әзірлеуші блогы */
+    .credits-box {
+      min-width: 272px;
+      background: var(--card);
+      border: 1px solid #c9c2b0;
+      border-top: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: grid;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    body.night-theme .credits-box {
+      background: #1a2126;
+      border-color: #2f3a40;
+      border-top-color: var(--accent);
+    }
+    .credit-person {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      padding: 6px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+    .credit-person:hover { background: rgba(154, 107, 50, 0.12); }
+    .credit-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      object-fit: cover; border: 2px solid var(--accent); flex-shrink: 0;
+      background: var(--sand);
+    }
+    .credit-info { display: flex; flex-direction: column; min-width: 0; }
+    .credit-role { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent); font-weight: 700; }
+    .credit-name { font-size: 12.5px; font-weight: 600; font-family: 'Noto Serif', serif; line-height: 1.25; }
+    .credit-ig {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11.5px; color: var(--muted); margin-top: 2px;
+    }
+    .credit-ig svg { width: 12px; height: 12px; flex-shrink: 0; }
+    .credits-note {
+      font-size: 11px; line-height: 1.5; color: var(--muted);
+      font-style: italic; border-top: 1px dashed rgba(154, 107, 50, 0.35);
+      padding-top: 8px;
+    }
+
     /* 3D / Фото модальді терезесі */
     .modal-overlay {
       position: fixed; inset: 0; background: var(--card);
@@ -404,7 +451,7 @@
         flex-direction: column; overflow-y: auto; overflow-x: hidden;
         padding: 14px; background: var(--bg);
       }
-      .place-card { min-width: 0; box-shadow: none; }
+      .place-card, .credits-box { min-width: 0; box-shadow: none; }
     }
     @media (min-width: 960px) {
       .modal-overlay.open { grid-template: auto minmax(0, 1fr) / minmax(0, 3fr) minmax(360px, 2fr); }
@@ -751,7 +798,7 @@
 
   <script>
     // ====== НЕГІЗГІ БАПТАУЛАР ======
-    const MOD_PASS = 'shubartau2026'; // Модератор құпиясөзі (қаласаңыз өзгерте аласыз)
+    const MOD_PASS = 'shubartau2026';
     let currentLang = 'kk';
     let isNightTheme = false;
     const selfies = [null, null, null, null];
@@ -886,6 +933,35 @@
         `;
         cardsContainer.appendChild(card);
       });
+
+      // Жоба авторы мен әзірлеуші блогы (сол жақ панельдің ең асты)
+      const igSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`;
+      const credits = document.createElement('div');
+      credits.className = 'credits-box';
+      credits.innerHTML = `
+        <a class="credit-person" href="https://www.instagram.com/nurtoleuoff" target="_blank" rel="noopener">
+          <img class="credit-avatar" src="author.jpg" alt="Нұртөлеуов Сұлтанбейбарыс">
+          <div class="credit-info">
+            <span class="credit-role">${currentLang === 'en' ? 'Project Author' : 'Жоба авторы'}</span>
+            <span class="credit-name">Нұртөлеуов Сұлтанбейбарыс</span>
+            <span class="credit-ig">${igSvg} @nurtoleuoff</span>
+          </div>
+        </a>
+        <a class="credit-person" href="https://www.instagram.com/tursalimali" target="_blank" rel="noopener">
+          <img class="credit-avatar" src="dev.jpg" alt="Түрсәлім Әли">
+          <div class="credit-info">
+            <span class="credit-role">${currentLang === 'en' ? 'Platform Developer' : 'Жобаны әзірлеуші'}</span>
+            <span class="credit-name">Түрсәлім Әли</span>
+            <span class="credit-ig">${igSvg} @tursalimali</span>
+          </div>
+        </a>
+        <div class="credits-note">
+          ${currentLang === 'en'
+            ? 'For historical inquiries, archival materials, or technical questions regarding the platform, please reach out via the links above.'
+            : 'Жобаға қатысты тарихи деректер, архивтік материалдар немесе техникалық сұрақтарыңыз болса, жоғарыдағы сілтемелер арқылы хабарласа аласыз.'}
+        </div>
+      `;
+      cardsContainer.appendChild(credits);
     }
 
     places.forEach((place, index) => {
