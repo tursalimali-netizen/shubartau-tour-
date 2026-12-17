@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Old+Turkic&display=swap');
+:root{--rock:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27300%27%20fill%3D%27none%27%20stroke%3D%27%23a98a55%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.22%27%3E%3Cpath%20d%3D%27M30%2070h50l14-18M30%2070l-8%2020M42%2070l-3%2022M68%2070l3%2022M80%2070l8%2020M94%2052l12%204M94%2052C90%2020%2055%2018%2048%2040M94%2052C98%2028%2080%2022%2070%2030M30%2070l-9-10%27/%3E%3Ccircle%20cx%3D%27215%27%20cy%3D%2775%27%20r%3D%2714%27/%3E%3Cpath%20d%3D%27M215%2045v-10M237%2055l8-8M247%2075h11M193%2055l-8-8M183%2075h-11M215%2089v45M190%20108l25-8%2025%208M215%20134l-18%2028M215%20134l18%2028%27/%3E%3Cpath%20d%3D%27M60%20225h60l16-20%2014%205M60%20225l-12%2025M75%20225l-4%2027M108%20225l5%2027M120%20225l14%2022M60%20225l-16%208M92%20225v-30M92%20195l-14%2014M92%20202l30-22%27/%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%27186%27%20r%3D%277%27/%3E%3Cpath%20d%3D%27M215%20235c-25%200-25-35%200-30s15%2030%200%2020M215%20235c25%200%2025-35%200-30s-15%2030%200%2020M215%20235v30%27/%3E%3C/svg%3E");--orn:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2748%27%20height%3D%2710%27%20fill%3D%27none%27%20stroke%3D%27%23c9a462%27%20stroke-width%3D%271.6%27%3E%3Cpath%20d%3D%27M0%209h14C4%209%206%201%2013%202s5%206%201%205M48%209H34c10%200%208-8%201-7s-5%206-1%205M14%209h20M24%209V2%27/%3E%3C/svg%3E")}
+header{z-index:1100;height:64px;flex-wrap:nowrap;padding:0 14px;border:0;background:var(--orn) repeat-x bottom,var(--ink)}
+.header-title{min-width:0}.header-title h1{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-title p{font-size:11px}
+.controls{width:auto!important;flex-wrap:nowrap}
+#menu-btn{background:transparent;color:#f3ecdc;border:1px solid #c9a462;min-height:40px;flex:none!important}
+#tools{display:none;position:fixed;top:70px;right:8px;width:230px;padding:12px;gap:8px;flex-direction:column;background:var(--ink) var(--rock);border:1px solid #c9a462;border-radius:12px;box-shadow:0 16px 40px #0008}
+#tools.open{display:flex}
+#tools button{justify-content:center;min-height:42px;flex:none}
+#tools .lang-switch{display:flex}#tools .lang-switch button{flex:1}
+#nav{display:flex;gap:6px}
+#nav button{background:transparent!important;border:0!important;color:#f3ecdc!important;justify-content:center;text-align:center}
+#nav button::before{font-family:'Noto Sans Old Turkic',serif;color:#d9b36c;font-size:18px}
+#btn-article::before{content:'𐰋'}#btn-shezhire::before{content:'𐰆'}#btn-quiz::before{content:'𐱅'}#btn-next::before{content:'𐰢'}
+#map{top:64px}
+.bottom-sheet,.quiz-box,.shezhire-box,.guide-panel{background-image:var(--rock)}
+.intro{background:var(--rock),var(--ink)}
+.intro div::before{content:'𐱅𐰇𐰼𐰜';display:block;font:34px 'Noto Sans Old Turkic',serif;color:#d9b36c;margin-bottom:16px;direction:rtl;text-align:left}
+.modal-header{background:var(--orn) repeat-x bottom,var(--ink);border:0}
+.quiz-box,.shezhire-box{border-radius:16px;border-top:10px solid var(--ink)}
+.place-card,.credits-box,.q-item,.audio-card{border-radius:12px}
+.toast{top:74px}
+@media(max-width:759px){
+ .controls #nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:var(--orn) repeat-x top,var(--ink)}
+ #nav button{flex-direction:column;gap:1px;min-height:58px;font-size:10.5px;line-height:1.2;padding:8px 2px 4px}
+ #map{top:64px;bottom:66px}
+ .bottom-sheet{bottom:calc(74px + env(safe-area-inset-bottom));background-image:none;scroll-snap-type:x mandatory}
+ .place-card,.credits-box{min-width:82%;scroll-snap-align:center}
+ .place-card p{display:none}.place-card h3{margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .card-actions button{min-height:42px}
+ .modal-header{padding:8px 10px;gap:6px}.modal-header h2{width:100%;font-size:14px}
+ .quiz-overlay,.letter-overlay{padding:8px}.quiz-box,.shezhire-box{padding:14px}
+ .quiz-tabs{flex-wrap:nowrap;overflow-x:auto}.quiz-tab{flex:none}
+ .parchment p{text-align:left}
+ input,select,textarea{font-size:16px!important}
+}
+@media(min-width:760px){.bottom-sheet{top:64px}#map{left:340px}}
+@media(min-width:760px) and (max-width:1050px){.header-title p{display:none}#nav button{font-size:11px;padding:4px}#nav button::before{display:none}}
