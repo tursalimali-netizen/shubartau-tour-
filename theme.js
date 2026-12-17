@@ -18,32 +18,25 @@
 
   controls.append(nav, document.getElementById('audio-toggle'), menu, tools);
 
+  // Телефонда авторлар блогын беттің ең төменгі бөлігіне орналастыру (төменге түскенде ашылады)
+  const placeCredits = () => {
+    const credits = document.querySelector('.credits-box');
+    const sheet = document.getElementById('cards-container');
+    if (!credits || !sheet) return;
+    if (window.innerWidth <= 759) {
+      if (credits.parentElement !== document.body) document.body.appendChild(credits);
+    } else {
+      if (credits.parentElement !== sheet) sheet.appendChild(credits);
+    }
+  };
+  placeCredits();
+  window.addEventListener('resize', placeCredits);
+
   menu.onclick = () => tools.classList.toggle('open');
   document.addEventListener('click', e => {
     if (e.target.closest('.lang-switch')) label();
     if (!e.target.closest('#menu-btn, #tools')) tools.classList.remove('open');
   });
-
-  // Тек төменгі #nav панелін жоғары көтергенде авторлар блогы шығады, төмен түсіргенде жабылады
-  const credits = document.querySelector('.credits-box');
-  let navStartY = 0;
-  if (credits) {
-    nav.addEventListener('touchstart', e => {
-      if (window.innerWidth <= 759) navStartY = e.touches[0].clientY;
-    }, { passive: true });
-
-    nav.addEventListener('touchmove', e => {
-      if (window.innerWidth > 759) return;
-      const dy = navStartY - e.touches[0].clientY;
-      if (dy > 16) credits.classList.add('open');
-      else if (dy < -16) credits.classList.remove('open');
-    }, { passive: true });
-
-    document.addEventListener('click', e => {
-      if (window.innerWidth > 759) return;
-      if (!e.target.closest('.credits-box, #nav')) credits.classList.remove('open');
-    });
-  }
 
   map.invalidateSize();
   map.fitBounds(routeLine.getBounds(), { padding: [50, 50] });

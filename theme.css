@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Old+Turkic&display=swap');
 
 :root {
-  --rock: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27300%27%20fill%3D%27none%27%20stroke%3D%27%23a98a55%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.18%27%3E%3Cpath%20d%3D%27M30%2070h50l14-18M30%2070l-8%2020M42%2070l-3%2022M68%2070l3%2022M80%2070l8%2020M94%2052l12%204M94%2052C90%2020%2055%2018%2048%2040M94%2052C98%2028%2080%2022%2070%2030M30%2070l-9-10%27/%3E%3Ccircle%20cx%3D%27215%27%20cy%3D%2775%27%20r%3D%2714%27/%3E%3Cpath%20d%3D%27M215%2045v-10M237%2055l8-8M247%2075h11M193%2055l-8-8M183%2075h-11M215%2089v45M190%20108l25-8%2025%208M215%20134l-18%2028M215%20134l18%2028%27/%3E%3Cpath%20d%3D%27M60%20225h60l16-20%2014%205M60%20225l-12%2025M75%20225l-4%2027M108%20225l5%2027M120%20225l14%2022M60%20225l-16%208M92%20225v-30M92%20195l-14%2014M92%20202l30-22%27/%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%27186%27%20r%3D%277%27/%3E%3Cpath%20d%3D%27M215%20235c-25%200-25-35%200-30s15%2030%200%2020M215%20235c25%200-25-35%200-30s-15%2030%200%2020M215%20235v30%27/%3E%3C/svg%3E");
+  --rock: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27300%27%20fill%3D%27none%27%20stroke%3D%27%23a98a55%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.18%27%3E%3Cpath%20d%3D%27M30%2070h50l14-18M30%2070l-8%2020M42%2070l-3%2022M68%2070l3%2022M80%2070l8%2020M94%2052l12%204M94%2052C90%2020%2055%2018%2048%2040M94%2052C98%2028%2080%2022%2070%2030M30%2070l-9-10%27/%3E%3Ccircle%20cx%3D%27215%27%20cy%3D%2775%27%20r%3D%2714%27/%3E%3Cpath%20d%3D%27M215%2045v-10M237%2055l8-8M247%2075h11M193%2055l-8-8M183%2075h-11M215%2089v45M190%20108l25-8%2025%208M215%20134l-18%2028M215%20134l18%2028%27/%3E%3Cpath%20d%3D%27M60%20225h60l16-20%2014%205M60%20225l-12%2025M75%20225l-4%2027M108%20225l5%2027M120%20225l14%2022M60%20225l-16%208M92%20225v-30M92%20195l-14%2014M92%20202l30-22%27/%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%27186%27%20r%3D%277%27/%3E%3Cpath%20d%3D%27M215%20235c-25%200-25-35%200-30s15%2030%200%2020M215%20235c-25%200-25-35%200-30s-15%2030%200%2020M215%20235v30%27/%3E%3C/svg%3E");
 }
 
 header {
@@ -75,6 +75,14 @@ header {
 .toast { top: 74px; }
 
 @media (max-width: 759px) {
+  body, html {
+    overflow-y: auto !important;
+    height: auto !important;
+    min-height: 100%;
+    background: var(--ink);
+  }
+
+  /* Төменгі 3 сопақша батырма бір қатарда */
   .controls #nav {
     position: fixed;
     left: 0; right: 0; bottom: 0;
@@ -107,10 +115,23 @@ header {
     border-color: #e6c27a !important;
   }
 
-  #map { top: 64px; bottom: 50px; }
+  /* Карта толық көрінеді, төменгі панельге тиіспейді */
+  #map {
+    position: fixed !important;
+    top: 64px !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 50px !important;
+    height: auto !important;
+  }
 
+  /* Нысан карточкалары өз орнында тұрады */
   .bottom-sheet {
+    position: fixed;
+    left: 12px;
+    right: 12px;
     bottom: calc(58px + env(safe-area-inset-bottom));
+    z-index: 1020;
     align-items: flex-end;
     background-image: none;
     scroll-snap-type: x mandatory;
@@ -134,70 +155,60 @@ header {
   .place-badge { font-size: 10.5px; margin-bottom: 2px; }
   .card-actions button { min-height: 32px; padding: 4px 7px; font-size: 11px; }
 
-  /* Мақала батырмалары тұрған қара/көк панельді жоғары көтергенде ашылатын блок */
+  /* Авторлар блогы: төменге түскенде #nav панелінің астынан ашылатын таза блок */
   .credits-box {
-    position: fixed;
-    left: 8px;
-    right: 8px;
-    bottom: calc(48px + env(safe-area-inset-bottom));
-    z-index: 1090;
+    position: relative;
+    z-index: 1095;
+    margin-top: calc(100vh - 46px);
+    margin-bottom: calc(64px + env(safe-area-inset-bottom));
     min-width: 0;
-    max-width: none;
-    padding: 8px 10px 10px;
-    gap: 5px;
-    border-radius: 12px 12px 0 0;
-    border: 1px solid rgba(217, 179, 108, 0.65);
-    border-bottom: 0;
+    width: 100%;
+    padding: 10px 12px;
+    gap: 6px;
+    border-radius: 12px;
+    border: 1px solid rgba(217, 179, 108, 0.7);
+    border-top: 2px solid #d9b36c;
     background: var(--ink) var(--rock);
     color: #f3ecdc;
-    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
-    transform: translateY(115%);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.25s ease, opacity 0.2s ease;
-  }
-  .credits-box.open {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   }
   .credit-person {
-    padding: 4px 7px;
-    gap: 7px;
+    padding: 4px 8px;
+    gap: 8px;
     border-radius: 9px;
     border: 1px solid rgba(217, 179, 108, 0.45);
     background: rgba(255, 255, 255, 0.03);
     color: #f3ecdc;
   }
   .credit-avatar {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     border-width: 1px;
     border-color: #d9b36c;
   }
   .credit-role {
-    font-size: 8px;
+    font-size: 8.5px;
     letter-spacing: 0.4px;
     color: #d9b36c;
   }
   .credit-name {
-    font-size: 10px;
-    line-height: 1.2;
+    font-size: 10.5px;
+    line-height: 1.25;
     color: #f3ecdc;
-    white-space: nowrap;
+    white-space: normal;
   }
   .credit-ig {
-    font-size: 9px;
+    font-size: 9.5px;
     color: var(--sand);
     margin-top: 1px;
   }
   .credits-note {
     display: block;
-    font-size: 9px;
-    line-height: 1.35;
+    font-size: 9.5px;
+    line-height: 1.4;
     color: var(--sand);
     border-top: 1px dashed rgba(217, 179, 108, 0.35);
-    padding-top: 5px;
+    padding-top: 6px;
     white-space: normal;
   }
 
