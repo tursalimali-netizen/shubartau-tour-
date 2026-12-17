@@ -24,18 +24,19 @@
     if (!e.target.closest('#menu-btn, #tools')) tools.classList.remove('open');
   });
 
-  // Телефонда карточкаларды төмен тартқанда/басқанда толық ашу
-  const sheet = document.getElementById('cards-container');
+  // Телефонда төменге тартқанда авторлар блогын шығару, жоғары тартқанда жасыру
+  const credits = document.querySelector('.credits-box');
   let touchStartY = 0;
-  if (sheet) {
-    sheet.addEventListener('touchstart', e => {
+  if (credits) {
+    document.addEventListener('touchstart', e => {
       if (window.innerWidth <= 759) touchStartY = e.touches[0].clientY;
     }, { passive: true });
-    sheet.addEventListener('touchmove', e => {
+
+    document.addEventListener('touchmove', e => {
       if (window.innerWidth > 759) return;
       const dy = e.touches[0].clientY - touchStartY;
-      if (dy > 14) sheet.classList.add('expanded');
-      else if (dy < -14) sheet.classList.remove('expanded');
+      if (dy > 24) credits.classList.add('revealed');
+      else if (dy < -24) credits.classList.remove('revealed');
     }, { passive: true });
   }
 
