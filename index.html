@@ -17,7 +17,7 @@
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:ital,wght@0,500;0,700;1,400&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap');
 
     :root {
       --primary: #2f5d58;
@@ -39,17 +39,17 @@
       position: absolute; top: 0; left: 0; right: 0; z-index: 1000;
       background: var(--ink) var(--topo);
       border-bottom: 3px solid var(--accent);
-      padding: 12px 20px; border-radius: 0;
+      padding: 10px 16px; border-radius: 0;
       box-shadow: 0 4px 20px rgba(0,0,0,0.12);
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
-    .header-title h1 { font-size: 19px; font-weight: 700; color: #f3ecdc; }
+    .header-title h1 { font-size: 18px; font-weight: 700; color: #f3ecdc; }
     .header-title p { font-size: 12px; color: var(--sand); }
 
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     button {
-      border: none; border-radius: 6px; padding: 8px 12px; font-size: 13px; min-height: 36px;
-      font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
+      border: none; border-radius: 6px; padding: 7px 11px; font-size: 12.5px; min-height: 34px;
+      font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px;
     }
     button:focus-visible { outline: 3px solid #c9973f; outline-offset: 2px; }
     .btn-primary { background: var(--primary); color: #fff; }
@@ -58,29 +58,16 @@
     .btn-accent:hover { background: #7d5526; }
     .btn-outline { background: transparent; border: 1px solid #b9b2a1; color: var(--text); }
 
-    /* Дыбыс батырмасы */
     .btn-audio {
       background: transparent;
       border: 1px solid var(--sand);
       color: #f3ecdc;
-      padding: 8px 12px;
-      font-size: 13px;
     }
-    .btn-audio:hover {
-      background: #ffffff14;
-      border-color: #f3ecdc;
-    }
-    .btn-audio.muted {
-      border-color: #5d6667;
-      color: #a3a39b;
-    }
-    .btn-audio svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
+    .btn-audio:hover { background: #ffffff14; border-color: #f3ecdc; }
+    .btn-audio.muted { border-color: #5d6667; color: #a3a39b; }
+    .btn-audio svg { width: 15px; height: 15px; flex-shrink: 0; }
 
-    #map { position: absolute; inset: 76px 0 0 0; height: auto; width: auto; z-index: 1; }
+    #map { position: absolute; inset: 74px 0 0 0; height: auto; width: auto; z-index: 1; }
 
     .character-marker {
       font-size: 0; width: 22px; height: 22px; margin: 9px;
@@ -125,6 +112,7 @@
     .card-actions { display: flex; gap: 6px; }
     .card-actions button { flex: 1; justify-content: center; font-size: 12px; padding: 6px; }
 
+    /* 3D / Фото модальді терезесі */
     .modal-overlay {
       position: fixed; inset: 0; background: var(--card);
       z-index: 2000; display: none;
@@ -133,7 +121,6 @@
       display: grid;
       grid-template: auto minmax(0, 1fr) minmax(0, 45%) / minmax(0, 1fr);
     }
-
     .modal-header {
       background: var(--ink) var(--topo); border-bottom: 3px solid var(--accent);
       padding: 12px 18px; display: flex;
@@ -149,9 +136,7 @@
       padding: 6px 14px; border-radius: 6px; font-size: 12.5px;
       background: transparent; color: var(--sand);
     }
-    .view-switch button.active {
-      background: var(--accent); color: #fff; box-shadow: none;
-    }
+    .view-switch button.active { background: var(--accent); color: #fff; }
 
     .viewer-container {
       position: relative; width: 100%; height: 100%; min-height: 0; min-width: 0;
@@ -160,26 +145,20 @@
     }
     model-viewer { width: 100%; height: 100%; --poster-color: transparent; }
 
-    /* Нақты фото (телефонда да анық әрі толық көрінуі үшін түзетілді) */
     #photo-view {
       display: none; width: 100%; height: 100%; min-height: 0; min-width: 0;
       align-items: center; justify-content: center; padding: 12px;
       background: var(--ink);
     }
     #photo-view img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      border-radius: 8px;
+      display: block; width: 100%; height: 100%;
+      max-width: 100%; max-height: 100%;
+      object-fit: contain; border-radius: 8px;
       box-shadow: 0 8px 30px rgba(0,0,0,0.5);
     }
 
     .guide-panel {
-      background: var(--card); padding: 20px; border-radius: 0;
-      max-height: none; overflow-y: auto;
+      background: var(--card); padding: 20px; overflow-y: auto;
     }
     .guide-tabs { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 4px; }
     .guide-tab {
@@ -187,7 +166,7 @@
       border-radius: 0; border-bottom: 3px solid transparent;
       font-size: 12.5px; white-space: nowrap;
     }
-    .guide-tab.active { background: none; color: var(--text); border-color: var(--accent); }
+    .guide-tab.active { color: var(--text); border-color: var(--accent); }
     .guide-content { max-width: 68ch; }
     .guide-content h4 { font-size: 19px; color: var(--text); margin-bottom: 10px; }
     .guide-content p { font-size: 15px; line-height: 1.7; color: #1e293b; margin-bottom: 8px; }
@@ -199,11 +178,133 @@
     }
     .next-btn { margin-top: 12px; }
 
+    /* ===== КӨНЕ ХАТ / ҚОЛЖАЗБА СТИЛІНДЕГІ МАҚАЛА ТЕРЕЗЕСІ ===== */
+    .letter-overlay {
+      position: fixed; inset: 0; z-index: 2500;
+      background: rgba(20, 16, 12, 0.85);
+      display: none; overflow-y: auto; padding: 24px 12px;
+    }
+    .letter-overlay.open { display: block; }
+    .parchment {
+      max-width: 780px; margin: 0 auto;
+      background: #f4ebd8;
+      background-image:
+        radial-gradient(ellipse at top left, rgba(160, 120, 60, 0.14), transparent 60%),
+        radial-gradient(ellipse at bottom right, rgba(120, 80, 35, 0.18), transparent 60%);
+      color: #2c2115;
+      border: 1px solid #c9b288;
+      outline: 8px solid #f4ebd8;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 0 60px rgba(139, 98, 43, 0.15);
+      padding: 40px 36px;
+      position: relative;
+      font-family: 'Noto Serif', Georgia, serif;
+    }
+    .parchment-close {
+      position: sticky; top: 8px; float: right;
+      background: #2c2115; color: #f4ebd8;
+      border: 1px solid #9a6b32; z-index: 10;
+    }
+    .parchment-stamp {
+      display: inline-block; font-size: 11px; letter-spacing: 2px;
+      text-transform: uppercase; color: #7a4f1f;
+      border: 1px solid #9a6b32; padding: 4px 10px; margin-bottom: 16px;
+    }
+    .parchment h2 {
+      font-family: 'Noto Serif', serif; font-size: 24px; line-height: 1.35;
+      color: #1f160d; margin-bottom: 10px;
+      border-bottom: 2px solid #9a6b32; padding-bottom: 12px;
+    }
+    .parchment-meta {
+      font-style: italic; font-size: 13.5px; color: #5c4324; margin-bottom: 22px;
+    }
+    .parchment h3 {
+      font-family: 'Noto Serif', serif; font-size: 18px;
+      color: #5c3a14; margin: 22px 0 8px;
+    }
+    .parchment p {
+      font-family: 'Noto Serif', serif; font-size: 15px;
+      line-height: 1.8; text-align: justify; margin-bottom: 12px;
+    }
+    .parchment blockquote {
+      border-left: 3px solid #9a6b32; padding: 8px 16px;
+      margin: 14px 0; font-style: italic; background: rgba(154,107,50,0.08);
+      color: #422c12;
+    }
+    .parchment-footer {
+      margin-top: 28px; padding-top: 16px;
+      border-top: 1px dashed #9a6b32;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .wax-seal {
+      width: 58px; height: 58px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #a83c2b, #6b1f14);
+      color: #f3ecdc; font-family: 'Noto Serif', serif; font-size: 10px;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      border: 2px solid #d4a359; box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+      line-height: 1.1; font-weight: 700;
+    }
+
+    /* ===== ВИКТОРИНА ЖӘНЕ СЕРТИФИКАТ МОДАЛІ ===== */
+    .quiz-overlay {
+      position: fixed; inset: 0; z-index: 2600;
+      background: rgba(20, 24, 26, 0.88);
+      display: none; overflow-y: auto; padding: 20px 12px;
+    }
+    .quiz-overlay.open { display: block; }
+    .quiz-box {
+      max-width: 720px; margin: 0 auto;
+      background: var(--card); border-top: 5px solid var(--accent);
+      border-radius: 8px; padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .quiz-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px; gap: 10px; flex-wrap: wrap;
+    }
+    .quiz-tabs { display: flex; gap: 8px; margin-bottom: 18px; border-bottom: 1px solid #d8c9a8; padding-bottom: 8px; }
+    .quiz-tab { background: #e8e6e0; color: var(--text); }
+    .quiz-tab.active { background: var(--ink); color: #f3ecdc; }
+    .q-item {
+      background: #fff; border: 1px solid #d8d3c8; border-radius: 8px;
+      padding: 14px; margin-bottom: 12px;
+    }
+    .q-item p { font-weight: 600; margin-bottom: 8px; font-size: 14.5px; }
+    .q-opt {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 13.5px;
+    }
+    .q-opt:hover { background: #f3efe4; }
+    .cert-form {
+      display: grid; gap: 10px; margin: 14px 0;
+    }
+    .cert-form input {
+      padding: 10px 12px; border: 1px solid #b9b2a1; border-radius: 6px;
+      font-size: 14px; background: #fff;
+    }
+    .selfie-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px; margin: 14px 0;
+    }
+    .selfie-slot {
+      border: 2px dashed #b9b2a1; border-radius: 8px; padding: 10px;
+      text-align: center; background: #fff; font-size: 12px;
+    }
+    .selfie-slot img {
+      width: 100%; height: 90px; object-fit: cover; border-radius: 6px; margin-top: 6px; display: none;
+    }
+    .cert-preview {
+      margin-top: 14px; text-align: center;
+    }
+    .cert-preview canvas {
+      max-width: 100%; height: auto; border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+
     .toast {
       position: fixed; top: 92px; left: 50%; transform: translateX(-50%);
       background: var(--ink); color: #fff; border: 1px solid var(--accent);
       padding: 8px 16px; border-radius: 6px;
-      font-size: 13px; z-index: 1500; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      font-size: 13px; z-index: 3500; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
       text-align: center; max-width: 90%;
     }
 
@@ -221,14 +322,15 @@
     @media (max-width: 759px) {
       header { padding: 10px 12px; }
       .controls { width: 100%; }
-      .controls button { flex: 1; justify-content: center; }
-      #map { top: 118px; }
-      .toast { top: 128px; width: 90%; }
+      .controls button { flex: 1; justify-content: center; font-size: 11.5px; padding: 6px 8px; }
+      #map { top: 148px; }
+      .toast { top: 158px; width: 90%; }
+      .parchment { padding: 24px 18px; }
     }
     @media (min-width: 760px) {
       #map { left: 340px; }
       .bottom-sheet {
-        top: 76px; bottom: 0; left: 0; right: auto; width: 340px;
+        top: 74px; bottom: 0; left: 0; right: auto; width: 340px;
         flex-direction: column; overflow-y: auto; overflow-x: hidden;
         padding: 14px; background: var(--bg);
       }
@@ -245,8 +347,8 @@
 </head>
 <body>
 
-  <!-- Фондық әуен: Самалтау -->
-  <audio id="bg-music" src="samaltau.mp3" loop preload="auto"></audio>
+  <!-- Фондық әуен: Сарыарқа (m4a) -->
+  <audio id="bg-music" src="saryarqa.m4a" loop preload="auto"></audio>
 
   <header>
     <div class="header-title">
@@ -262,16 +364,18 @@
         </svg>
         <span id="audio-label">Әуен</span>
       </button>
-      <button class="btn-accent" onclick="startVirtualWalk()">Виртуалды сапар</button>
-      <button class="btn-primary" onclick="locateUser()">Менің GPS орным</button>
+      <button class="btn-outline" style="color:#f3ecdc;border-color:#d8c9a8;" onclick="openArticle()">Мақала</button>
+      <button class="btn-accent" onclick="openQuizModal()">Викторина & Сертификат</button>
+      <button class="btn-primary" onclick="startVirtualWalk()">Келесі нысан</button>
+      <button class="btn-primary" onclick="locateUser()">GPS</button>
     </div>
   </header>
 
   <div id="toast" class="toast"></div>
   <div id="map"></div>
-
   <div class="bottom-sheet" id="cards-container"></div>
 
+  <!-- 3D / ФОТО МОДАЛІ -->
   <div class="modal-overlay" id="modal-3d">
     <div class="modal-header">
       <h2 id="modal-title">Нысан атауы</h2>
@@ -283,8 +387,7 @@
     </div>
 
     <div class="viewer-container">
-      <model-viewer id="mv" src="" alt="3D модель" auto-rotate camera-controls shadow-intensity="1" ar>
-      </model-viewer>
+      <model-viewer id="mv" src="" alt="3D модель" auto-rotate camera-controls shadow-intensity="1" ar></model-viewer>
       <div id="photo-view">
         <img id="modal-photo" src="" alt="Тарихи нысанның нақты фотосуреті" />
       </div>
@@ -293,6 +396,121 @@
     <div class="guide-panel">
       <div class="guide-tabs" id="guide-tabs"></div>
       <div class="guide-content" id="guide-content"></div>
+    </div>
+  </div>
+
+  <!-- КӨНЕ ХАТ СТИЛІНДЕГІ МАҚАЛА -->
+  <div class="letter-overlay" id="article-modal">
+    <div class="parchment">
+      <button class="parchment-close" onclick="closeArticle()">Жабу</button>
+      <div class="parchment-stamp">Ғылыми-зерттеу қолжазбасы • Шәкәрім университеті</div>
+      <h2>Серікбай қажының ағартушылық қызметі және Аягөз өңіріндегі қазақ жаңашыл мектептерінің қалыптасуы</h2>
+      <div class="parchment-meta">
+        Авторы: <b>Нұртөлеуов Сұлтанбейбарыс Талғатұлы</b> (7М01601 – «Тарих» магистранты, Семей) • ORCID: 0009-0002-5217-2165
+      </div>
+
+      <h3>Аңдатпа</h3>
+      <p>Мақалада XIX ғасырдың екінші жартысы – XX ғасырдың басындағы Аягөз өңіріндегі исламдық білім беру жүйесінің қалыптасуы мен оның қазақ жаңашыл мектептерінің дамуына ықпалы Кіндікті медресесінің тарихы негізінде қарастырылады. Зерттеу барысында архивтік құжаттар, эпиграфикалық ескерткіштер, ауызша тарихи деректер мен далалық зерттеу материалдары кешенді түрде талданды.</p>
+
+      <h3>Шежірелік тегі және «Біржан–Сара» айтысы</h3>
+      <p>Серікбай қажы Семіз-Найманның Әнет (Орыс) тармағынан шыққан. Әулет шежіресі бойынша Жәнібек батырдан – Әнет, Әнеттен – Бекшойын, Бекшойыннан – Жаманбала мен Садырбай, ал Садырбайдан Серікбай мен Ахметжан тарайды. Жаманбала мен Садырбайдың есімдері Әріп Тәңірбергенұлы нұсқасындағы «Біржан мен Сара айтысында» аталады:</p>
+      <blockquote>«Садырбай, Жаманбала, Арқабайым,<br>Төлемген екі енені марқадайын,<br>Есілге, Едіреймен қамалған қу,<br>Көкмайса жерің бар ма Арқадайын.»</blockquote>
+      <p>Садырбай Бұхара, Шәуешек және Сібір бағытындағы сауда байланыстарын ұйымдастырған ауқатты тұлға болған. 1860–1870 жылдары Серікбай қажы Жаманбала мен Садырбайға арнап Бақанас өзенінің жағасында қос шошақ күмбезді кесене тұрғызды.</p>
+
+      <h3>Абай әулетімен байланыс және «Ағаш үйген»</h3>
+      <p>Серікбай қажының құдаларының бірі — Абай Құнанбайұлы. Серікбайдың ұлы Құдайбергенге Абай қызы Райханды, ол дүние салған соң туысы Ақбердінің қызы Қарындашты айттырған. 1896–1897 жылдары Құдайбергенге арнап салынған үйдің ағаштарын Бесқарағайдан түйе керуенімен тасығанда, ауа райы бұзылып түсіріп қалдырған жер бүгінде «Ағаш үйген» деп аталады.</p>
+      <p>1898 жылы Көшбике қонысында өткен сайлау кезінде Абайға қарсы жасалған оқиғадан кейін әділ билік айтқан беделді билердің қатарында Серікбай қажы да болған. Уәйіс ақын оған: <i>«Абайдың қасына айттың әділ билік, Қажеке, бір ісің жоқ бұған жетер...»</i> деп арнаған.</p>
+
+      <h3>Құлпытас пен өмір сүрген жылдары (1842–1905)</h3>
+      <p>Далалық зерттеу барысында Серікбай қажының құлпытасы алғаш рет ғылыми айналымға енгізіліп, ондағы жазу оқылды:</p>
+      <blockquote>«Әғузубилләһ, Бисмиллаһ, Куллу нәфсин зәикәтул әл маут. Хаж[ил]-хамраин Серікбай ибн Садырбай. Дүниядан кешді 63 жасында. Алла қабірін жәннәт қылғай әумин. 1905 жылда, 14 декабрде опат.»</blockquote>
+      <p>Осылайша, оның өмір сүрген жылдары <b>1842–1905</b> екені нақтыланып, Мекке мен Мәдинаға қажылыққа барғаны («Хажил-Харамаин») дәлелденді.</p>
+
+      <h3>Кіндікті медресесі мен жаңашыл мектепке сабақтастық</h3>
+      <p>1870 жылы Серікбай қажы Кіндікті қыстауында мешіт пен медресе ашып, Бұхарадан мударис <b>Ғалиақпар Мұхаметжанұлын</b> шақыртты. Оның алтыншы ұлы <b>Әбдірахман қари (1877–1931)</b> Семей мен Қазанда оқып келіп, Кіндікті медресесінде дәріс берді. Оның шәкірті <b>Әбілғазы Иманбекұлы</b> Арапшах медресесі мен Уфадағы «Ғалия» медресесін (1911–1915) бітіріп, Сергиопольде тұңғыш қазақ мектебін ашты және «Дарын мұғалім» курсын ұйымдастырды. Нұрмәди Жиылысов пен Шериаздан Сәметов Бақанаста жаңаша білім беру ісін жалғастырды.</p>
+
+      <div class="parchment-footer">
+        <div>
+          <button class="btn-accent" onclick="closeArticle(); openQuizModal();">Мақала бойынша викторинаны бастау</button>
+        </div>
+        <div class="wax-seal">ШҰБАРТАУ<br>1870</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ВИКТОРИНА ЖӘНЕ СЕРТИФИКАТ МОДАЛІ -->
+  <div class="quiz-overlay" id="quiz-modal">
+    <div class="quiz-box">
+      <div class="quiz-header">
+        <h2>Викторина және Сертификат</h2>
+        <button class="btn-outline" onclick="closeQuizModal()">Жабу</button>
+      </div>
+
+      <div class="quiz-tabs">
+        <button id="tab-gold" class="quiz-tab active" onclick="switchCertTab('gold')">Алтын сертификат (Викторина)</button>
+        <button id="tab-prem" class="quiz-tab" onclick="switchCertTab('prem')">Премиум сертификат (4 селфи)</button>
+      </div>
+
+      <!-- АЛТЫН СЕРТИФИКАТ БӨЛІМІ -->
+      <div id="section-gold">
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px;">
+          Сұлтанбейбарыс Нұртөлеуовтың мақаласын оқып, 10 сұрақтың кемінде <b>8-іне (80%)</b> дұрыс жауап беріңіз — <b>Алтын сертификат</b> ашылады.
+        </p>
+        <div id="quiz-questions"></div>
+        <button class="btn-primary" onclick="checkQuiz()">Нәтижені тексеру</button>
+        <div id="quiz-result" style="margin-top:12px;font-weight:600;"></div>
+
+        <div id="gold-cert-form" style="display:none;margin-top:16px;padding-top:14px;border-top:1px solid #d8c9a8;">
+          <div class="cert-form">
+            <input type="text" id="gold-name" placeholder="Оқушының аты-жөні (мысалы: Асқарова Аружан)" />
+            <input type="text" id="gold-school" placeholder="Мектебі мен сыныбы (міндетті емес)" />
+            <input type="text" id="gold-supervisor" placeholder="Жетекшісінің аты-жөні (міндетті емес)" />
+          </div>
+          <button class="btn-accent" onclick="generateCertificate('gold')">Алтын сертификатты жасау</button>
+        </div>
+      </div>
+
+      <!-- ПРЕМИУМ СЕРТИФИКАТ БӨЛІМІ -->
+      <div id="section-prem" style="display:none;">
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px;">
+          <b>Премиум сертификат</b> алу үшін 4 тарихи нысанның жанында түскен 4 селфиіңізді жүктеңіз. Суреттер ешқайда жіберілмейді — тек сіздің құрылғыңызда коллаж-дипломға біріктіріледі.
+        </p>
+        <div class="selfie-grid">
+          <div class="selfie-slot">
+            <b>1. Садырбай мазары</b><br>
+            <input type="file" accept="image/*" onchange="loadSelfie(0, this)" style="margin-top:6px;width:100%;font-size:11px;">
+            <img id="selfie-prev-0" alt="селфи 1">
+          </div>
+          <div class="selfie-slot">
+            <b>2. Кіндікті мешіті</b><br>
+            <input type="file" accept="image/*" onchange="loadSelfie(1, this)" style="margin-top:6px;width:100%;font-size:11px;">
+            <img id="selfie-prev-1" alt="селфи 2">
+          </div>
+          <div class="selfie-slot">
+            <b>3. Әулеттік қорым</b><br>
+            <input type="file" accept="image/*" onchange="loadSelfie(2, this)" style="margin-top:6px;width:100%;font-size:11px;">
+            <img id="selfie-prev-2" alt="селфи 3">
+          </div>
+          <div class="selfie-slot">
+            <b>4. Бақанас мектебі</b><br>
+            <input type="file" accept="image/*" onchange="loadSelfie(3, this)" style="margin-top:6px;width:100%;font-size:11px;">
+            <img id="selfie-prev-3" alt="селфи 4">
+          </div>
+        </div>
+        <div class="cert-form">
+          <input type="text" id="prem-name" placeholder="Оқушының аты-жөні" />
+          <input type="text" id="prem-school" placeholder="Мектебі мен сыныбы (міндетті емес)" />
+          <input type="text" id="prem-supervisor" placeholder="Жетекшісінің аты-жөні (міндетті емес)" />
+        </div>
+        <button class="btn-accent" onclick="generateCertificate('prem')">Премиум сертификатты жасау</button>
+      </div>
+
+      <div class="cert-preview" id="cert-preview" style="display:none;">
+        <canvas id="cert-canvas" width="1200" height="850"></canvas>
+        <div style="margin-top:10px;">
+          <button class="btn-primary" onclick="downloadCert()">Сертификатты жүктеп алу (PNG)</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -318,12 +536,11 @@
           {
             title: "Орналасуы және кіру бағыты",
             html: `<p>Маршрутымыз осы бірінші нүктеден басталады. Кесене Кіндікті төбесінен шамамен <b>2 км солтүстік-батысқа қарай, Бақанас өзенінің жағасында</b> орналасқан.</p>
-                   <p>Өзенге жақын салынғанымен, табиғи жер бедерінің ерекшелігіне байланысты айналасына су жиналмайды. Алдыңғы аласа қоршау қабырғасындағы ойық арқылы ішкі аулаға кіресіз. Келесі нысан — Кіндікті мешіті оңтүстік-шығыста 1,8 км жерде.</p>`
+                   <p>Өзенге жақын салынғанымен, табиғи жер бедерінің ерекшелігіне байланысты айналасына су жиналмайды. Алдыңғы аласа қоршау қабырғасындағы ойық арқылы ішкі аулаға кіресіз.</p>`
           },
           {
             title: "3D Сәулеті және қасиетті қорым",
-            html: `<p>3D модельде айқын көрініп тұрғандай, мазар қатар тұрған <b>қос шошақ күмбезден</b> және кең қоршаудан тұрады.</p>
-                   <p>Қазіргі уақытта кесене маңы өңірдің дәстүрлі қорымына айналған — далалық бақылау нәтижесінде оның айналасында <b>жетпіске жуық жерлеу орны</b> анықталды.</p>`
+            html: `<p>3D модельде айқын көрініп тұрғандай, мазар қатар тұрған <b>қос шошақ күмбезден</b> және кең қоршаудан тұрады. Айналасында <b>жетпіске жуық жерлеу орны</b> анықталды.</p>`
           }
         ]
       },
@@ -338,17 +555,15 @@
         guides: [
           {
             title: "Тарихы және Бұхарамен байланыс",
-            html: `<p>XIX ғасырдың екінші жартысында Серікбай қажы Семіз-Найман ішіндегі қоғамдық және діни-ағартушылық істердің басты ұйымдастырушысына айналды. <b>1870 жылы</b> өзінің Кіндікті қыстауында мешіт пен медресе салдырды.</p>
-                   <p>Медресеге дәстүрлі исламдық білім беру орталығы саналатын <b>Бұхарадан</b> қожа әулетінің өкілі, білікті мударис <b>Ғалиақпар Мұхаметжанұлын</b> арнайы шақыртты (Кәрібаев, 2013: 41). Жергілікті халық бұл нысанды <b>«Қажы мешіті»</b> немесе <b>«Кіндікті мешіті»</b> деп атайды.</p>`
+            html: `<p><b>1870 жылы</b> Серікбай қажы Кіндікті қыстауында мешіт пен медресе салдырып, <b>Бұхарадан</b> мударис <b>Ғалиақпар Мұхаметжанұлын</b> шақыртты (Кәрібаев, 2013: 41). Халық бұл нысанды «Қажы мешіті» немесе «Кіндікті мешіті» деп атайды.</p>`
           },
           {
             title: "Кіреберіс және келесі бағыт",
-            html: `<p>Мешіт Кіндікті төбесінде орналасқан. Ғимаратқа шығыс беткейіндегі негізгі есік арқылы кіресіз, ал төргі қабырға оңтүстік-батысқа — Құбылаға бағытталған.</p>
-                   <p>Мешіттен оңтүстік-шығысқа қарай небәрі 215 метр төмен түссеңіз, 3-нүкте — Серікбай қажы әулетінің қорымына жетесіз.</p>`
+            html: `<p>Мешіт Кіндікті төбесінде орналасқан. Ғимаратқа шығыс беткейіндегі негізгі есік арқылы кіресіз, төргі қабырға Құбылаға бағытталған. Оңтүстік-шығыста 215 м жерде — Серікбай қажы әулетінің қорымы.</p>`
           },
           {
             title: "3D Мешіт-медресе сәулеті",
-            html: `<p>3D модельді айналдырып қараңыз: бұл нысан тек құлшылық орны ғана емес, шәкірттер тұрақты білім алған медресе кешені болғандықтан, бірнеше бөлмелі құрылымнан тұрады.</p>`
+            html: `<p>Бұл нысан шәкірттер тұрақты білім алған медресе кешені болғандықтан, бірнеше бөлмелі құрылымнан тұрады.</p>`
           }
         ]
       },
@@ -363,18 +578,16 @@
         guides: [
           {
             title: "Серікбай қажының тарихи тұлғасы",
-            html: `<p>1898 жылы Ақшатаудағы Көшбике қонысында өткен Қоңыркөкше болысының сайлауы кезінде Абайға қарсы жасалған күш көрсету оқиғасынан кейін кінәлілерге билік айтып, құн кескен беделді билердің қатарында <b>Серікбай қажы</b> да болған.</p>
-                   <p>Ақын Уәйіс Абайды денесімен жауып қорғаса, Серікбай қажы дау-жанжалдың құқықтық тұрғыдан әділ шешілуіне тікелей қатысқан (Әлбеков, 2013: 183). Осы әділ билігіне қатысты Уәйіс ақынның мына өлең жолдары сақталған:</p>
+            html: `<p>1898 жылы Көшбикедегі сайлау кезінде Абайға қарсы жасалған оқиғадан кейін әділ билік айтқан билердің қатарында <b>Серікбай қажы</b> болған.</p>
                    <div class="poem-box">«Абайдың қасына айттың әділ билік,<br>Қажеке, бір ісің жоқ бұған жетер...»</div>`
           },
           {
-            title: "Орналасуы және кіру тәртібі",
-            html: `<p>Қорым Серікбай қажы салдырған мешіт-медресе орналасқан <b>Кіндікті төбесінің оңтүстік беткейінде</b> орналасқан.</p>
-                   <p>Қорымға арнайы белгіленген кіреберіс тұсынан әдеп сақтап кіру керек. Осы жерден оңтүстік-шығысқа қарай 1,45 км жүргенде маршруттың соңғы нүктесі — Бақанастағы алғашқы жаңашыл мектепке жетесіз.</p>`
+            title: "Орналасуы және құлпытас",
+            html: `<p>Қорым Кіндікті төбесінің оңтүстік беткейінде орналасқан. Құлпытас арқылы Серікбай қажының өмір сүрген жылдары <b>1842–1905</b> екені нақтыланды.</p>`
           },
           {
             title: "3D Құрылымы мен пантеон",
-            html: `<p>Далалық зерттеу барысында қорым аумағында Серікбай қажы әулетіне жататын шамамен <b>20–30 жерлеу орны</b> тіркелді. 3D модельден көрініп тұрғандай, қорым бірнеше бөліктен тұратын төртбұрышты қабырғалармен қоршалып, әулеттік пантеон қызметін атқарған.</p>`
+            html: `<p>Қорым аумағында <b>20–30 жерлеу орны</b> тіркелген, бірнеше бөліктен тұратын төртбұрышты қабырғалармен қоршалған.</p>`
           }
         ]
       },
@@ -389,44 +602,85 @@
         guides: [
           {
             title: "Тарихы мен негізін қалаушылар",
-            html: `<p>Бұл мектептің негізін <b>1920 жылы</b> қазақтың ерте оянған ұлдары білім алған әйгілі <b>«Ғалия» медресесінің түлегі</b>, Алаш мектебінің мұғалімі <b>Әбілғазы Иманбеков</b> пен жергілікті мұғалімдер <b>Нұрмади Жиылысов</b> және <b>Шериаздан Сәметов</b> ашқан.</p>
-                   <p>Бұл білім ордасында Бақанас өңірінің мақтаныштары — <b>Сәкен Нұғыманов</b> пен белгілі тарихшы-ғалым <b>Тілеуқажы Шойынбаев</b> білім алған.</p>`
+            html: `<p><b>1920 жылы</b> «Ғалия» медресесінің түлегі <b>Әбілғазы Иманбекұлы</b>, сондай-ақ <b>Нұрмади Жиылысов</b> пен <b>Шериаздан Сәметов</b> ашқан. Мұнда Сәкен Нұғыманов пен тарихшы Тілеуқажы Шойынбаев білім алған.</p>`
           },
           {
-            title: "Бағыт-бағдар және кіреберіс",
-            html: `<p>Бақанас өзенінің жағалауындағы орталық жолдан оңтүстік-шығыс беткейге қарай бұрыласыз. Негізгі кіреберіс ғимараттың алдыңғы қасбетінен басталады.</p>
-                   <p>Бұл — оқушылар саяхатын қорытындылайтын 4-нүкте. XIX ғасырдағы рухани-діни орталықтан XX ғасыр басындағы Алаш зиялылары ашқан жаңашыл білім ордасына дейінгі сабақтастықты осы жерден көреміз.</p>`
+            title: "Бағыт-бағдар",
+            html: `<p>Бақанас өзені жағалауындағы орталық жолдан оңтүстік-шығыс беткейге қарай орналасқан.</p>`
           },
           {
             title: "3D Сәулет ерекшелігі",
-            html: `<p>3D модельді саусақпен айналдырып қараңыз: ескі мектеп іргетасы табиғи тастан қаланып, қабырғалары жергілікті тәсілмен тұрғызылған. Терезе ойықтары сынып бөлмелеріне күн сәулесі молынан түсетіндей етіп орналастырылған.</p>`
+            html: `<p>Ескі мектеп іргетасы табиғи тастан қаланып, терезелері күн сәулесі молынан түсетіндей етіп жасалған.</p>`
           }
         ]
       }
     ];
 
+    // Мақала бойынша 10 викторина сұрағы (8/10 = 80%)
+    const quizData = [
+      {
+        q: "1. Серікбай қажының Кіндікті мешіт-медресесін салдырған жылы?",
+        opts: ["1860 жыл", "1870 жыл", "1898 жыл", "1920 жыл"],
+        ans: 1
+      },
+      {
+        q: "2. Серікбай қажы Бұхарадан шақыртқан білікті мударистің есімі кім?",
+        opts: ["Ғалиақпар Мұхаметжанұлы", "Сабыржан Ғаббасов", "Мұхамеджан Тынышбайұлы", "Омар Қаймолдин"],
+        ans: 0
+      },
+      {
+        q: "3. Құлпытас жазуы бойынша Серікбай қажының өмір сүрген жылдары?",
+        opts: ["1835–1900 жж.", "1842–1905 жж.", "1850–1912 жж.", "1848–1918 жж."],
+        ans: 1
+      },
+      {
+        q: "4. Құлпытастағы «Хажил-Харамаин» атағы нені білдіреді?",
+        opts: ["Болыс болғанын", "Мешіт салғанын", "Мекке мен Мәдинаға қажылыққа барғанын", "Абаймен құда болғанын"],
+        ans: 2
+      },
+      {
+        q: "5. Серікбай қажының құда болған ұлы ақыны кім?",
+        opts: ["Шәкәрім Құдайбердіұлы", "Біржан сал", "Абай Құнанбайұлы", "Уәйіс ақын"],
+        ans: 2
+      },
+      {
+        q: "6. Құдайбергеннің үйіне ағаш тасыған керуен ауа райына байланысты жүк түсірген жер қалай аталады?",
+        opts: ["Қызылшілік", "Ағаш үйген", "Көшбике", "Ақшатау"],
+        ans: 1
+      },
+      {
+        q: "7. Семей мен Қазанда оқып келіп, Кіндікті медресесінде дәріс берген Серікбай қажының ұлы?",
+        opts: ["Құдайберген", "Керімтай", "Әбдірахман қари", "Тәңірберген"],
+        ans: 2
+      },
+      {
+        q: "8. Кіндікті медресесінен бастап, Уфадағы «Ғалия» медресесін бітіріп, Сергиопольде тұңғыш қазақ мектебін ашқан шәкірт?",
+        opts: ["Әбілғазы Иманбекұлы", "Сәкен Нұғыманов", "Тілеуқажы Шойынбаев", "Қазы Нұрмұхамедұлы"],
+        ans: 0
+      },
+      {
+        q: "9. 1898 жылы Көшбике қонысында өткен сайлауда Абайға қарсы оқиғадан кейін әділ билік айтқан Серікбай қажыға арнап өлең жазған ақын?",
+        opts: ["Әріп Тәңірбергенұлы", "Уәйіс ақын", "Біржан сал", "Ақтамберді жырау"],
+        ans: 1
+      },
+      {
+        q: "10. Әбдірахман қари өмірінің соңғы кезеңінде қай қалада тұрып, 1931 жылы дүние салған?",
+        opts: ["Бұхара", "Уфа", "Семей (Алаш қаласы)", "Қазан"],
+        ans: 2
+      }
+    ];
+
     const map = L.map('map', { zoomControl: false }).setView([47.464712, 79.043753], 14);
-
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-      attribution: 'Esri Satellite'
-    }).addTo(map);
-
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      opacity: 0.35,
-      attribution: '© OpenStreetMap'
-    }).addTo(map);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: 'Esri Satellite' }).addTo(map);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { opacity: 0.35, attribution: '© OpenStreetMap' }).addTo(map);
 
     const cardsContainer = document.getElementById('cards-container');
     const routeCoords = places.map(p => [p.lat, p.lng]);
-
-    const routeLine = L.polyline(routeCoords, {
-      color: '#f59e0b', weight: 5, opacity: 0.9, dashArray: '10, 8'
-    }).addTo(map);
+    const routeLine = L.polyline(routeCoords, { color: '#f59e0b', weight: 5, opacity: 0.9, dashArray: '10, 8' }).addTo(map);
 
     places.forEach((place, index) => {
       const markerHtml = `<div style="background:#1e3a8a;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.4);">${place.id}</div>`;
       const icon = L.divIcon({ html: markerHtml, className: '', iconSize: [30, 30], iconAnchor: [15, 15] });
-
       const marker = L.marker([place.lat, place.lng], { icon }).addTo(map);
       marker.bindPopup(`<b>${place.id}. ${place.name}</b><br><button onclick="open3DModal(${index})" style="margin-top:6px;background:#d97706;color:#fff;border:none;padding:5px 10px;border-radius:6px;cursor:pointer;">3D Нұсқаулықты ашу</button>`);
       marker.on('click', () => walkToPlace(index));
@@ -456,42 +710,30 @@
       toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3500);
     }
 
-    const charIcon = L.divIcon({
-      html: `<div class="character-marker"></div>`,
-      className: '', iconSize: [40, 40], iconAnchor: [20, 20]
-    });
+    const charIcon = L.divIcon({ html: `<div class="character-marker"></div>`, className: '', iconSize: [40, 40], iconAnchor: [20, 20] });
     let charMarker = L.marker(routeCoords[0], { icon: charIcon, zIndexOffset: 1000 }).addTo(map);
     let walkInterval = null;
     let currentPlaceIndex = 0;
 
     function walkToPlace(targetIndex) {
       if (walkInterval) clearInterval(walkInterval);
-
       const startPos = charMarker.getLatLng();
       const target = places[targetIndex];
       const endPos = L.latLng(target.lat, target.lng);
-
       document.querySelectorAll('.place-card').forEach(c => c.classList.remove('active'));
       document.getElementById(`card-${targetIndex}`).classList.add('active');
-
       if (startPos.distanceTo(endPos) < 5) {
         currentPlaceIndex = targetIndex;
         map.flyTo(endPos, 16, { duration: 0.8 });
         return;
       }
-
       let step = 0;
       const totalSteps = 50;
-
       walkInterval = setInterval(() => {
         step++;
         const t = step / totalSteps;
-        const lat = startPos.lat + (endPos.lat - startPos.lat) * t;
-        const lng = startPos.lng + (endPos.lng - startPos.lng) * t;
-
-        charMarker.setLatLng([lat, lng]);
-        map.panTo([lat, lng], { animate: false });
-
+        charMarker.setLatLng([startPos.lat + (endPos.lat - startPos.lat) * t, startPos.lng + (endPos.lng - startPos.lng) * t]);
+        map.panTo(charMarker.getLatLng(), { animate: false });
         if (step >= totalSteps) {
           clearInterval(walkInterval);
           currentPlaceIndex = targetIndex;
@@ -499,90 +741,52 @@
         }
       }, 30);
     }
+    function focusPlace(index) { walkToPlace(index); }
+    function startVirtualWalk() { walkToPlace((currentPlaceIndex + 1) % places.length); }
 
-    function focusPlace(index) {
-      walkToPlace(index);
-    }
-
-    function startVirtualWalk() {
-      const nextIndex = (currentPlaceIndex + 1) % places.length;
-      walkToPlace(nextIndex);
-    }
-
-    // Фондық әуенді басқару (samaltau.mp3)
+    // Фондық әуен (saryarqa.m4a)
     const bgMusic = document.getElementById('bg-music');
     const audioBtn = document.getElementById('audio-toggle');
     const audioIcon = document.getElementById('audio-icon');
     const audioLabel = document.getElementById('audio-label');
-    let audioStarted = false;
-    let isMuted = false;
-
+    let audioStarted = false, isMuted = false;
     const iconOn = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>`;
     const iconOff = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>`;
-
     function updateAudioUI() {
-      if (isMuted || bgMusic.muted) {
-        audioBtn.classList.add('muted');
-        audioIcon.innerHTML = iconOff;
-        audioLabel.textContent = 'Дыбыссыз';
-      } else {
-        audioBtn.classList.remove('muted');
-        audioIcon.innerHTML = iconOn;
-        audioLabel.textContent = 'Әуен';
-      }
+      audioBtn.classList.toggle('muted', isMuted || bgMusic.muted);
+      audioIcon.innerHTML = (isMuted || bgMusic.muted) ? iconOff : iconOn;
+      audioLabel.textContent = (isMuted || bgMusic.muted) ? 'Дыбыссыз' : 'Әуен';
     }
-
     function startAudioIfNeeded() {
       if (audioStarted || isMuted) return;
       audioStarted = true;
       bgMusic.volume = 0.4;
-      bgMusic.play().catch(() => {
-        audioStarted = false;
-      });
+      bgMusic.play().catch(() => { audioStarted = false; });
     }
-
     function toggleAudio() {
       if (!audioStarted && !isMuted) {
-        isMuted = false;
-        audioStarted = true;
-        bgMusic.volume = 0.4;
-        bgMusic.play().catch(() => {});
+        isMuted = false; audioStarted = true; bgMusic.volume = 0.4; bgMusic.play().catch(() => {});
       } else {
-        isMuted = !isMuted;
-        bgMusic.muted = isMuted;
-        if (!isMuted && bgMusic.paused) {
-          bgMusic.play().catch(() => {});
-        }
+        isMuted = !isMuted; bgMusic.muted = isMuted;
+        if (!isMuted && bgMusic.paused) bgMusic.play().catch(() => {});
       }
       updateAudioUI();
     }
-
     document.addEventListener('pointerdown', startAudioIfNeeded, { once: true });
 
-    let userMarker = null;
-    let navLine = null;
-    let userCoords = null;
-
+    let userMarker = null, navLine = null, userCoords = null;
     function locateUser() {
-      if (!navigator.geolocation) {
-        showToast("Браузер GPS-ті қолдамайды");
-        return;
-      }
+      if (!navigator.geolocation) { showToast("Браузер GPS-ті қолдамайды"); return; }
       showToast("Сіздің нақты орныңыз анықталуда...");
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           userCoords = [pos.coords.latitude, pos.coords.longitude];
           if (userMarker) map.removeLayer(userMarker);
-          userMarker = L.circleMarker(userCoords, {
-            radius: 9, fillColor: "#2563eb", color: "#fff", weight: 3, fillOpacity: 1
-          }).addTo(map).bindPopup("Сіз осындасыз").openPopup();
-
+          userMarker = L.circleMarker(userCoords, { radius: 9, fillColor: "#2563eb", color: "#fff", weight: 3, fillOpacity: 1 }).addTo(map).bindPopup("Сіз осындасыз").openPopup();
           map.flyTo(userCoords, 15);
-          showToast("GPS орныңыз анықталды! Енді нысаннан «Бағыт» түймесін басыңыз.");
+          showToast("GPS орныңыз анықталды!");
         },
-        () => {
-          showToast("GPS қосылмаған. Телефонда геолокацияға рұқсат беріңіз.");
-        },
+        () => showToast("GPS қосылмаған. Телефонда геолокацияға рұқсат беріңіз."),
         { enableHighAccuracy: true }
       );
     }
@@ -590,76 +794,45 @@
     async function buildRouteTo(index) {
       const target = places[index];
       const hadGps = !!userCoords;
-      if (!userCoords) {
-        showToast("Алдымен «Менің GPS орным» батырмасын басыңыз, әзірге 1-нүктеден бағыт сызылды.");
-        userCoords = [places[0].lat, places[0].lng];
-      }
-
-      const url = `https://router.project-osrm.org/route/v1/driving/${userCoords[1]},${userCoords[0]};${target.lng},${target.lat}?overview=full&geometries=geojson`;
+      if (!userCoords) { showToast("Алдымен GPS түймесін басыңыз, әзірге 1-нүктеден бағыт сызылды."); userCoords = [places[0].lat, places[0].lng]; }
       try {
-        const res = await fetch(url);
+        const res = await fetch(`https://router.project-osrm.org/route/v1/driving/${userCoords[1]},${userCoords[0]};${target.lng},${target.lat}?overview=full&geometries=geojson`);
         const data = await res.json();
-        if (data.routes && data.routes.length > 0) {
+        if (data.routes?.length) {
           const route = data.routes[0];
           const coords = route.geometry.coordinates.map(c => [c[1], c[0]]);
           if (navLine) map.removeLayer(navLine);
-
           navLine = L.polyline(coords, { color: '#2563eb', weight: 6 }).addTo(map);
           map.fitBounds(navLine.getBounds(), { padding: [60, 60] });
-
-          const distKm = (route.distance / 1000).toFixed(2);
-          const mins = Math.ceil(route.duration / 60);
-          document.getElementById('route-status').textContent = `Бағыт: ${target.name} • ${distKm} км (~${mins} мин)`;
-          showToast(`Бағыт сызылды: ${distKm} км`);
+          showToast(`Бағыт сызылды: ${(route.distance / 1000).toFixed(2)} км`);
         }
-      } catch (e) {
-        showToast("Интернет байланысын тексеріңіз");
-      }
+      } catch (e) { showToast("Интернет байланысын тексеріңіз"); }
       if (!hadGps) userCoords = null;
     }
 
     function switchView(mode) {
       const mv = document.getElementById('mv');
       const photoView = document.getElementById('photo-view');
-      const btn3d = document.getElementById('btn-view-3d');
-      const btnPhoto = document.getElementById('btn-view-photo');
-
-      if (mode === '3d') {
-        mv.style.display = 'block';
-        photoView.style.display = 'none';
-        btn3d.classList.add('active');
-        btnPhoto.classList.remove('active');
-      } else {
-        mv.style.display = 'none';
-        photoView.style.display = 'flex';
-        btnPhoto.classList.add('active');
-        btn3d.classList.remove('active');
-      }
+      document.getElementById('btn-view-3d').classList.toggle('active', mode === '3d');
+      document.getElementById('btn-view-photo').classList.toggle('active', mode === 'photo');
+      mv.style.display = mode === '3d' ? 'block' : 'none';
+      photoView.style.display = mode === 'photo' ? 'flex' : 'none';
     }
 
     const visited = new Set();
     const statusEl = document.getElementById('route-status');
-
     function open3DModal(index) {
       const place = places[index];
       document.getElementById('modal-title').textContent = `${place.id}. ${place.name}`;
-      
-      const mv = document.getElementById('mv');
-      mv.src = place.model;
-
-      const photoImg = document.getElementById('modal-photo');
-      photoImg.src = place.photo;
-
+      document.getElementById('mv').src = place.model;
+      document.getElementById('modal-photo').src = place.photo;
       switchView('3d');
-
       visited.add(index);
       document.getElementById(`card-${index}`).classList.add('visited');
       statusEl.textContent = `${places.length} тарихи нысан. Зерттелгені: ${visited.size}`;
-
       const tabsEl = document.getElementById('guide-tabs');
       const contentEl = document.getElementById('guide-content');
       tabsEl.innerHTML = '';
-
       const addNext = () => {
         if (index >= places.length - 1) return;
         const b = document.createElement('button');
@@ -668,7 +841,6 @@
         b.onclick = () => { focusPlace(index + 1); open3DModal(index + 1); };
         contentEl.appendChild(b);
       };
-
       place.guides.forEach((g, idx) => {
         const btn = document.createElement('button');
         btn.className = `guide-tab ${idx === 0 ? 'active' : ''}`;
@@ -681,29 +853,207 @@
         };
         tabsEl.appendChild(btn);
       });
-
       contentEl.innerHTML = `<h4>${place.guides[0].title}</h4>${place.guides[0].html}`;
       addNext();
       document.getElementById('modal-3d').classList.add('open');
       document.querySelector('.guide-panel').scrollTop = 0;
     }
+    function close3DModal() { document.getElementById('modal-3d').classList.remove('open'); }
 
-    function close3DModal() {
-      document.getElementById('modal-3d').classList.remove('open');
+    // Мақала (көне хат) терезесі
+    function openArticle() { document.getElementById('article-modal').classList.add('open'); }
+    function closeArticle() { document.getElementById('article-modal').classList.remove('open'); }
+
+    // Викторина және Сертификат
+    const qContainer = document.getElementById('quiz-questions');
+    quizData.forEach((item, qi) => {
+      const div = document.createElement('div');
+      div.className = 'q-item';
+      div.innerHTML = `<p>${item.q}</p>` + item.opts.map((opt, oi) =>
+        `<label class="q-opt"><input type="radio" name="q${qi}" value="${oi}"> ${opt}</label>`
+      ).join('');
+      qContainer.appendChild(div);
+    });
+
+    function openQuizModal() { document.getElementById('quiz-modal').classList.add('open'); }
+    function closeQuizModal() { document.getElementById('quiz-modal').classList.remove('open'); }
+    function switchCertTab(tab) {
+      document.getElementById('tab-gold').classList.toggle('active', tab === 'gold');
+      document.getElementById('tab-prem').classList.toggle('active', tab === 'prem');
+      document.getElementById('section-gold').style.display = tab === 'gold' ? 'block' : 'none';
+      document.getElementById('section-prem').style.display = tab === 'prem' ? 'block' : 'none';
+      document.getElementById('cert-preview').style.display = 'none';
     }
 
+    let quizScore = 0;
+    function checkQuiz() {
+      let score = 0;
+      quizData.forEach((item, qi) => {
+        const checked = document.querySelector(`input[name="q${qi}"]:checked`);
+        if (checked && Number(checked.value) === item.ans) score++;
+      });
+      quizScore = score;
+      const resEl = document.getElementById('quiz-result');
+      if (score >= 8) {
+        resEl.style.color = '#2f5d58';
+        resEl.textContent = `Құттықтаймыз! Нәтиже: ${score} / ${quizData.length} (${Math.round(score / quizData.length * 100)}%). Алтын сертификат ашылды!`;
+        document.getElementById('gold-cert-form').style.display = 'block';
+      } else {
+        resEl.style.color = '#9a3412';
+        resEl.textContent = `Нәтиже: ${score} / ${quizData.length} (${Math.round(score / quizData.length * 100)}%). Сертификат алу үшін кемінде 8 дұрыс жауап (80%) қажет. Мақаланы қайта оқып көріңіз!`;
+        document.getElementById('gold-cert-form').style.display = 'none';
+      }
+    }
+
+    const selfies = [null, null, null, null];
+    function loadSelfie(idx, input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          selfies[idx] = img;
+          const prev = document.getElementById(`selfie-prev-${idx}`);
+          prev.src = e.target.result;
+          prev.style.display = 'block';
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function generateCertificate(type) {
+      const name = document.getElementById(type === 'gold' ? 'gold-name' : 'prem-name').value.trim();
+      const school = document.getElementById(type === 'gold' ? 'gold-school' : 'prem-school').value.trim();
+      const supervisor = document.getElementById(type === 'gold' ? 'gold-supervisor' : 'prem-supervisor').value.trim();
+      if (!name) { showToast("Аты-жөніңізді жазыңыз!"); return; }
+      if (type === 'prem' && selfies.some(s => !s)) {
+        showToast("Премиум сертификат үшін барлық 4 селфиді жүктеңіз!");
+        return;
+      }
+
+      const canvas = document.getElementById('cert-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+
+      // Фон
+      ctx.fillStyle = type === 'prem' ? '#1f2526' : '#faf5e8';
+      ctx.fillRect(0, 0, W, H);
+
+      // Жиек
+      const borderColor = type === 'prem' ? '#d4a359' : '#9a6b32';
+      ctx.strokeStyle = borderColor;
+      ctx.lineWidth = 10;
+      ctx.strokeRect(24, 24, W - 48, H - 48);
+      ctx.lineWidth = 2;
+      ctx.strokeRect(40, 40, W - 80, H - 80);
+
+      // Мәтін түсі
+      const mainText = type === 'prem' ? '#f3ecdc' : '#232a2c';
+      const subText = type === 'prem' ? '#d8c9a8' : '#5d4a2f';
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = borderColor;
+      ctx.font = 'bold 20px "Noto Sans", sans-serif';
+      ctx.fillText('ШҰБАРТАУ — БАҚАНАС 3D ТАРИХИ ЭКСПЕДИЦИЯСЫ', W / 2, 100);
+
+      ctx.fillStyle = mainText;
+      ctx.font = 'bold 52px "Noto Serif", serif';
+      ctx.fillText(type === 'prem' ? 'ПРЕМИУМ СЕРТИФИКАТ' : 'АЛТЫН СЕРТИФИКАТ', W / 2, 175);
+
+      ctx.fillStyle = subText;
+      ctx.font = 'italic 22px "Noto Serif", serif';
+      ctx.fillText(type === 'prem' ? 'Далалық экспедицияны толық аяқтаған зерттеушіге' : 'Ғылыми мақала бойынша викторинадан сәтті өткені үшін', W / 2, 220);
+
+      ctx.fillStyle = borderColor;
+      ctx.font = 'bold 42px "Noto Serif", serif';
+      ctx.fillText(name, W / 2, 305);
+
+      if (school) {
+        ctx.fillStyle = subText;
+        ctx.font = '20px "Noto Sans", sans-serif';
+        ctx.fillText(school, W / 2, 342);
+      }
+
+      if (supervisor) {
+        ctx.fillStyle = mainText;
+        ctx.font = 'italic 19px "Noto Serif", serif';
+        ctx.fillText(`Жетекшісі: ${supervisor}`, W / 2, school ? 372 : 345);
+      }
+
+      if (type === 'gold') {
+        ctx.fillStyle = mainText;
+        ctx.font = '22px "Noto Sans", sans-serif';
+        ctx.fillText(`«Серікбай қажының ағартушылық қызметі» мақаласы бойынша`, W / 2, 440);
+        ctx.fillText(`${quizScore} / ${quizData.length} сұраққа (${Math.round(quizScore / quizData.length * 100)}%) дұрыс жауап беріп,`, W / 2, 478);
+        ctx.fillText(`«Шұбартаудың жас өлкетанушысы» атағын иеленді.`, W / 2, 516);
+      } else {
+        // 4 селфи коллаж
+        const labels = ['Садырбай мазары', 'Кіндікті мешіті', 'Әулеттік қорым', 'Бақанас мектебі'];
+        const slotW = 240, slotH = 170, gap = 28;
+        const startX = (W - (slotW * 4 + gap * 3)) / 2;
+        const startY = 400;
+        selfies.forEach((img, i) => {
+          const x = startX + i * (slotW + gap);
+          ctx.strokeStyle = borderColor;
+          ctx.lineWidth = 3;
+          ctx.strokeRect(x - 3, startY - 3, slotW + 6, slotH + 6);
+          ctx.drawImage(img, x, startY, slotW, slotH);
+          ctx.fillStyle = subText;
+          ctx.font = '15px "Noto Sans", sans-serif';
+          ctx.fillText(labels[i], x + slotW / 2, startY + slotH + 26);
+        });
+      }
+
+      // Төменгі бөлім (жоба авторы және күн)
+      const today = new Date().toLocaleDateString('kk-KZ');
+      const code = `SHB-${type === 'prem' ? 'PREM' : 'GOLD'}-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      ctx.strokeStyle = borderColor;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(100, 680);
+      ctx.lineTo(W - 100, 680);
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = mainText;
+      ctx.font = 'bold 18px "Noto Serif", serif';
+      ctx.fillText('Жоба авторы:', 110, 725);
+      ctx.fillStyle = borderColor;
+      ctx.font = 'bold 20px "Noto Serif", serif';
+      ctx.fillText('Нұртөлеуов Сұлтанбейбарыс Талғатұлы', 110, 755);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = subText;
+      ctx.font = '17px "Noto Sans", sans-serif';
+      ctx.fillText(`Берілген күні: ${today}`, W - 110, 725);
+      ctx.fillText(`Сертификат № ${code}`, W - 110, 755);
+
+      document.getElementById('cert-preview').style.display = 'block';
+    }
+
+    function downloadCert() {
+      const canvas = document.getElementById('cert-canvas');
+      const link = document.createElement('a');
+      link.download = 'shubartau-certificate.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // Кіріспе экран
     (() => {
       const intro = document.createElement('div');
       intro.className = 'intro';
       intro.innerHTML = `<div><h2>Шұбартаудың киелі мекендеріне экспедиция</h2>
-        <p>Бақанас бойымен төрт тарихи нысанды зерттеңіз: кесене, мешіт, қорым және алғашқы жаңашыл мектеп.</p>
+        <p>Бақанас бойымен төрт тарихи нысанды зерттеңіз: кесене, мешіт, қорым және алғашқы жаңашыл мектеп. Мақаланы оқып, викторинадан өтіңіз және арнайы сертификат алыңыз.</p>
         <button class="btn-accent">Экспедицияны бастау</button>
         <button class="btn-outline">Картаны ашу</button></div>`;
       document.body.appendChild(intro);
       const [start, explore] = intro.querySelectorAll('button');
       start.onclick = () => { startAudioIfNeeded(); intro.remove(); focusPlace(0); };
       explore.onclick = () => { startAudioIfNeeded(); intro.remove(); };
-
       map.invalidateSize();
       map.fitBounds(routeLine.getBounds(), { padding: [50, 50] });
     })();
