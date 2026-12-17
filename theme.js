@@ -24,20 +24,25 @@
     if (!e.target.closest('#menu-btn, #tools')) tools.classList.remove('open');
   });
 
-  // Телефонда төменге тартқанда авторлар блогын шығару, жоғары тартқанда жасыру
+  // Тек төменгі #nav панелін жоғары көтергенде авторлар блогы шығады, төмен түсіргенде жабылады
   const credits = document.querySelector('.credits-box');
-  let touchStartY = 0;
+  let navStartY = 0;
   if (credits) {
-    document.addEventListener('touchstart', e => {
-      if (window.innerWidth <= 759) touchStartY = e.touches[0].clientY;
+    nav.addEventListener('touchstart', e => {
+      if (window.innerWidth <= 759) navStartY = e.touches[0].clientY;
     }, { passive: true });
 
-    document.addEventListener('touchmove', e => {
+    nav.addEventListener('touchmove', e => {
       if (window.innerWidth > 759) return;
-      const dy = e.touches[0].clientY - touchStartY;
-      if (dy > 24) credits.classList.add('revealed');
-      else if (dy < -24) credits.classList.remove('revealed');
+      const dy = navStartY - e.touches[0].clientY;
+      if (dy > 16) credits.classList.add('open');
+      else if (dy < -16) credits.classList.remove('open');
     }, { passive: true });
+
+    document.addEventListener('click', e => {
+      if (window.innerWidth > 759) return;
+      if (!e.target.closest('.credits-box, #nav')) credits.classList.remove('open');
+    });
   }
 
   map.invalidateSize();
