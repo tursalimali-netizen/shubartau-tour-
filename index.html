@@ -1010,6 +1010,9 @@
     }
 
     const selfies = [null, null, null, null];
+    const signatureImg = new Image();
+    signatureImg.src = 'signature.png';
+
     function loadSelfie(idx, input) {
       const file = input.files[0];
       if (!file) return;
@@ -1110,7 +1113,7 @@
         });
       }
 
-      // Төменгі бөлім (жоба авторы және күн)
+      // Төменгі бөлім (жоба авторы, қолтаңба және күн)
       const today = new Date().toLocaleDateString('kk-KZ');
       const code = `SHB-${type === 'prem' ? 'PREM' : 'GOLD'}-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
 
@@ -1128,6 +1131,18 @@
       ctx.fillStyle = borderColor;
       ctx.font = 'bold 20px "Noto Serif", serif';
       ctx.fillText('Нұртөлеуов Сұлтанбейбарыс Талғатұлы', 110, 755);
+
+      // Досыңыздың қолтаңбасын салу
+      if (signatureImg.complete && signatureImg.naturalWidth > 0) {
+        ctx.save();
+        if (type === 'prem') {
+          ctx.filter = 'invert(1) brightness(1.1)';
+        } else {
+          ctx.globalCompositeOperation = 'multiply';
+        }
+        ctx.drawImage(signatureImg, 470, 688, 170, 95);
+        ctx.restore();
+      }
 
       ctx.textAlign = 'right';
       ctx.fillStyle = subText;
