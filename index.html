@@ -1168,20 +1168,20 @@
       ctx.textAlign = 'left';
       ctx.fillStyle = textColor;
 
-      // 1. Оқушының аты-жөні (сызықтың үстіне)
+     // 1. Оқушының аты-жөні (сызықтың үстіне)
       ctx.font = 'bold 26px "Noto Serif", serif';
-      ctx.fillText(name, 595, 460);
+      ctx.fillText(name, 595, 444);
 
       // 2. Мектебі мен сыныбы
       if (school) {
         ctx.font = '600 22px "Noto Sans", sans-serif';
-        ctx.fillText(school, 635, 504);
+        ctx.fillText(school, 635, 486);
       }
 
       // 3. Жетекшісі
       if (supervisor) {
         ctx.font = '600 22px "Noto Sans", sans-serif';
-        ctx.fillText(supervisor, 560, 548);
+        ctx.fillText(supervisor, 540, 530);
       }
 
       // 4. Күні және нөмірі (төменгі оң жақ)
