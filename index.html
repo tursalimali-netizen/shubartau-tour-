@@ -33,7 +33,44 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans', system-ui, sans-serif; }
     h1, h2, h3, h4, .header-title h1 { font-family: 'Noto Serif', Georgia, serif; }
-    body, html { height: 100%; width: 100%; overflow: hidden; background: var(--bg); color: var(--text); }
+    body, html { height: 100%; width: 100%; overflow: hidden; background: var(--bg); color: var(--text); transition: background 0.3s, color 0.3s; }
+
+    /* ===== БҮКІЛ ПЛАТФОРМАНЫҢ ТҮН РЕЖИМІ ===== */
+    body.night-theme {
+      --bg: #12171b;
+      --card: #1a2126;
+      --text: #f3ecdc;
+      --muted: #b0a999;
+      --sand: #8c7a58;
+    }
+    body.night-theme .place-card { border-color: #2f3a40; background: #1a2126; color: #f3ecdc; }
+    body.night-theme .place-card.active { background: #222b31; border-color: var(--accent); }
+    body.night-theme .guide-content p { color: #e2dccd; }
+    body.night-theme .poem-box { background: #252019; color: #ebdcb9; }
+    body.night-theme .quiz-box,
+    body.night-theme .shezhire-box { background: #1a2126; color: #f3ecdc; }
+    body.night-theme .q-item,
+    body.night-theme .audio-card,
+    body.night-theme .explorer-item,
+    body.night-theme .stat-box { background: #222a30; border-color: #344047; color: #f3ecdc; }
+    body.night-theme .q-opt:hover { background: #2c363e; }
+    body.night-theme .cert-form input,
+    body.night-theme .cert-form select,
+    body.night-theme .cert-form textarea,
+    body.night-theme .verify-input { background: #222a30; color: #f3ecdc; border-color: #46535c; }
+    body.night-theme .parchment {
+      background: #231d16; background-image: none; color: #efe5d1;
+      border-color: #6b5332; outline-color: #231d16;
+    }
+    body.night-theme .parchment h2,
+    body.night-theme .parchment h3 { color: #f3d299; }
+    body.night-theme .parchment blockquote { background: rgba(212, 163, 89, 0.12); color: #e8d8b7; }
+    body.night-theme .parchment-meta,
+    body.night-theme .parchment-stamp { color: #d8c9a8; border-color: #8c7a58; }
+    body.night-theme .quiz-tab { background: #2a333a; color: #e2dccd; }
+    body.night-theme .quiz-tab.active { background: var(--accent); color: #fff; }
+    body.night-theme .btn-outline { color: #f3ecdc; border-color: #5d6667; }
+    body.night-theme #map { filter: brightness(0.76) contrast(1.05); }
 
     header {
       position: absolute; top: 0; left: 0; right: 0; z-index: 1000;
@@ -57,6 +94,8 @@
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-accent:hover { background: #7d5526; }
     .btn-outline { background: transparent; border: 1px solid #b9b2a1; color: var(--text); }
+    .btn-danger { background: #8f2d23; color: #fff; }
+    .btn-danger:hover { background: #702119; }
 
     .btn-audio {
       background: transparent;
@@ -66,6 +105,15 @@
     .btn-audio:hover { background: #ffffff14; border-color: #f3ecdc; }
     .btn-audio.muted { border-color: #5d6667; color: #a3a39b; }
     .btn-audio svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    .lang-switch {
+      display: inline-flex; border: 1px solid var(--sand); border-radius: 6px; overflow: hidden;
+    }
+    .lang-switch button {
+      border-radius: 0; padding: 5px 9px; min-height: 32px; font-size: 11.5px;
+      background: transparent; color: var(--sand);
+    }
+    .lang-switch button.active { background: var(--accent); color: #fff; }
 
     #map { position: absolute; inset: 74px 0 0 0; height: auto; width: auto; z-index: 1; }
 
@@ -85,7 +133,7 @@
       border-color: var(--sand) !important;
       font-family: 'Noto Serif', serif;
     }
-    .leaflet-popup-content-wrapper { border-radius: 8px; background: var(--card); }
+    .leaflet-popup-content-wrapper { border-radius: 8px; background: var(--card); color: var(--text); }
     .leaflet-popup-content button { background: var(--accent) !important; }
 
     .bottom-sheet {
@@ -149,7 +197,7 @@
     }
     model-viewer { width: 100%; height: 100%; --poster-color: transparent; transition: filter 0.4s ease; }
 
-    /* Күн/Түн және Дыбыстық ландшафт басқару панелі */
+    /* Төменгі дыбыс панелі: тек Дала желі және Өшіру */
     .ambient-bar {
       position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
       z-index: 20; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
@@ -157,12 +205,9 @@
       border: 1px solid rgba(216, 201, 168, 0.35);
       padding: 6px 10px; border-radius: 999px; max-width: 96%;
     }
-    .ambient-bar .sep {
-      width: 1px; background: rgba(216, 201, 168, 0.35); margin: 2px 2px;
-    }
     .amb-btn {
       background: transparent; color: #f3ecdc; border: 1px solid transparent;
-      padding: 4px 10px; min-height: 28px; font-size: 11.5px; border-radius: 999px;
+      padding: 4px 12px; min-height: 28px; font-size: 12px; border-radius: 999px;
       white-space: nowrap;
     }
     .amb-btn:hover { background: rgba(255,255,255,0.12); }
@@ -237,26 +282,15 @@
       color: #1f160d; margin-bottom: 10px;
       border-bottom: 2px solid #9a6b32; padding-bottom: 12px;
     }
-    .parchment-meta {
-      font-style: italic; font-size: 14px; color: #5c4324; margin-bottom: 22px;
-    }
-    .parchment h3 {
-      font-family: 'Noto Serif', serif; font-size: 18px;
-      color: #5c3a14; margin: 24px 0 10px;
-    }
-    .parchment p {
-      font-family: 'Noto Serif', serif; font-size: 15px;
-      line-height: 1.8; text-align: justify; margin-bottom: 12px;
-    }
+    .parchment-meta { font-style: italic; font-size: 14px; color: #5c4324; margin-bottom: 22px; }
+    .parchment h3 { font-family: 'Noto Serif', serif; font-size: 18px; color: #5c3a14; margin: 24px 0 10px; }
+    .parchment p { font-family: 'Noto Serif', serif; font-size: 15px; line-height: 1.8; text-align: justify; margin-bottom: 12px; }
     .parchment blockquote {
       border-left: 3px solid #9a6b32; padding: 10px 16px;
       margin: 14px 0; font-style: italic; background: rgba(154,107,50,0.08);
       color: #422c12; line-height: 1.7;
     }
-    .parchment ol {
-      padding-left: 22px; margin-bottom: 14px; font-family: 'Noto Serif', serif;
-      font-size: 14px; line-height: 1.7;
-    }
+    .parchment ol { padding-left: 22px; margin-bottom: 14px; font-family: 'Noto Serif', serif; font-size: 14px; line-height: 1.7; }
     .parchment ol li { margin-bottom: 6px; font-family: 'Noto Serif', serif; }
     .parchment-footer {
       margin-top: 28px; padding-top: 16px;
@@ -272,15 +306,15 @@
       line-height: 1.1; font-weight: 700;
     }
 
-    /* ===== ВИКТОРИНА ЖӘНЕ СЕРТИФИКАТ МОДАЛІ ===== */
+    /* ===== ВИКТОРИНА, СЕРТИФИКАТ, ЗЕРТТЕУШІЛЕР ЖӘНЕ АУДИО-ШЕЖІРЕ ===== */
     .quiz-overlay {
       position: fixed; inset: 0; z-index: 2600;
       background: rgba(20, 24, 26, 0.88);
       display: none; overflow-y: auto; padding: 20px 12px;
     }
     .quiz-overlay.open { display: block; }
-    .quiz-box {
-      max-width: 720px; margin: 0 auto;
+    .quiz-box, .shezhire-box {
+      max-width: 760px; margin: 0 auto;
       background: var(--card); border-top: 5px solid var(--accent);
       border-radius: 8px; padding: 24px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.5);
@@ -289,44 +323,51 @@
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 16px; gap: 10px; flex-wrap: wrap;
     }
-    .quiz-tabs { display: flex; gap: 8px; margin-bottom: 18px; border-bottom: 1px solid #d8c9a8; padding-bottom: 8px; }
+    .quiz-tabs { display: flex; gap: 6px; margin-bottom: 18px; border-bottom: 1px solid #d8c9a8; padding-bottom: 8px; flex-wrap: wrap; }
     .quiz-tab { background: #e8e6e0; color: var(--text); }
     .quiz-tab.active { background: var(--ink); color: #f3ecdc; }
-    .q-item {
-      background: #fff; border: 1px solid #d8d3c8; border-radius: 8px;
-      padding: 14px; margin-bottom: 12px;
-    }
+    .q-item { background: #fff; border: 1px solid #d8d3c8; border-radius: 8px; padding: 14px; margin-bottom: 12px; }
     .q-item p { font-weight: 600; margin-bottom: 8px; font-size: 14.5px; }
-    .q-opt {
-      display: flex; align-items: center; gap: 8px;
-      padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 13.5px;
-    }
+    .q-opt { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 13.5px; }
     .q-opt:hover { background: #f3efe4; }
-    .cert-form {
-      display: grid; gap: 10px; margin: 14px 0;
-    }
-    .cert-form input {
+
+    .cert-form { display: grid; gap: 10px; margin: 14px 0; }
+    .cert-form input, .cert-form select, .cert-form textarea, .verify-input {
       padding: 10px 12px; border: 1px solid #b9b2a1; border-radius: 6px;
-      font-size: 14px; background: #fff;
+      font-size: 14px; background: #fff; width: 100%;
     }
-    .selfie-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px; margin: 14px 0;
+    .cert-form label { font-size: 12.5px; font-weight: 600; color: var(--muted); display: block; margin-bottom: 4px; }
+
+    .selfie-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
+    .selfie-slot { border: 2px dashed #b9b2a1; border-radius: 8px; padding: 10px; text-align: center; background: #fff; font-size: 12px; }
+    .selfie-slot img { width: 100%; height: 90px; object-fit: cover; border-radius: 6px; margin-top: 6px; display: none; }
+    .cert-preview { margin-top: 14px; text-align: center; }
+    .cert-preview canvas { max-width: 100%; height: auto; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+
+    /* Аудио-шежіре карточкалары */
+    .audio-card {
+      background: #fff; border: 1px solid #d8c9a8; border-left: 4px solid var(--accent);
+      border-radius: 8px; padding: 14px; margin-bottom: 12px;
     }
-    .selfie-slot {
-      border: 2px dashed #b9b2a1; border-radius: 8px; padding: 10px;
-      text-align: center; background: #fff; font-size: 12px;
+    .audio-card h4 { font-size: 16px; margin-bottom: 4px; }
+    .audio-meta { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; line-height: 1.5; }
+    .audio-card audio { width: 100%; height: 36px; margin-top: 6px; }
+    .place-tag {
+      display: inline-block; font-size: 11px; font-weight: 700; color: #fff;
+      background: var(--primary); padding: 2px 8px; border-radius: 4px; margin-bottom: 6px;
     }
-    .selfie-slot img {
-      width: 100%; height: 90px; object-fit: cover; border-radius: 6px; margin-top: 6px; display: none;
+    .place-tag.pending { background: #9a6b32; }
+
+    /* Зерттеушілер тізімі (Құпиялылық) */
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .stat-box { background: #fff; border: 1px solid #d8c9a8; border-radius: 8px; padding: 12px; text-align: center; }
+    .stat-box b { display: block; font-size: 22px; color: var(--accent); font-family: 'Noto Serif', serif; }
+    .stat-box span { font-size: 12px; color: var(--muted); }
+    .explorer-item {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      background: #fff; border: 1px solid #d8d3c8; border-radius: 6px; padding: 10px 14px; margin-bottom: 8px; font-size: 13.5px;
     }
-    .cert-preview {
-      margin-top: 14px; text-align: center;
-    }
-    .cert-preview canvas {
-      max-width: 100%; height: auto; border-radius: 6px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-    }
+    .verify-row { display: flex; gap: 8px; margin-bottom: 14px; }
 
     .toast {
       position: fixed; top: 92px; left: 50%; transform: translateX(-50%);
@@ -350,9 +391,9 @@
     @media (max-width: 759px) {
       header { padding: 10px 12px; }
       .controls { width: 100%; }
-      .controls button { flex: 1; justify-content: center; font-size: 11.5px; padding: 6px 8px; }
-      #map { top: 148px; }
-      .toast { top: 158px; width: 90%; }
+      .controls button { flex: 1; justify-content: center; font-size: 11px; padding: 6px 6px; }
+      #map { top: 162px; }
+      .toast { top: 170px; width: 90%; }
       .parchment { padding: 24px 18px; }
       .ambient-bar { border-radius: 14px; padding: 5px 8px; }
     }
@@ -381,11 +422,18 @@
 
   <header>
     <div class="header-title">
-      <h1>Шұбартау — Бақанас 3D Гид</h1>
+      <h1 id="hdr-title">Шұбартау — Бақанас 3D Гид</h1>
       <p id="route-status">4 тарихи нысан. Зерттелгені: 0</p>
     </div>
     <div class="controls">
-      <button id="audio-toggle" class="btn-audio" onclick="toggleAudio()" title="Фондық әуенді қосу / өшіру">
+      <div class="lang-switch">
+        <button id="lang-kk" class="active" onclick="setLang('kk')">KK</button>
+        <button id="lang-en" onclick="setLang('en')">EN</button>
+      </div>
+      <button id="theme-toggle" class="btn-audio" onclick="toggleTheme()" title="Күндіз / Түн">
+        <span id="theme-label">🌙 Түн</span>
+      </button>
+      <button id="audio-toggle" class="btn-audio" onclick="toggleAudio()" title="Фондық әуен">
         <svg id="audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
           <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
@@ -393,9 +441,10 @@
         </svg>
         <span id="audio-label">Әуен</span>
       </button>
-      <button class="btn-outline" style="color:#f3ecdc;border-color:#d8c9a8;" onclick="openArticle()">Мақала</button>
-      <button class="btn-accent" onclick="openQuizModal()">Викторина & Сертификат</button>
-      <button class="btn-primary" onclick="startVirtualWalk()">Келесі нысан</button>
+      <button class="btn-outline" style="color:#f3ecdc;border-color:#d8c9a8;" onclick="openArticle()" id="btn-article">Мақала</button>
+      <button class="btn-outline" style="color:#f3ecdc;border-color:#d8c9a8;" onclick="openShezhire()" id="btn-shezhire">Аудио-шежіре</button>
+      <button class="btn-accent" onclick="openQuizModal()" id="btn-quiz">Викторина & Сертификат</button>
+      <button class="btn-primary" onclick="startVirtualWalk()" id="btn-next">Келесі нысан</button>
       <button class="btn-primary" onclick="locateUser()">GPS</button>
     </div>
   </header>
@@ -412,7 +461,7 @@
         <button id="btn-view-3d" class="active" onclick="switchView('3d')">3D Модель</button>
         <button id="btn-view-photo" onclick="switchView('photo')">Нақты фото</button>
       </div>
-      <button class="btn-outline" onclick="close3DModal()">Жабу</button>
+      <button class="btn-outline" onclick="close3DModal()" id="btn-close-3d">Жабу</button>
     </div>
 
     <div class="viewer-container" id="viewer-container">
@@ -421,15 +470,10 @@
         <img id="modal-photo" src="" alt="Тарихи нысанның нақты фотосуреті" />
       </div>
 
-      <!-- Күн/Түн режимі және Дыбыстық ландшафт -->
+      <!-- Дыбыстық ландшафт: тек Дала желі және Өшіру -->
       <div class="ambient-bar" id="ambient-bar">
-        <button id="btn-day" class="amb-btn active" onclick="setLighting('day')">Күндіз</button>
-        <button id="btn-night" class="amb-btn" onclick="setLighting('night')">Түн</button>
-        <span class="sep"></span>
-        <button id="amb-kui" class="amb-btn active" onclick="setAmbient('kui')">Күй</button>
         <button id="amb-wind" class="amb-btn" onclick="setAmbient('wind')">Дала желі</button>
-        <button id="amb-river" class="amb-btn" onclick="setAmbient('river')">Өзен сылдыры</button>
-        <button id="amb-off" class="amb-btn" onclick="setAmbient('off')">Өшіру</button>
+        <button id="amb-off" class="amb-btn active" onclick="setAmbient('off')">Өшіру</button>
       </div>
     </div>
 
@@ -439,164 +483,216 @@
     </div>
   </div>
 
-  <!-- КӨНЕ ХАТ СТИЛІНДЕГІ ТОЛЫҚ МАҚАЛА -->
+  <!-- КӨНЕ ХАТ СТИЛІНДЕГІ ТОЛЫҚ МАҚАЛА (KK / EN) -->
   <div class="letter-overlay" id="article-modal">
     <div class="parchment">
-      <button class="parchment-close" onclick="closeArticle()">Жабу</button>
-      <div class="parchment-stamp">Ғылыми-зерттеу қолжазбасы</div>
-      <h2>СЕРІКБАЙ ҚАЖЫНЫҢ АҒАРТУШЫЛЫҚ ҚЫЗМЕТІ ЖӘНЕ АЯГӨЗ ӨҢІРІНДЕГІ ҚАЗАҚ ЖАҢАШЫЛ МЕКТЕПТЕРІНІҢ ҚАЛЫПТАСУЫ</h2>
-      <div class="parchment-meta">
-        Авторы: <b>Нұртөлеуов Сұлтанбейбарыс Талғатұлы</b>
+      <button class="parchment-close" onclick="closeArticle()" id="btn-close-art">Жабу</button>
+      <div id="article-body-kk">
+        <div class="parchment-stamp">Ғылыми-зерттеу қолжазбасы</div>
+        <h2>СЕРІКБАЙ ҚАЖЫНЫҢ АҒАРТУШЫЛЫҚ ҚЫЗМЕТІ ЖӘНЕ АЯГӨЗ ӨҢІРІНДЕГІ ҚАЗАҚ ЖАҢАШЫЛ МЕКТЕПТЕРІНІҢ ҚАЛЫПТАСУЫ</h2>
+        <div class="parchment-meta">Авторы: <b>Нұртөлеуов Сұлтанбейбарыс Талғатұлы</b></div>
+
+        <h3>Аңдатпа</h3>
+        <p>Мақалада XIX ғасырдың екінші жартысы – XX ғасырдың басындағы Аягөз өңіріндегі исламдық білім беру жүйесінің қалыптасуы мен оның қазақ жаңашыл мектептерінің дамуына ықпалы Кіндікті медресесінің тарихы негізінде қарастырылады. Зерттеудің мақсаты – Серікбай қажының ағартушылық қызметін, оның бастамасымен ашылған Кіндікті мешіті мен медресесінің өңірдің білім беру тарихындағы орнын жаңа деректер арқылы айқындау.</p>
+        <p>Зерттеу нәтижесінде Серікбай қажының 1870 жылы Кіндікті қыстауында мешіт пен медресе ашып, Бұхарадан мударис Ғалиақпар Мұхаметжанұлын шақырғаны, ал медреседе қалыптасқан білім беру дәстүрінің Әбдірахман қари мен оның шәкірттері арқылы жалғасып, Әбілғазы Иманбекұлының Сергиопольде тұңғыш қазақ мектебін ашуына негіз болғаны анықталды.</p>
+        <p><b>Кілт сөздер:</b> Серікбай қажы; Кіндікті медресесі; исламдық білім беру; Аягөз өңірі; қазақ жаңашыл мектептері; ағартушылық.</p>
+
+        <h3>Кіріспе</h3>
+        <p>XVIII ғасырдың екінші жартысында Цинь империясы 1757 жылы Жоңғар хандығын талқандаған соң, қазақтардың шығыс өңірге қайта қоныстануына мүмкіндік туды. Қаракерей Қабанбай батыр, Ақтамберді жырау, Боранбай мен Байғара билер бастаған Найман рулары бұл үдеріске белсенді қатысты. Осылайша Семей өңіріндегі исламдық білім беру дәстүрі қалыптаса бастады.</p>
+        <p>XIX ғасырдың екінші жартысында мемлекеттік бақылаудың күшеюіне қарамастан, Семіз-Найман елінің биі Серікбай қажы 1870 жылы Кіндікті қыстауында мешіт пен медресе салып, Бұхарадан мударис Ғалиақпар Мұхаметжанұлын арнайы шақыртты.</p>
+
+        <h3>Серікбай қажының шыққан тегі</h3>
+        <p>Серікбай қажы Семіз-Найманның Әнет (Орыс) тармағынан шыққан. Әулет шежіресі: Жәнібек – Әнет – Бекшойын – Жаманбала мен Садырбай – Серікбай мен Ахметжан. Жаманбала мен Садырбайдың есімдері Әріп Тәңірбергенұлы нұсқасындағы «Біржан мен Сара айтысында» кездеседі:</p>
+        <blockquote>Садырбай, Жаманбала, Арқабайым,<br>Төлемген екі енені марқадайын,<br>Есілге, Едіреймен қамалған қу,<br>Көкмайса жерің бар ма Арқадайын (Әлбеков, 2013: 183).</blockquote>
+        <p>Садырбай Бұхара, Шәуешек және Сібір бағытындағы сауда байланыстарын ұйымдастырған ауқатты тұлға болған. Серікбай қажы 1860–1870 жылдары Жаманбала мен Садырбайға арнайы кесене тұрғызған. Кесене Кіндікті төбесінен шамамен 2 км солтүстік-батысқа қарай, Бақанас өзенінің жағасында орналасқан.</p>
+
+        <h3>Серікбай қажы мен Абай әулеті</h3>
+        <p>Серікбай қажының туған құдасының бірі – Абай Құнанбайұлы. Серікбайдың ұлы Құдайбердіге Абай қызы Райханды айттырып, кейін Райхан дүние салған соң, туысы Ақбердінің қызы Қарындашты қосқан. 1896–1897 жылдары Құдайбергенге арнап Кіндікті төбесінде көп бөлмелі үй салу үшін Бесқарағайдан түйе керуенімен ағаш жеткізілген. Ауа райы бұзылып, ағаштар түсірілген жер халық жадында <b>«Ағаш үйген»</b> (Өркен ауылынан ~20 км шығыста) атауымен сақталған.</p>
+
+        <h3>Серікбай қажының қайраткерлігі және құлпытасы</h3>
+        <p>1898 жылы Ақшатаудағы Көшбике қонысында өткен сайлауда Абайға қарсы жасалған күш көрсету оқиғасынан кейін кінәлілерге билік айтып, құн кескен беделді билердің қатарында Серікбай қажы да болған. Осыған орай Уәйіс ақын былай жырлаған:</p>
+        <blockquote>«Абайдың қасына айттың әділ билік,<br>Қажеке, бір ісің жоқ бұған жетер...»</blockquote>
+        <p>Далалық зерттеу барысында Серікбай қажының құлпытасы алғаш рет ғылыми айналымға енгізіліп, оның эпитафиялық мәтіні оқылды:</p>
+        <blockquote>«Әғузубилләһ / Бисмиллаһ / Куллу нәфсин зәикәтул әл маут / Хаж[ил]-харамаин / Серікбай ибн Садырбай / Дүниядан кешді 63 жасында / Алла қабірін жәннәт қылғай әумин / 1905 жылда, 14 декабрде опат»</blockquote>
+        <p>Осы дерек арқылы Серікбай қажының өмір сүрген жылдары <b>1842–1905</b> екені және Мекке мен Мәдинаға қажылық сапар жасағаны нақтыланды.</p>
+
+        <h3>Әбдірахман қари Серікбайұлы (1877–1931) және сабақтастық</h3>
+        <p>Серікбай қажының алтыншы ұлы Әбдірахман қари Семей мен Қазанда білім алып оралған соң, 1890 жылдан бастап Кіндікті медресесінде дәріс берді. Одан хат таныған шәкірттердің бірі <b>Әбілғазы Иманбекұлы</b> Аягөздегі Арапшах медресесінде, кейін Уфадағы әйгілі «Ғалия» медресесінде (1911–1915) оқып, Сергиопольде алғашқы қазақ мектебі мен «Дарын мұғалім» курсын ашты. Ал курсты тәмамдаған Нұрмәди Жиылысов Бақанаста жаңаша мектеп ашып, қыста сабақтарды Серікбай қажы салдырған көп бөлмелі үйде өткізген.</p>
+        <p>Кеңес өкіметі кезінде Кіндікті мешіті жабылып, Әбдірахман қари Семейдің сол жағалауындағы Алаш қаласына қоныс аударған (Абай облысы мемлекеттік архиві: ф. 133, т. 1, іс 5, п. 9, 9-1). Ол 1931 жылы қуғын-сүргінге ілігіп, Семейде дүние салды.</p>
+
+        <h3>Қорытынды</h3>
+        <p>Кіндікті медресесі – дәстүрлі исламдық білім беру мен XX ғасыр басындағы қазақ жаңашыл мектептері арасындағы тарихи сабақтастықты қамтамасыз еткен өңірлік ағартушылық орталық.</p>
+
+        <h3>Пайдаланылған әдебиеттер</h3>
+        <ol>
+          <li>Әсемқұлов Т. Шымдан повесі (https://otuken.kz/shymdan/) – 2020.</li>
+          <li>Әлбеков Т. Бабалар сөзі. – Астана: Фолиант, 2013. – Т. 97. – 440 б.</li>
+          <li>Кәрібаев А. Әкемнің аманаты. – 2013. – 477 б.</li>
+          <li>Кенжеханов Т. Қаракерей Баба – Қалың Орман ұрпақтар шежіресі. – Алматы, 2012.</li>
+          <li>Керімтаев А. Жиған-терген. – Алматы, 2007. – 252 б.</li>
+          <li>Қабдыкешов Р. Қызылқия мектебі – дала академиясы. – Алматы: Жазушы, 2002.</li>
+          <li>Нұрғали Р. Абай. Энциклопедия. – Алматы: Атамұра, 1995. – 720 б.</li>
+          <li>Тынышбайұлы М. Қазақ халқының тарихы. – Алматы: AmalBooks, 2024.</li>
+          <li>Хасан С. Уфа. Ғалия. Қазият. – Алматы, 2025. – 288 б.</li>
+        </ol>
       </div>
 
-      <h3>Аңдатпа</h3>
-      <p>Мақалада XIX ғасырдың екінші жартысы – XX ғасырдың басындағы Аягөз өңіріндегі исламдық білім беру жүйесінің қалыптасуы мен оның қазақ жаңашыл мектептерінің дамуына ықпалы Кіндікті медресесінің тарихы негізінде қарастырылады. Зерттеудің мақсаты – Серікбай қажының ағартушылық қызметін, оның бастамасымен ашылған Кіндікті мешіті мен медресесінің өңірдің білім беру тарихындағы орнын жаңа деректер арқылы айқындау.</p>
-      <p>Зерттеу барысында тарихи-салыстырмалы, тарихи-генетикалық, микротарихи және деректанулық әдістер қолданылып, архивтік құжаттар, эпиграфикалық ескерткіштер, ауызша тарихи деректер мен далалық зерттеу материалдары кешенді түрде талданды.</p>
-      <p>Зерттеу нәтижесінде Серікбай қажының 1870 жылы Кіндікті қыстауында мешіт пен медресе ашып, Бұхарадан мударис Ғалиақпар Мұхаметжанұлын шақырғаны, ал медреседе қалыптасқан білім беру дәстүрінің Әбдірахман қари мен оның шәкірттері арқылы жалғасып, Әбілғазы Иманбекұлының Сергиопольде тұңғыш қазақ мектебін ашуына негіз болғаны анықталды. Зерттеу Кіндікті медресесінің дәстүрлі исламдық білім беру мен қазақ жаңашыл мектептері арасындағы тарихи сабақтастықты қамтамасыз еткен өңірлік ағартушылық орталық болғанын дәлелдейді. Ғылыми жаңалығы – Серікбай қажының қызметіне қатысты бұрын ғылыми айналымға енбеген архивтік, эпиграфикалық және далалық материалдардың алғаш рет кешенді түрде ғылыми айналымға енгізілуінде.</p>
-      <p><b>Кілт сөздер:</b> Серікбай қажы; Кіндікті медресесі; исламдық білім беру; Аягөз өңірі; қазақ жаңашыл мектептері; ағартушылық.</p>
+      <div id="article-body-en" style="display:none;">
+        <div class="parchment-stamp">Scholarly Research Manuscript</div>
+        <h2>THE ENLIGHTENMENT LEGACY OF SERIKBAI QAZHY AND THE RISE OF MODERN KAZAKH SCHOOLS IN THE AYAGOZ REGION</h2>
+        <div class="parchment-meta">Author: <b>Sultanbeibarys Talgatuly Nurtoleuov</b></div>
 
-      <h3>Кіріспе</h3>
-      <p>XVIII ғасырдың екінші жартысында қонтайшы Қалдан Цереннің қайтыс болуынан кейін Жоңғар мемлекетінде билік үшін өзара тартыс күшейіп, оның саяси қуаты әлсіреді. Осы жағдайды тиімді пайдаланған Цинь империясы 1757 жылы Жоңғар хандығын түпкілікті талқандап, мемлекетті тарих сахнасынан жойды. Нәтижесінде қазақтардың шығыс өңірге қайта қоныстануына мүмкіндік туды. Бұл үдеріске Қаракерей Қабанбай батыр, Ақтамберді жырау, Боранбай мен Байғара билер бастаған Найман рулары белсенді қатысты. Қазақ руларының шығыс өңірге қайта қоныстануы өңірде исламдық діни институттар мен дәстүрлі білім беру жүйесінің қалыптасуына негіз қалады.</p>
-      <p>Деректерге қарағанда, шығыс өңірге қоныс аудару барысында Байғара би өзіне діни тәлім берген Ғабділғани Әзизді Найман жұртымен бірге алып келген. Бұл оқиға Семей өңіріндегі исламдық білім беру дәстүрінің алғашқы кезеңдерінің бірі ретінде қарастырылады. Көп ұзамай Әбілпейіз сұлтанның қолдауымен Шыңғыстау өңіріндегі Қызылшілік қонысында «Ханым патша мешіті» ашылып, аймақтағы діни институттардың орныға бастағанын көрсетті.</p>
-      <p>XVIII ғасырдың соңы мен XIX ғасырдың алғашқы жартысында Шығыс Қазақстанда мешіттер мен медреселердің саны біртіндеп артты. Қазақ рулары өз қаражатына діни оқу орындарын ашып, Бұхара мен Ресей империясының мұсылман аймақтарынан қожалар мен молдаларды шақырды. Патша үкіметі 1788 жылы Орынбор мұсылман діни жиналысын құрып, қазақ даласындағы діни өмірді бақылауға алғанымен, XIX ғасырдың екінші жартысында мемлекеттік бақылаудың күшеюі өңірдегі бейресми діни білім беру дәстүрін толық тоқтата алмады.</p>
-      <p>Семей облысының көптеген мешіттері мен медреселері ресми бақылаудан тыс қызметін жалғастырды. Семейдегі «Сарт мешіті», Аягөздегі «Арапшах мешіті» сияқты діни орталықтармен қатар ауылдық жерлерде де бейресми медреселер жұмыс істеді. Бұл оқу орындарына Бұхарадан мударистер шақырылып, олардың қызметін жергілікті билер мен ауқатты азаматтар қаржыландырды. Осындай ағартушылық бастамалардың жарқын үлгілерінің бірі – Семіз-Найман елінің биі Серікбай қажы. Ол 1870 жылы Кіндікті қыстауында мешіт пен медресе салып, Бұхарадан мударис Ғалиақпар Мұхаметжанұлын арнайы шақыртты. Бұл өңірдегі исламдық білім беру жүйесінің Орта Азиядағы дәстүрлі ғылыми орталықтармен сабақтастығын айқын көрсетеді.</p>
-      <p>Қазіргі уақытта Кіндікті мешіті мен медресесінің тарихи орны сақталған. Бұл нысан XIX ғасырдағы Семей облысындағы исламдық білім беру жүйесінің қалыптасуы мен қызметін зерделеуге мүмкіндік беретін маңызды тарихи-мәдени мұра болып табылады.</p>
-      <p>XIX ғасырдың екінші жартысында қазақ қоғамындағы білім беру үдерісі дәстүрлі діни оқу орындары мен жаңашыл мектептердің өзара сабақтастығы негізінде дамыды. Алайда осы сабақтастықтың өңірлік деңгейде қалай жүзеге асқаны, әсіресе Аягөз өңіріндегі жергілікті қазақ элитасының діни білім беру ісін ұйымдастырудағы рөлі ғылыми әдебиетте жеткілікті қарастырылмаған. Соның ішінде Серікбай қажының ағартушылық қызметі, Кіндікті медресесінің қалыптасу тарихы және оның түлектері арқылы Аягөз өңіріндегі қазақ жаңашыл мектептерінің пайда болуына ықпалы арнайы тарихи зерттеу нысанына айнала қойған жоқ. Сондықтан Серікбай қажының ағартушылық қызметін, Кіндікті медресесінің өңірлік білім беру жүйесіндегі орнын және оның кейінгі қазақ мектептерінің қалыптасуына ықпалын жаңа архивтік, эпиграфикалық, далалық және ауызша тарихи деректер негізінде қарастыру зерттеудің өзектілігін айқындайды.</p>
+        <h3>Abstract</h3>
+        <p>This article examines the formation of the Islamic educational system in the Ayagoz region during the second half of the 19th and early 20th centuries and its decisive influence on the emergence of modern (Jadid-style) Kazakh schools, viewed through the history of the <b>Kindikti Madrasah</b>. Drawing on archival records, epigraphic monuments, oral histories, and field surveys, the study brings Serikbai Qazhy's previously understudied tombstone and historical legacy into scholarly circulation.</p>
+        <p>The findings demonstrate that in 1870 Serikbai Qazhy founded a mosque and madrasah at the Kindikti winter camp and invited the scholar (<i>mudarris</i>) Galiakpar Mukhametzhanuly from Bukhara. This educational tradition continued through his son Abdirakhman Qari and his disciples, laying the direct foundation for Abilgazy Imanbekuly to open the first modern Kazakh school in Sergiopol (Ayagoz).</p>
+        <p><b>Keywords:</b> Serikbai Qazhy; Kindikti Madrasah; Islamic education; Ayagoz region; modern Kazakh schools; enlightenment.</p>
 
-      <h3>Зерттеудің ғылыми жаңалығы</h3>
-      <p>Зерттеу барысында алғаш рет Серікбай қажының құлпытасы ғылыми айналымға енгізіліп, өмір сүрген жылдары нақтыланды. Сонымен қатар Кіндікті медресесінің кейінгі қазақ жаңашыл мектептерімен сабақтастығы жаңа деректер негізінде дәлелденді.</p>
+        <h3>Introduction</h3>
+        <p>Following the fall of the Dzungar Khanate in 1757, Kazakh tribes of the Naiman confederation—led by Kabanbai Batyr, Aktamberdi Zhyrau, and the respected judges Boranbai and Baigara Bi—returned to the eastern steppe. This resettlement laid the groundwork for Islamic spiritual and educational institutions across the Semey and Ayagoz regions.</p>
+        <p>Despite tightening imperial oversight after the second half of the 19th century, local Kazakh elites continued to fund rural schools and invite scholars from Bukhara and Kazan. Among the most prominent of these patrons was <b>Serikbai Qazhy</b>, a <i>bi</i> (judge) and <i>volost</i> leader of the Semiz-Naiman lineage, who established the Kindikti Mosque and Madrasah in 1870.</p>
 
-      <h3>Зерттеудің мақсаты</h3>
-      <p>Серікбай қажының ағартушылық қызметін эпиграфикалық және далалық материалдар негізінде қайта қарастырып, Кіндікті медресесінің Аягөз өңіріндегі қазақ жаңашыл мектептерінің қалыптасуына ықпалын анықтау.</p>
+        <h3>Lineage and the Mausoleum of Sadyrbai</h3>
+        <p>Serikbai Qazhy belonged to the Anet branch of the Semiz-Naiman lineage: Zhanibek – Anet – Bekshoyin – Zhamanbala & Sadyrbai – Serikbai. The names of Zhamanbala and Sadyrbai are preserved in the celebrated 19th-century poetic duel <i>Aitys of Birzhan and Sara</i> (recorded by Arip Tanirbergenuly):</p>
+        <blockquote>"Sadyrbai, Zhamanbala, my Arkabai,<br>Raised like twin-nursed lambs upon the land,<br>Though cornered near Esil and Edirei,<br>Where else are emerald meadows like Arkabai?" (Albekov, 2013: 183)</blockquote>
+        <p>Sadyrbai was a prosperous caravan merchant trading along the Bukhara–Chuguchak–Siberia routes. In 1860–1870, Serikbai Qazhy erected a twin-domed mausoleum for Zhamanbala and Sadyrbai on the bank of the Bakanas River, two kilometers northwest of Kindikti Hill.</p>
 
-      <h3>Зерттеудің теориялық-әдіснамалық негізі</h3>
-      <p>Карло Гинзбург пен Джованни Леви қалыптастырған микротарих тұжырымдамасы және Энтони Гидденстің тарихи агенттік теориясы құрайды. Бұл тәсілдер өңірлік деңгейдегі тарихи өзгерістерді жекелеген тұлғалар мен шағын қауымдастықтардың қызметі арқылы талдауға мүмкіндік береді. Сонымен қатар Пьер Бурдьенің мәдени капитал теориясы мен Эверетт Роджерстің инновациялардың диффузиясы тұжырымдамасы Кіндікті медресесінің білім беру кеңістігіндегі орны мен оның кейінгі қазақ жаңашыл мектептерінің қалыптасуына ықпалын түсіндіру үшін қосымша әдіснамалық негіз ретінде пайдаланылды.</p>
+        <h3>Kinship Alliance with Abai Kunanbayuly</h3>
+        <p>Serikbai Qazhy forged a close kinship alliance (<i>qudalyk</i>) with Kazakhstan's greatest poet and thinker, <b>Abai Kunanbayuly</b>. Serikbai's eldest son, Kudaiberdi, married Abai's daughter Raikhan; after Raikhan's untimely passing, Abai offered his kinswoman Karyndash (daughter of Akberdi) in her place.</p>
+        <p>In 1896–1897, timber for Kudaiberdi's spacious adobe residence at Kindikti was transported by camel caravan from Beskaragai. When a sudden storm forced the caravan to unload near the Kuigan River, the site entered local memory as <b>"Aghash Uigen"</b> (literally <i>"Piled Wood"</i>, ~20 km east of Orken village).</p>
 
-      <h3>Талдау</h3>
-      <p>Серікбай қажы тұлғасы халық жадында сақталып, өңірлік тарихи жад пен шежірелік дәстүрде кеңінен айтылғанымен, оған қатысты деректердің басым бөлігі бүгінгі күнге дейін ғылыми айналымға толық енгізілген жоқ. Сондықтан оның ағартушылық қызметі, өңірдегі діни білім беру жүйесін дамытудағы рөлі және Кіндікті мешіт-медресесінің тарихы арнайы тарихи зерттеу нысаны ретінде жан-жақты қарастырылмаған.</p>
-      <p>Серікбай қажы туралы қысқаша мәлімет «Абай. Энциклопедия» еңбегінде берілген. Онда Серікбай бидің Найман елінің биі әрі батыры болғаны, Абай Құнанбайұлымен құдандалық қатынас орнатқаны, мешіт-медресе салдырып, балалардың білім алуына жағдай жасаған көзі ашық, ағартушылыққа жақын тұлға ретінде сипатталған (Нұрғали, 1995: 518). Энциклопедиялық деректе оның ұлы Құдайбергеннің Абайдың қызы Райханға үйленгені, кейін Райхан қайтыс болған соң Абайдың ұсынысымен Ақбердінің қызы Қарындашқа үйленуі көрсетіледі. Бұл мәліметтер Серікбай қажының XIX ғасырдың екінші жартысындағы қазақ қоғамындағы әлеуметтік беделі және Абай әулетімен арадағы тығыз қарым-қатынасын айғақтайды.</p>
-      <p>Соған қарамастан, Серікбай қажының тарихи тұлғасы мен оның ағартушылық қызметі абайтану және өңірлік тарих мәселелерін зерттеген еңбектерде арнайы қарастырылмаған. Бұл ретте Абай жолы роман-эпопеясында оның есімі кездеспейді. Мұны нақты тарихи себеппен байланыстыруға жеткілікті дерек жоқ, сондықтан бұл мәселе қосымша зерттеуді қажет етеді.</p>
-      <p>Өңірлік тарих пен шежірелік әдебиетте Серікбай қажы туралы мәліметтер бар. Жазушы Ғабиден Құлахметтің еңбегінде (Құлахмет, 2020) Серікбай қажының өмірі мен шыққан тегі туралы деректер берілсе, шежірешілер Р. Қабдыкешов (Қабдыкешов, 2002) пен А. Кәрібаев (Кәрібаев, 2013) Кіндікті мешіт-медресесінің құрылу тарихын, оның өңірдегі діни-ағартушылық қызметін және Аягөздегі алғашқы қазақ мектептерінің қалыптасуымен сабақтастығын сипаттайды. Алайда бұл еңбектердің көпшілігі ғылыми талдаудан гөрі тарихи-өлкетанулық сипатта жазылғандықтан, олардың мәліметтері ғылыми деректермен салыстыра отырып қайта қарастыруды қажет етеді.</p>
-      <p>Серікбай қажы бейнесі көркем әдебиетте де көрініс тапқан. Жазушы Таласбек Әсемқұлов өзінің «Шымдан» повесінде Серікбай болыстың бейнесін айшықтап, оның ел арасындағы беделі, шешендігі, әділдігі және батырлық қасиеттерін көркемдік тұрғыдан бейнелейді (Әсемқұлов, 2020: https://otuken.kz/shymdan/). Сонымен бірге шығармада Серікбай қажының әкесінің есімі Әбдірахман ретінде берілген. Алайда қолда бар шежірелік және тарихи деректер бойынша оның әкесі – Садырбай. Ал Әбдірахман Серікбайдың ұлы. Демек, аталған повесть тарихи дерек ретінде емес, халық жадында сақталған мәліметтерді көркемдік тұрғыдан бейнелейтін әдеби шығарма ретінде бағалануы тиіс.</p>
-      <p>Осылайша, қолда бар еңбектерде Серікбай қажының есімі эпизодтық түрде ғана аталып, оның тарихи тұлғасы, Кіндікті мешіт-медресесін ұйымдастырудағы қызметі, Бұхарадан мударис Ғалиақпарды шақыртуы, медресенің қызметі және оның Аягөз өңіріндегі қазақ жаңашыл мектептерінің қалыптасуына ықпалы арнайы тарихи зерттеу нысанына айналмаған. Осыған байланысты мақалада алғаш рет архивтік құжаттар, эпиграфикалық материалдар, шежірелік деректер және далалық зерттеу материалдары негізінде Серікбай қажының ағартушылық қызметі мен Кіндікті медресесінің өңірдегі исламдық білім беру жүйесіндегі орны кешенді түрде қарастырылады.</p>
+        <h3>Civic Leadership and the Newly Discovered Epitaph</h3>
+        <p>In 1898, following the assault on Abai during the election assembly at Koshbike (Akshatau), Serikbai Qazhy stood among the authoritative steppe judges who delivered a just and impartial verdict (<i>adil bilik</i>) against the perpetrators. The poet Uais immortalized this act:</p>
+        <blockquote>"Beside Abai you pronounced a righteous judgment,<br>O Qazhy, no deed of yours surpasses this in honor..."</blockquote>
+        <p>During recent fieldwork in the family necropolis on the southern slope of Kindikti Hill, researchers documented Serikbai Qazhy's remarkably preserved headstone:</p>
+        <blockquote>"I seek refuge in Allah. In the name of Allah.<br>Every soul shall taste death.<br>Hajji of the Two Sacred Mosques [Hajj al-Haramain]<br>Serikbai ibn Sadyrbai<br>Departed this world at the age of 63.<br>May Allah grant him Paradise. Amen.<br>Passed away on December 14, 1905."</blockquote>
+        <p>This epigraphic monument conclusively establishes Serikbai Qazhy's lifespan as <b>1842–1905</b> and confirms his pilgrimage to Mecca and Medina.</p>
 
-      <h3>Алынған нәтижелер; Серікбай қажының шыққан тегі</h3>
-      <p>Серікбай қажы Семіз-Найманның Әнет (Орыс) тармағынан шыққан. Шежірелік деректер бойынша Семіз-Найман батыры Жәнібек, Серікбай қажының төртінші атасы болып табылады. Әулет шежіресі Жәнібектен – Әнет, Әнеттен – Бекшойын, Бекшойыннан – Жаманбала мен Садырбай, ал Садырбайдан Серікбай мен Ахметжан тарайтынын көрсетеді (Кенжеханов, 2012: 396). Шежірелік мәліметтер Серікбай қажының шыққан тегін ғана емес, оның қалыптасқан әлеуметтік ортасын да айқындауға мүмкіндік береді.</p>
-      <p>Жаманбала мен Садырбайдың есімдері XIX ғасырдағы қазақ ауыз әдебиетінің маңызды ескерткіштерінің бірі – Әріп Тәңірбергенұлының нұсқасындағы «Біржан мен Сара айтысында» да кездеседі:</p>
-      <blockquote>Садырбай, Жаманбала, Арқабайым,<br>Төлемген екі енені марқадайын,<br>Есілге, Едіреймен қамалған қу,<br>Көкмайса жерің бар ма Арқадайын (Әлбеков, 2013: 183).</blockquote>
-      <p>Айтыста Найман ішіндегі ықпалды тұлғалардың қатарында Жаманбала мен Садырбайдың аталуы олардың өз дәуірінде өңірге кеңінен танылған беделді адамдар болғанын көрсетеді. Бұл дерек шежірелік мәліметтерді толықтыра отырып, Серікбай қажы қалыптасқан әулеттің жергілікті қоғамдағы әлеуметтік беделін айғақтайды.</p>
-      <p>Өңірлік тарихи деректер мен ауызша мәліметтерге сәйкес, Садырбай Бұхара, Шәуешек және Сібір бағытындағы сауда байланыстарын ұйымдастырған ауқатты әрі ықпалды тұлғалардың бірі болған. Мұндай экономикалық және мәдени байланыстар әулеттің Орта Азиядағы діни-ағартушылық орталармен қарым-қатынас орнатуына мүмкіндік берген. Осы тұрғыдан алғанда, Серікбай қажының кейіннен Бұхарадан мударис Ғалиақпарды арнайы шақыртуы кездейсоқ құбылыс емес, әулетте бұрыннан қалыптасқан байланыстардың заңды жалғасы ретінде қарастырылуы мүмкін. Энтони Гидденстің тарихи агенттік теориясы тұрғысынан қарастырғанда, Серікбай қажының діни-ағартушылық қызметі жеке тұлғаның ерік-жігерінің ғана нәтижесі емес, оның әлеуметтік ортасы, әулеттік тәжірибесі және қалыптасқан мәдени байланыстары негізінде жүзеге асқан тарихи әрекет ретінде бағаланады.</p>
-      <p>Садырбайдың төртінші ұрпағы Амангелді Керімтаевтің айтуы бойынша Садырбай болашақты болжай алатын адам болған. Бірде Садырбайдың жылқысына жау тиіп, оның 18 жасар ұлы Серікбай жау соңынан аттанғалы жатып: «Әке-ай, мен қашанғы жалғыз боламын, артымнан ілесер інімсіз өтемін бе?» - дегенде әкесі: «Жалғыз ұлға Жасаған тем жар бола көр. Құдайым сағат тоғыз қатын алғызып, ұрпағынды ұлғайтсын» - деген батасын беріп жауға аттандырыпты (Керімтаев, 2007: 167). Бұл мәліметті тарихи факт ретінде емес, халық жадында сақталған ауызша тарихи дәстүрдің үлгісі ретінде қарастырған жөн. Дегенмен шежірелік материалдар аңыздағы кейбір мәліметтердің белгілі дәрежеде тарихи негізі болғанын аңғартады. Әулеттік деректер бойынша Серікбай қажының бірнеше әйелінен Керімтай, Құдайберген, Алдаберген, Тәңірберген, Құсайын, Әбдірахман, Смағұл, Хасен, Қанапия және Қиямади есімді он ұл дүниеге келген. Бұл дерек аңыздағы «ұрпағың көбейсін» деген батаның кейін халық жадында символдық мәнге ие болғанын көрсетеді.</p>
-      <p>Серікбай қажы бір уақытта (18 жасында) Үйсін қызы мен Керейдің батыры Даудың қызы Өрім анамызды қалындыққа алады. Бұл оқиғаның тарихын А. Керімтаев былай баяндайды: «Серікбай жасынан күреске түсіп, ол өнерді бар болғаны 18 жасында мүлде доғарыпты. Оған мына оқиға себеп болған болу керек. Керей-Найман бас қосқан бір аста Серікбай Керейдің атақты түйе палуаны Даумен белдеседі. Белдескен бойда өзін сығымдай бүріп, табанын жерге тигізбей жерден қаңбақша жұлып алған күші басым жігітке Дау: «Балам, жауырыным жер иіскеп көрмеген еді. Сол қалпымда кетейін. Босат мені. Әкең Садырбайдың алдында батамды берейін» - дейді. Серікбай аға палуанның тілегін аттап кетпей, оны құрсауынан босатып жібереді. Дау Серікбайды жетектеген бойда әкесінің алдына әкеліп: «Байеке, ұлыңа менің он жақтағы отырған қызымды айттыр. Құдай қосқан құда болайық» - деп, табан астында ойына келген тілегін білдіріп жібереді. Садырбайдың: «Батыр, ұлым жалғыз болған соң Ұлы Жүз Үйсінге құда түсіп қойып едім. Мені қинамасаң қайтеді?» - деген жауабына тоқтамаған Дау: «Менің қызымды Серікбай алса, одан қари-қари ұл сүйеді, дәр-дәри қыз көреді. Және бір айтарым – менің қызымның үстіне ұлың тоғыз қатын алса да қой дерім жоқ. Әгәрәки қолқамды құп алмасаң, жалғызыңды қарғаймын да жалмаймын» - деп бір-ақ кеседі. Серікбайдың жолына жан айтуға даяр әке бардың қолқасына еріксіз қабылдап, сол жерде еріксіз төс қағыстырып, құда болып шыға келеді» (Керімтаев, 2007: 168).</p>
-      <p>Керей батыры Даудың қызының есімі – Өрім болған. Өрім Садырбай әулетіне келін болып түскеннен кейін, Садырбай бұрын жасалған құдалық келісімін бұзбау мақсатында Серікбайға Өрімнің отауына уақытша баруға рұқсат бермеген. Кейін Ұлы жүздің Үйсін руына тиісті айып-ажырнасын өтеп, бұрын айттырылған қалыңдығын да Серікбайға қосқан. Шежірелік деректер бойынша, Үйсін қызынан дүниеге келген алғашқы немересі Мұхаметкерімді Садырбай өз қолына тәрбиелеуге алып, тұңғыш немересі болғандықтан оны Керімтай (Әбзи қажы) деп атаған.</p>
-      <p>Бұл мәлімет XIX ғасырдағы қазақ қоғамындағы құдалық институтының, әулетаралық қатынастардың және балаға ат қою дәстүрінің ерекшеліктерін көрсетеді. Сонымен қатар ол Серікбай қажы әулетінің әлеуметтік байланыстарының тек Найман тайпасымен шектелмей, Керей және Ұлы жүздің Үйсін руларына дейін таралғанын аңғартады. Мұндай байланыстар қазақ қоғамындағы саяси және әлеуметтік ықпалдастықты нығайтудың маңызды тетіктерінің бірі болған.</p>
-      <p>Жаманбала мен Садырбай ХІХ ғасырдың ортасында дүниеден озады. Серікбай қажы 1860-1870 жылдары Жаманбала мен Садырбайға арнайы кесене тұрғызған (1-сурет). Кесене Кіндікті төбесінен шамамен екі шақырым солтүстік-батысқа қарай, Бақанас өзенінің жағасында орналасқан.</p>
-      <p>Нысанның архитектуралық ерекшеліктері мен орналасқан жері назар аудартады. Кесене өзенге жақын салынғанымен, табиғи бедерінің ерекшелігіне байланысты оның айналасына су жиналмайды. Бұл құрылыс орнының алдын ала ойластырылып таңдалғанын аңғартады.</p>
-      <p>Жергілікті тұрғындардан жазылып алынған ауызша мәліметтерге сәйкес, Садырбай қайтыс болар алдында жерленетін орнын алдын ала көрсетіп кеткен. Алайда бұл мәлімет әзірге жазба деректермен толық расталмағандықтан, оны халық жадында сақталған тарихи мәлімет ретінде қарастырған жөн.</p>
-      <p>Қазіргі уақытта кесене маңы өңірдің дәстүрлі қорымдарының біріне айналған. Далалық бақылау нәтижесінде оның айналасында шамамен жетпіске жуық жерлеу орны анықталды. Бұл жағдай кесененің тек әулеттік ескерткіш қана емес, жергілікті қауым үшін қасиетті тарихи-мәдени кеңістік ретінде қалыптасқанын көрсетеді.</p>
+        <h3>Abdirakhman Qari (1877–1931) and Educational Continuity</h3>
+        <p>Serikbai Qazhy's sixth son, <b>Abdirakhman Qari</b>, studied in Semey and Kazan before returning to teach at Kindikti Madrasah from 1890 onward. One of his earliest pupils, <b>Abilgazy Imanbekuly</b>, went on to study at the Arapshah Madrasah in Ayagoz and the renowned <i>Galiya Madrasah</i> in Ufa (1911–1915). Upon returning home, Abilgazy opened the first modern Kazakh school in Sergiopol and launched the <i>"Daryn Mugalim"</i> teacher-training course.</p>
+        <p>During the early Soviet period, the Kindikti mosque was closed and Abdirakhman Qari relocated to Alash (left bank of Semey), as confirmed by the State Archive of the Abai Region (<i>f. 133, op. 1, d. 5, l. 9–9v</i>). Caught in the first wave of political repressions, he passed away in Semey in 1931.</p>
 
-      <h3>Серікбай қажы мен Абай әулеті</h3>
-      <p>Серікбай қажы әкесі Садырбай сияқты өз ұлдарына қалындықты текті жерден алып беруге тырысқан. Серікбай қажының туған құдасының бірі – Абай Құнанбайұлы. Арғын-Найман бас қосқан жиында Серікбай қажы мен ұлы ақын Абай Құнанбайұлы төс қағыстырып құда болған. Серікбайдың Өрімнен туған бірінші ұлы Құдайбердіге Абай Ділдәдан туған қызы Райханды айттырады. Бірақ Райхан Абайқызы келін болып түскен соң, көп тұрмай, дүние салады. Абай қызының қазасынан кейін өзінің туысы Ақбердінің қызы Қарындашты айттырады.</p>
-      <p>Халық арасында сақталған ауызша тарихи деректерге сәйкес, Серікбай қажы ұлы Құдайберген мен келіні Қарындашқа арнап кең әрі сәулетті тұрғын үй салдыруды жоспарлаған. Құрылысқа қажетті ағаш материалдары Аягөз–Семей бағыты арқылы Бесқарағай өңірінен түйе керуенімен жеткізілген. Аңыз бойынша, ағаш тиеген керуен Айғыз өзенінен өтіп, Құйған маңына жеткен кезде ауа райы күрт бұзылып, жолды жалғастыру мүмкін болмай қалады. Осыған байланысты керуеншілер түйелердегі ағаштарды түсіріп, уақытша бір жерге үйіп қалдырған.</p>
-      <p>Жергілікті халықтың айтуынша, осы оқиғадан кейін аталған жер «Ағаш үйген» атауымен белгілі болған. Бүгінде бұл тарихи топоним Өркен ауылынан шамамен 20 шақырым шығысқа қарай орналасқан аумақта сақталған (2-сурет). Бұл мәлімет ауызша тарихи дәстүр мен жергілікті топонимиканың өзара сабақтастығын көрсетеді.</p>
-      <p>Микротарих тұрғысынан алғанда, мұндай топонимдер жергілікті қауымның тарихи жадын сақтайтын маңызды дереккөздердің бірі болып табылады. Олар жазба құжаттарда көрініс таппаған оқиғаларды толықтыруға мүмкіндік береді және белгілі бір тұлғаның өңірдің әлеуметтік-экономикалық өміріндегі орнын айқындауға көмектеседі. Бұл ретте «Ағаш үйген» топонимі Серікбай қажының құрылыс жұмыстарын ұйымдастыру ауқымы мен оның халық жадында сақталған қызметінің бір көрінісі ретінде қарастырылуы мүмкін.</p>
-      <p>Ауызша тарихи деректерге сәйкес, ағаш керуені құрылыс материалдарын Кіндікті төбесіне сәтті жеткізген. Кейін осы материалдардың негізінде 1896–1897 жылдары Құдайбергенге арнап көп бөлмелі, саман кірпіштен тұрғын үй салынған. Жергілікті мәліметтер бойынша, құрылыс жұмыстарына Серікбай қажы Аягөз қаласынан тәжірибелі татар құрылысшыларын арнайы шақыртқан. Бұл дерек XIX ғасырдың соңында өңірдегі қазақ ауқаттыларының құрылыс ісінде кәсіби шеберлердің қызметіне жүгінгенін және көрші өңірлермен тұрақты әлеуметтік-экономикалық байланыс орнатқанын көрсетеді.</p>
-      <p>Далалық зерттеу барысында аталған тұрғын үйдің орны анықталып, оның іргетасы мен құрылыс іздері бүгінгі күнге дейін сақталғаны тіркелді (3-сурет). Бұл нысан Серікбай қажы әулетінің материалдық мұрасының маңызды элементтерінің бірі ретінде XIX ғасырдағы өңірлік құрылыс мәдениеті мен қазақ қоғамының тұрмыстық архитектурасын зерттеуге мүмкіндік береді.</p>
-      <p>Пьер Бурдьенің мәдени капитал теориясы тұрғысынан қарастырғанда, мұндай сәулетті тұрғын үйлер тек тұрмыстық қажеттілікті өтеуге арналған құрылыс емес, әулеттің әлеуметтік мәртебесін, экономикалық әлеуетін және мәдени талғамын білдіретін символдық капиталдың көрінісі болып табылады. Сонымен бірге кәсіби құрылысшыларды тарту мен сапалы құрылыс материалдарын алыстан жеткізу Серікбай қажы әулетінің өңірдегі материалдық және мәдени ресурстарды тиімді пайдалана алғанын көрсетеді.</p>
-
-      <h3>Серікбай қажының қайраткерлігі</h3>
-      <p>Сонымен қатар, 1898 жылы Ақшатаудағы Көшбике қонысында өткен Қоңыркөкше болысының сайлауы кезінде Абайға қарсы жасалған күш көрсету оқиғасынан кейін кінәлілерге билік айтып, құн кескен беделді билердің қатарында Серікбай қажы да болған.</p>
-      <p>Осы оқиғаға қатысты деректерде ақын Уәйістің Абайды денесімен жауып қорғағаны, ал Серікбай қажының дау-жанжалдың құқықтық тұрғыдан шешілуіне қатысқаны баяндалады. Бұл мәліметтер Серікбай қажының XIX ғасырдың соңындағы Шыңғыстау–Аягөз өңіріндегі беделді би әрі қоғамдық мәселелерді шешуге ықпал еткен тұлға болғанын көрсетеді (Әлбеков, 2013: 183).</p>
-      <p>Серікбай қажының әділ билігіне қатысты Уәйіс ақынның мына өлең жолдары халық жадында сақталған:</p>
-      <blockquote>«Абайдың қасына айттың әділ билік,<br>Қажеке, бір ісің жоқ бұған жетер...»</blockquote>
-      <p>Далалық зерттеу барысында Серікбай қажы әулетіне тиесілі қорым анықталды. Қорым Серікбай қажы салдырған мешіт-медресе орналасқан Кіндікті төбесінің оңтүстік беткейінде орналасқан (4-сурет). Зерттеу барысында қорым аумағында Серікбай қажы әулетіне жататын шамамен 20–30 жерлеу орны тіркелді. Қорымның орналасуы мен жерлеулердің шоғырлануы бұл аумақтың әулеттік пантеон қызметін атқарғанын көрсетеді.</p>
-      <p>Зерттеудің маңызды нәтижелерінің бірі – осы уақытқа дейін ғылыми әдебиетте қарастырылмаған Серікбай қажының құлпытасының анықталуы болды. Құлпытас қорымның орталық бөлігінде орналасқан және жақсы сақталған (5-сурет). Эпиграфикалық мәтінді оқу нәтижесінде онда мынадай жазудың қашалғаны анықталды:</p>
-      <blockquote>«Әғузубилләһ<br>Бисмиллаһ<br>Куллу нәфсин зәикәтул әл маут<br>Хаж[ил]-хамраин<br>Серікбай ибн Садырбай<br>Дүниядан кешді 63 жасында<br>Алла қабірін жәннәт қылғай әумин<br>1905 жылда, 14 декабрде опат» - деп көрсетілген.</blockquote>
-      <p>Құлпытастағы эпитафиялық мәтіннің ғылыми айналымға енгізілуі Серікбай қажының өмірбаянын нақтылауға мүмкіндік берді. Бұрын белгісіз болып келген деректердің орнына оның 1842 жылы дүниеге келіп, 1905 жылғы 14 желтоқсанда қайтыс болғаны эпиграфикалық дерек арқылы нақтыланды. Осылайша, құлпытас мәліметтері Серікбай қажының өмір сүрген кезеңін ғылыми тұрғыдан дәл анықтауға және оның қызметіне қатысты оқиғалардың хронологиясын нақтылауға негіз болды.</p>
-      <p>Эпиграфикалық мәтіндегі «Хажил-Харамаин» атауы Серікбайдың Мекке мен Мәдинаға қажылық сапар жасағанын білдіреді. Бұл дерек оның өңірдегі жай ғана би емес, исламдық ортада беделі мойындалған қажы мәртебесіне ие болған тұлға екенін көрсетеді. Сонымен қатар құлпытаста әкесінің есімі «ибн Садырбай» деп берілуі шежірелік мәліметтердің сенімділігін де растайды.</p>
-      <p>Микротарих тұжырымдамасы тұрғысынан қарастырғанда, Серікбай қажының құлпытасы бір адамның өмірбаянын нақтылайтын ескерткіш қана емес, XIX ғасырдың екінші жартысы мен XX ғасырдың басындағы Аягөз өңірінің діни, әлеуметтік және мәдени тарихын реконструкциялауға мүмкіндік беретін бірегей дереккөзі болып табылады. Сонымен бірге эпиграфикалық деректерді шежірелік және ауызша тарихи мәліметтермен салыстыра талдау жергілікті тарихи жадтың жазба және материалдық деректермен сабақтастығын анықтауға жағдай жасайды.</p>
-      <p>Шежірелік және ауызша тарихи деректерге сәйкес, Серікбай қажы жиырма жасынан асқан шағында ел басқару ісіне араласып, болыс қызметін атқарған. Бұл кезең әкесі Садырбайдың жасы ұлғайып, шаруашылық пен қоғамдық міндеттердің біртіндеп ұлына жүктеле бастаған уақытымен сәйкес келеді. Серікбай болыстық қызметке дейін әкесі Садырбай ұйымдастырған сауда керуендерінің жұмысына қатысып, ағасы Жаманбаламен бірге Бұхара, Шәуешек және Сібір бағытындағы сауда қатынастарын ұйымдастыру тәжірибесін жинақтағаны жөнінде өңірлік деректер сақталған.</p>
-      <p>XIX ғасырдың екінші жартысында Жаманбала мен Садырбайдың қайтыс болуынан кейін Серікбай қажы әулеттің ғана емес, Семіз-Найман ішіндегі қоғамдық істердің де негізгі ұйымдастырушысына айналды. Оның қызметі әкімшілік басқарумен шектелмей, діни-ағартушылық бағытта да жалғасын тапты. Осы мақсатта 1870 жылы өзінің Кіндікті қыстауында мешіт пен медресе салдырып, өңірдегі исламдық білім беру жүйесінің дамуына негіз қалады.</p>
-      <p>1870 жылы Кіндікті қыстауында жаңадан ашылған мешіт-медресеге Серікбай қажы дәстүрлі исламдық білім беру орталығы саналатын Бұхарадан қожа әулетінің өкілі, білікті мударис Ғалиақпар Мұхаметжанұлын арнайы шақыртты (Кәрібаев, 2013: 41). Бұл таңдау медреседе жоғары деңгейдегі діни білім беруді ұйымдастыруға ұмтылысты ғана емес, сонымен қатар Аягөз өңірінің Орта Азиядағы исламдық ғылыми орталықтармен тығыз рухани және интеллектуалдық байланыста болғанын көрсетеді. Ғалиақпардың келуімен Кіндікті медресесі тұрақты түрде шәкірт қабылдап, өңірдегі исламдық білім беру жүйесінің маңызды орталықтарының біріне айналды.</p>
-      <p>Пьер Бурдьенің мәдени капитал теориясы тұрғысынан алғанда, Бұхарадан жоғары діни білім алған мударисті арнайы шақырту Серікбай қажының материалдық мүмкіндігін ғана емес, оның діни білімнің сапасына ерекше мән бергенін көрсетеді. Мұндай қадам өңірде исламдық интеллектуалдық ортаның қалыптасуына жағдай жасап, кейінгі қазақ ағартушылығының дамуына негіз болған мәдени капиталдың жинақталуына ықпал етті.</p>
-      <p>Кіндікті төбесіндегі мешіт пен медресенің орны бүгінгі күнге дейін сақталған. Жергілікті халық бұл тарихи нысанды «Қажы мешіті» немесе «Кіндікті мешіті» деп атайды (6-сурет). Далалық зерттеу барысында мешіт-медресенің орны анықталып, оның орналасу ерекшеліктері тіркелді. Бұл нысан өңір тұрғындарының тарихи жадында сақталып қана қоймай, бүгінгі күнге дейін қасиетті орын ретінде құрметтеліп келеді.</p>
-      <p>Серікбай қажының Мекке мен Мәдинаға қажылық сапар жасаған нақты уақыты жөнінде әзірге тікелей архивтік немесе жазба деректер анықталған жоқ. Дегенмен қолда бар эпиграфикалық, шежірелік және ауызша тарихи материалдарды өзара салыстыру оның қажылық сапарының мерзіміне қатысты белгілі бір ғылыми болжам жасауға мүмкіндік береді.</p>
-      <p>Ауызша тарихи деректерге сәйкес, Серікбай қажы Елқонды-Қаржау болысын тоғыз рет басқарған (Керімтаев, 2007: 168). Сонымен қатар А. Керімтаев оның болыстық қызметті жиырма жастан асқан шағында бастағанын көрсетеді. Ресей империясы кезеңінде болыстық басқару мерзімі негізінен үш жылдық сайлау кезеңімен байланысты болғанын ескерсек, Серікбай қажының әкімшілік қызметі шамамен жиырма жеті жылға созылған деп пайымдауға болады.</p>
-      <p>Осы хронологиялық реконструкция мен құлпытастағы «Хажил-Харамаин» атауын негізге ала отырып, Серікбай қажының Мекке мен Мәдинаға жасаған қажылық сапары 1889–1890 жылдар шамасында жүзеге асқан болуы мүмкін деген ғылыми болжам ұсынуға болады.</p>
-      <p>Қолжетімді деректерге сәйкес, Кіндікті медресесінің қызметіндегі жаңа кезең Серікбай қажының ұлы Әбдірахман қаридың Қазан қаласындағы діни оқуын аяқтап, туған жеріне оралғаннан кейін басталды. Осы кезеңнен бастап медресенің оқу-ағарту қызметі жүйеленіп, оның өңірдегі діни білім беру ісіндегі ықпалы едәуір артты.</p>
-
-      <h3>Әбдірахман қари Серікбайұлы (1877–1931)</h3>
-      <p>Әбдірахман қари Серікбай қажының алтыншы ұлы. Шежірелік деректер бойынша ол 1877 жылы Бақанас өзенінің бойында дүниеге келген. Алғашқы діни сауатын әкесі Серікбай қажы Кіндікті медресесіне Бұхарадан арнайы шақырған мударис Ғалиақпар Мұхаметжанұлынан алған. Осылайша Әбдірахманның білім жолы дәстүрлі исламдық оқу жүйесі негізінде басталды.</p>
-      <p>Ауызша тарихи деректерге сәйкес, Серікбай қажы болыстық қызметпен айналысқан кезеңде оның тұңғыш ұлы Құдайберген әулеттің сауда ісін басқарған. Әкесінің тапсырмасымен Құдайберген Әбдірахманды әуелі Семей қаласына, кейін Қазан қаласындағы медреселердің біріне оқуға апарған. Бұл мәлімет Серікбай қажы әулетінің балаларына жоғары діни білім беруге ерекше көңіл бөлгенін және оларды сол кезеңдегі ірі исламдық білім беру орталықтарына жібергенін көрсетеді. Әбдірахман қаридың Қазаннан оралғаннан кейін әкесі негізін қалаған Кіндікті медресесінде шәкірттерге дәріс бере бастағаны айтылады. Деректерде бұл оқиға 1890 жылмен байланыстырылғанымен, аталған мерзім қосымша жазба құжаттар арқылы нақтылауды қажет етеді. Соған қарамастан, XIX ғасырдың соңына қарай Әбдірахман қаридың Кіндікті медресесіндегі ұстаздық қызметі өңірдегі діни білім беру ісінің жаңа кезеңін бастағаны анық байқалады.</p>
-      <p>1890 жылы Бақанас өзені бойындағы жергілікті жұрт Әбдірахман қариға шәкірт ретінде өз балаларын берген. Қарастырылған деректерге сәйкес Әбдірахман қаридан алғаш ескіше оқу оқып, хат танығандардың қатарында Әбілғазы Иманбекұлы, Нұрмади Жиылысұлы, Шериаздан Сәметұлылар бар.</p>
-      <p>Кіндікті медресесінің өңірдегі діни білім беру жүйесіне ықпалын көрсететін деректердің бірі – Медет руының өкілі Иманбек Бөшібалаұлының ұлы Әбілғазының білім жолы. Деректерге сәйкес, Иманбек жеті жасар Әбілғазыны алғашында Әбдірахман қари жетекшілік еткен Кіндікті медресесіне әкеліп, ескіше сауат аштырған. Кейін ол оқуын Аягөз қаласындағы Арапшах медресесінде жалғастырып, онда Сабыржан Ғаббасовтың әкесі ұйымдастырған оқу жүйесінде білім алған. Медреседе білім алып жүргенде Әбілғазы Сабыржан Ғаббасовтан орыс тілін меңгерген (Кәрібаев, 2013: 143).</p>
-      <p>Әбілғазының білім алу жолы Аягөздегі оқуымен шектелген жоқ. Ол 1911 жылы Уфа қаласындағы әйгілі «Ғалия» медресесіне түсіп, 1911–1915 жылдар аралығында сонда білім алды (Хасан, 2025: 42). Осылайша, Әбілғазының білім траекториясы Кіндікті медресесінен басталып, Арапшах медресесі арқылы жалғасып, кейін Ресей империясындағы ең беделді мұсылман оқу орындарының бірі – «Ғалия» медресесіне ұласты. Бұл дерек Аягөз өңіріндегі дәстүрлі діни оқу орындарының оқшау құбылыс болмағанын, керісінше, оларды Ресей империясының мұсылмандық білім беру кеңістігімен байланыстырғанын көрсетеді. Кіндікті медресесінде қалыптасқан бастапқы білім кейін өңірлік және жалпыресейлік деңгейдегі исламдық оқу орындарында жалғасын тапқан.</p>
-      <p>1914–1915 жылдары Уфа қаласындағы «Ғалия» медресесін тәмамдап туған өлкесіне оралған Әбілғазы Иманбекұлы Сергиополь қаласында алғашқы қазақ мектебін ашып, жергілікті балаларды оқыту ісіне белсене кірісті. Сонымен қатар ол ауыл мектептеріне мұғалімдер даярлау мақсатында «Дарын мұғалім» курсын ұйымдастырды. Осы курсты аяқтаған жас мұғалімдер өңірдің әртүрлі ауылдарында жаңаша үлгідегі мектептер ашып, балаларға зайырлы пәндер негізінде білім бере бастады (Сыдықұлы, 2009: 8).</p>
-      <p>Бұл дерек Кіндікті медресесінде басталған діни білім беру дәстүрінің уақыт өте келе жаңашыл қазақ мектебінің қалыптасуына ұласқанын көрсетеді. Әбілғазы Иманбекұлының қызметі дәстүрлі медреселік білім мен XX ғасыр басындағы ұлттық ағартушылық қозғалысының арасындағы сабақтастықтың маңызды буыны болды.</p>
-      <p>Осы үдерістің нақты көріністерінің бірі – Әбілғазының бала күнгі досы Нұрмәди Жиылысовтың ағартушылық қызметі. Деректерге сәйкес, ол аталған курсты бітірген соң, Бақанас өңірінде қыс мезгілінде балаларды жаңаша әдіспен оқытқан. Ауызша мәліметтер бойынша, қыс мезгілінде Кіндіктідегі медресе ғимаратының суық болуына байланысты сабақтар Серікбай қажы арнайы салдырған көп бөлмелі тұрғын үйде өткізілген (3-сурет). Бұл жағдай Серікбай қажы қалыптастырған материалдық инфрақұрылымның оның өмірінен кейін де өңірдегі білім беру ісіне қызмет еткенін көрсетеді.</p>
-      <p>Бұл құбылысты Эверетт Роджерстің инновациялардың диффузиясы теориясы арқылы түсіндірсек, аталған теория бойынша, жаңа білім мен идеялар алғашында шағын әлеуметтік ортада қалыптасып, кейін сол ортаның өкілдері арқылы кең қауымға таралады. Осы тұрғыдан алғанда, Кіндікті медресесі саны жағынан шағын ауылдық діни оқу орны болғанымен, оның түлектері Аягөз өңірінде жаңа үлгідегі білім беру ісінің таралуына елеулі ықпал етті. Демек, өңірдегі қазақ жаңашыл мектептерінің қалыптасуының бастауында дәл осы жергілікті медреседе қалыптасқан білім беру дәстүрі тұрғанын байқауға болады.</p>
-      <p>Әбдірахман қари өңірде тек білікті шәкірт тәрбиелеуші ұстаз ғана емес, қазақтың ауызша тарихи дәстүрі мен шежіресін жетік меңгерген тұлға ретінде де танылған. Мұны қаридың көзін көрген абыз ақсақал Омар Қаймолдиннің естеліктері растайды (Қабдыкешов, 2002: 44).</p>
-      <p>Айтылған деректерге сәйкес, Әбдірахман қари өмірінің соңғы кезеңін Семей қаласында өткізген. Бұған Кеңес өкіметінің алғашқы жылдарындағы әлеуметтік-саяси өзгерістер себеп болды. Бай әулетінен шыққан тұлға ретінде оның қызметіне шектеу қойылып, Кіндіктідегі мешіт пен медресе жабылған, ал өзі Қарқаралы округтік сотының қарауына тартылған. Осы оқиғалардан кейін Әбдірахман қари Семей қаласының сол жағалауындағы Алаш қаласына қоныс аударуға мәжбүр болған.</p>
-      <p>Әбдірахман қаридың өмірінің соңғы кезеңін Алаш қаласында өткізгенін архивтік құжаттар да растайды. Семей қаласында орналасқан «Абай облысы мемлекеттік архивінде» сақталған құжатта оның Алаш қаласының тұрғыны ретінде тіркелгені көрсетілген (ф. 133, т. 1, іс 5, п 9, 9-1.). Бұл дерек ауызша тарихи мәліметтердің архив материалдарымен нақтыланатынын және Әбдірахман қаридың ХХ ғасырдың алғашқы ширегінде Алаш қаласында өмір сүргенін айғақтайды.</p>
-      <p>Аталған архивтік істе Әбдірахман қаримен қатар Алаш қаласында сол кезеңдегі қазақ қоғамының көрнекті қайраткерлері Биахмет Сәрсенов, Мәннан Тұрғанбайұлы, Қазы Нұрмұхамедұлы және Қаражан Үкібаевтың да тұрғаны көрсетілген. Бұл дерек Әбдірахман қаридың қазақ зиялылары шоғырланған тарихи-мәдени ортада өмір сүргенін және оның қызметінің сол кезеңдегі ұлттық интеллигенция қалыптасқан кеңістікпен сабақтас болғанын аңғартады.</p>
-      <p>Семей қаласында тұрған кезеңінде Әбдірахман қари қазақ зиялылары шоғырланған қоғамдық ортада өмір сүрді. Ауызша тарихи деректерде оның Мұхамеджан Тынышбайұлымен аралас-құралас болғаны айтылады. Әбдірахман қаридың төртінші ұрпағы Мұрат Бейсенұлының мәліметіне сәйкес, Мұхамеджан Тынышбайұлы қазақ халқының тарихына қатысты еңбегін дайындау барысында Найман руының шежіресіне байланысты мәліметтерді Әбдірахман қаридан сұратқан.</p>
-      <p>Бұл ауызша мәлімет белгілі бір дәрежеде Мұхамеджан Тынышбайұлының «Қазақ халқының тарихына қатысты материалдар» атты еңбегімен сабақтасады. Аталған еңбекте автор шежірелік мәліметтерді жеткізген бірқатар адамдардың жасын көрсетеді. Солардың қатарында 1925 жылы Әбдірахман қаридың 48 жаста екені де берілген (Тынышбайұлы, 2024: 153). Бұл дерек Мұхамеджан Тынышбайұлының Әбдірахман қариды білгенін немесе ол туралы нақты мәліметтерге сүйенгенін аңғартады. Сондықтан ауызша тарихи деректерде сақталған олардың арасындағы байланыс туралы мәліметті толықтай жоққа шығаруға болмайды.</p>
-      <p>Әбдірахман қари 1931 жылы Семей қаласында қайтыс болды. Омар Қаймолдиннің естелік деректеріне сәйкес, ол кеңестік саяси қуғын-сүргіннің алғашқы толқынына ілігіп, Семей түрмесінде қыс мезгілінде дүние салған (Қабдыкешов, 2002: 44). Кейін оның денесі Семей қаласындағы Мұсылмандар қорымына жерленіп, қабірінің басына жазусыз ағаш белгі орнатылған. Алайда бүгінгі күні бұл ағаш белгі сақталмаған.</p>
-      <p>Бұл дерек ХХ ғасырдың алғашқы ширегінде кеңестік биліктің дәстүрлі діни институттар мен олардың өкілдеріне қатысты жүргізген саясатының өңірдегі исламдық білім беру жүйесіне тигізген ықпалын көрсетеді. Энтони Гидденстің тарихи агенттік теориясы тұрғысынан қарастырғанда, Әбдірахман қари өз дәуірінде өңірдегі діни-ағартушылық қызметтің белсенді субъектісі болғанымен, тоталитарлық мемлекеттік құрылым оның қоғамдық қызметін тоқтатып, өзі қалыптастырған білім беру ортасының қызметін жоюға бағытталған саясат жүргізді.</p>
-      <p>Осылайша, Кіндікті медресесінің қалыптасуы мен дамуы Серікбай қажы мен Әбдірахман қаридың тарихи агент ретіндегі қызметімен тығыз байланысты болса, оның тоқырауы кеңестік саяси жүйенің дәстүрлі діни білім беру институттарына қарсы жүргізген саясатының тікелей салдары болды.</p>
-
-      <h3>Қорытынды</h3>
-      <p>Зерттеу нәтижелері XIX ғасырдың екінші жартысында Аягөз өңіріндегі исламдық білім беру жүйесінің қалыптасуы мен дамуы жергілікті қазақ элитасының ағартушылық қызметімен тығыз байланысты болғанын көрсетті. Осы үдерісте Серікбай қажының тарихи орны ерекше болды. Оның бастамасымен 1870 жылы Кіндікті қыстауында мешіт пен медресенің ашылып, Бұхарадан мударис Ғалиақпар Мұхаметжанұлының шақырылуы өңірдің дәстүрлі исламдық білім беру кеңістігімен тығыз байланыста дамығанын дәлелдейді.</p>
-      <p>Зерттеу барысында архивтік құжаттар, эпиграфикалық деректер, далалық зерттеу материалдары және ауызша тарихи мәліметтер кешенді түрде пайдаланылып, Серікбай қажының өмірі мен қызметіне қатысты бұрын ғылыми айналымға енбеген тың деректер анықталды. Атап айтқанда, Серікбай қажының құлпытасы алғаш рет ғылыми айналымға енгізіліп, оның өмір сүрген жылдары (1842–1905) нақтыланды. Сонымен қатар Кіндікті мешіті мен медресесінің орны, әулеттік қорым зерттеліп, өңірдің тарихи-мәдени мұрасына қатысты жаңа мәліметтер толықтырылды.</p>
-      <p>Кіндікті медресесінің өңірдегі дәстүрлі діни оқу орны ғана емес, қазақ жаңашыл мектептерінің қалыптасуына негіз болған маңызды ағартушылық орталық болғанын көрсетті. Медреседе қалыптасқан білім беру дәстүрі Әбдірахман қари мен оның шәкірттері арқылы жалғасып, Әбілғазы Иманбекұлының Сергиопольде тұңғыш қазақ мектебін ашуы және мұғалімдер даярлауы арқылы жаңа сапалық деңгейге көтерілді. Осылайша, Кіндікті медресесінен бастау алған діни білім беру дәстүрі өңірдегі қазақ мектептерінің қалыптасуына ұласып, дәстүрлі медресе мен жаңашыл мектеп арасындағы тарихи сабақтастықты айқын көрсетті.</p>
-      <p>Зерттеу нәтижесінде Энтони Гидденстің тарихи агенттік теориясы, Пьер Бурдьенің мәдени капитал теориясы, Карло Гинзбургтің микротарих тұжырымдамасы және Эверетт Роджерстің инновациялардың диффузиясы теорияларының зерттеу материалдары арқылы нақтылана түсті. Серікбай қажы мен Әбдірахман қари өңірдегі білім беру кеңістігінің өзгеруіне ықпал еткен тарихи агенттер ретінде көрінсе, Кіндікті медресесінде жинақталған діни және мәдени капитал кейінгі ұрпаққа беріліп, жаңа білім беру үлгісінің таралуына негіз болды. Бір ауылдағы медресенің тарихы арқылы тұтас өңірдегі ағартушылық үдерістің даму логикасын көрсету микротарихи тәсілдің тиімділігін дәлелдейді.</p>
-      <p>Осылайша, Серікбай қажының ағартушылық қызметі жеке қайырымдылық бастамасы ретінде ғана емес, XIX ғасырдың соңы мен XX ғасырдың басындағы Аягөз өңіріндегі исламдық білім беру жүйесі мен қазақ жаңашыл мектептері арасындағы тарихи сабақтастықты қамтамасыз еткен маңызды тарихи құбылыс ретінде бағаланады. Сондықтан Кіндікті медресесінің тарихы өңірлік деңгейдегі діни білім беру тарихының ғана емес, Қазақстандағы ұлттық білім беру жүйесінің қалыптасу эволюциясын зерделеудегі маңызды ғылыми мәселелердің бірі болып табылады.</p>
-
-      <h3>Пайдаланылған әдебиеттер</h3>
-      <ol>
-        <li>Әсемқұлов Т. Шымдан повесі (https://otuken.kz/shymdan/) – 18.07.2020. (қаралған күні: 18.07.2026).</li>
-        <li>Әлбеков Т. Бабалар сөзі: Жүзтомдық. – Астана: «Фолиант», 2013. – Т. 97: Ауызекі әңгімелер. – 440 б.</li>
-        <li>Кәдіржанов Е. Қазақтың Камалы. – Алматы: «Көркем» баспасы, 2006. – 200 б.</li>
-        <li>Кәрібаев А. Әкемнің аманаты. – 2013. – 477 б.</li>
-        <li>Кенжеханов Т. Қаракерей Баба – Қалың Орман ұрпақтар шежіресі. – Алматы, 2012. – 528 б., 60 б. сурет.</li>
-        <li>Керімтаев А. Жиған-терген. – Алматы, 2007. – 252 б.</li>
-        <li>Қабдыкешов Р. Қызылқия мектебі – дала академиясы. – Алматы: «Жазушы», 2002. – 96 б.</li>
-        <li>Құлахмет Ғ. Таңдамалы шығармалары. – Алматы: «Қайнар», 2020. – Т. 1. – 416 б.</li>
-        <li>Нұрғали Р. Абай. Энциклопедия. – Алматы: «Атамұра», 1995. – 720 б.</li>
-        <li>Сыдықұлы Т. Мектебім менің мерейім. – Алматы: Информ-Арна, 2009. – 152 б.</li>
-        <li>Тынышбайұлы М. Қазақ халқының тарихы. – Алматы: AmalBooks, 2024. – 224 б.</li>
-        <li>Хасан С. Уфа. Ғалия. Қазият: әдеби-танымдық зерттеу. – Алматы: «Қазақстан Жазушылар одағы» РҚБ, 2025. – 288 б.</li>
-      </ol>
+        <h3>Conclusion</h3>
+        <p>The Kindikti Madrasah was far more than a remote rural prayer house—it served as a vital cultural bridge linking classical Central Asian Islamic scholarship with the birth of modern secular Kazakh education in the early 20th century.</p>
+      </div>
 
       <div class="parchment-footer">
         <div>
-          <button class="btn-accent" onclick="closeArticle(); openQuizModal();">Мақала бойынша викторинаны бастау</button>
+          <button class="btn-accent" onclick="closeArticle(); openQuizModal();" id="btn-art-quiz">Мақала бойынша викторинаны бастау</button>
         </div>
         <div class="wax-seal">ШҰБАРТАУ<br>1870</div>
       </div>
     </div>
   </div>
 
-  <!-- ВИКТОРИНА ЖӘНЕ СЕРТИФИКАТ МОДАЛІ -->
-  <div class="quiz-overlay" id="quiz-modal">
-    <div class="quiz-box">
+  <!-- АУДИО-ШЕЖІРЕ ЖӘНЕ МОДЕРАТОР ПАНЕЛІ -->
+  <div class="quiz-overlay" id="shezhire-modal">
+    <div class="shezhire-box">
       <div class="quiz-header">
-        <h2>Викторина және Сертификат</h2>
-        <button class="btn-outline" onclick="closeQuizModal()">Жабу</button>
+        <h2 id="sh-title">Аудио-шежіре мұрағаты</h2>
+        <button class="btn-outline" onclick="closeShezhire()" id="btn-close-sh">Жабу</button>
       </div>
 
       <div class="quiz-tabs">
-        <button id="tab-gold" class="quiz-tab active" onclick="switchCertTab('gold')">Алтын сертификат (Викторина)</button>
-        <button id="tab-prem" class="quiz-tab" onclick="switchCertTab('prem')">Премиум сертификат (4 селфи)</button>
+        <button id="sh-tab-listen" class="quiz-tab active" onclick="switchShTab('listen')">🎧 Тыңдау</button>
+        <button id="sh-tab-submit" class="quiz-tab" onclick="switchShTab('submit')">➕ Шежіре қосу</button>
+        <button id="sh-tab-mod" class="quiz-tab" onclick="switchShTab('mod')">🛡 Модератор</button>
+      </div>
+
+      <!-- 1. ТЫҢДАУ -->
+      <div id="sh-sec-listen">
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px;" id="sh-listen-desc">
+          Шұбартау–Бақанас өңірінің көнекөз қариялары мен өлкетанушыларынан жазып алынған, модератор тексеріп мақұлдаған аудио-естеліктер.
+        </p>
+        <div id="sh-approved-list"></div>
+      </div>
+
+      <!-- 2. ШЕЖІРЕ ҚОСУ -->
+      <div id="sh-sec-submit" style="display:none;">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:10px;" id="sh-submit-desc">
+          Аудиожазбаңыз алдымен <b>«Тексеруде»</b> күйімен модераторға жіберіледі. Тексеруден өткен соң барлық қолданушыға ашылады.
+        </p>
+        <div class="cert-form">
+          <div>
+            <label id="lbl-sh-place">Қай нысанға / мекенге қатысты?</label>
+            <select id="sh-place" onchange="toggleOtherPlace()">
+              <option value="Садырбай мазары">Садырбай мазары</option>
+              <option value="Кіндікті мешіті мен медресесі">Кіндікті мешіті мен медресесі</option>
+              <option value="Әулеттік қорым">Әулеттік қорым</option>
+              <option value="Бақанас мектебі">Бақанас мектебі</option>
+              <option value="Өркен ауылы">Өркен ауылы</option>
+              <option value="Жалпы Шұбартау өңірі">Жалпы Шұбартау өңірі</option>
+              <option value="__other__">Басқа мекен (өзіңіз жазыңыз)...</option>
+            </select>
+          </div>
+          <div id="sh-other-wrap" style="display:none;">
+            <label>Мекеннің / ауылдың атауы:</label>
+            <input type="text" id="sh-other-place" placeholder="Мысалы: Көшбике, Қарауыл, т.б." />
+          </div>
+          <div>
+            <label id="lbl-sh-narrator">Шежірені айтушының аты-жөні (жасы, ауылы):</label>
+            <input type="text" id="sh-narrator" placeholder="Мысалы: Ахметов Марат, 74 жас, Өркен ауылы" />
+          </div>
+          <div>
+            <label id="lbl-sh-author">Аудионы жазып, тіркеген адам (аты-жөні, байланыс):</label>
+            <input type="text" id="sh-author" placeholder="Мысалы: Түрсәлім Әли, +7..." />
+          </div>
+          <div>
+            <label id="lbl-sh-desc">Қысқаша сипаттамасы:</label>
+            <textarea id="sh-desc" rows="2" placeholder="Бұл аудиода не туралы айтылады?"></textarea>
+          </div>
+          <div>
+            <label id="lbl-sh-file">Аудиофайл (.mp3, .m4a, .wav):</label>
+            <input type="file" id="sh-file" accept="audio/*" />
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-accent" onclick="submitShezhire()" id="btn-sh-send">Тексеруге жіберу</button>
+          <a id="sh-gform-link" href="https://docs.google.com/forms/" target="_blank" rel="noopener" style="text-decoration:none;">
+            <button type="button" class="btn-outline" id="btn-sh-gform">Google Form арқылы жіберу ↗</button>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. МОДЕРАТОР ПАНЕЛІ -->
+      <div id="sh-sec-mod" style="display:none;">
+        <div id="mod-login-box">
+          <p style="font-size:13px;color:var(--muted);margin-bottom:8px;">Тек платформа әзірлеушісі мен модераторға арналған бөлім.</p>
+          <div class="verify-row">
+            <input type="password" id="mod-pass-input" class="verify-input" placeholder="Модератор құпиясөзі" />
+            <button class="btn-primary" onclick="loginModerator()">Кіру</button>
+          </div>
+        </div>
+        <div id="mod-panel" style="display:none;">
+          <h4 style="margin-bottom:8px;">📥 Тексерудегі аудио-шежірелер</h4>
+          <div id="mod-pending-list"></div>
+          <h4 style="margin:16px 0 8px;">📜 Сертификат алғандар (Толық тізім — тек сізге)</h4>
+          <div id="mod-explorers-full"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ВИКТОРИНА, СЕРТИФИКАТ ЖӘНЕ ЗЕРТТЕУШІЛЕР ТІЗІМІ -->
+  <div class="quiz-overlay" id="quiz-modal">
+    <div class="quiz-box">
+      <div class="quiz-header">
+        <h2 id="qz-title">Викторина және Сертификат</h2>
+        <button class="btn-outline" onclick="closeQuizModal()" id="btn-close-qz">Жабу</button>
+      </div>
+
+      <div class="quiz-tabs">
+        <button id="tab-gold" class="quiz-tab active" onclick="switchCertTab('gold')">Алтын сертификат</button>
+        <button id="tab-prem" class="quiz-tab" onclick="switchCertTab('prem')">Премиум (4 селфи)</button>
+        <button id="tab-explorers" class="quiz-tab" onclick="switchCertTab('explorers')">Зерттеушілер тізімі</button>
       </div>
 
       <!-- АЛТЫН СЕРТИФИКАТ БӨЛІМІ -->
       <div id="section-gold">
-        <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px;">
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px;" id="qz-desc">
           Сұлтанбейбарыс Нұртөлеуовтың мақаласын оқып, 10 сұрақтың кемінде <b>8-іне (80%)</b> дұрыс жауап беріңіз — <b>Алтын сертификат</b> ашылады.
         </p>
         <div id="quiz-questions"></div>
-        <button class="btn-primary" onclick="checkQuiz()">Нәтижені тексеру</button>
+        <button class="btn-primary" onclick="checkQuiz()" id="btn-check-qz">Нәтижені тексеру</button>
         <div id="quiz-result" style="margin-top:12px;font-weight:600;"></div>
 
         <div id="gold-cert-form" style="display:none;margin-top:16px;padding-top:14px;border-top:1px solid #d8c9a8;">
@@ -611,30 +707,14 @@
 
       <!-- ПРЕМИУМ СЕРТИФИКАТ БӨЛІМІ -->
       <div id="section-prem" style="display:none;">
-        <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px;">
-          <b>Премиум сертификат</b> алу үшін 4 тарихи нысанның жанында түскен 4 селфиіңізді жүктеңіз. Суреттер ешқайда жіберілмейді — тек сіздің құрылғыңызда коллаж-дипломға біріктіріледі.
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px;" id="prem-desc">
+          <b>Премиум сертификат</b> алу үшін 4 тарихи нысанның жанында түскен 4 селфиіңізді жүктеңіз.
         </p>
         <div class="selfie-grid">
-          <div class="selfie-slot">
-            <b>1. Садырбай мазары</b><br>
-            <input type="file" accept="image/*" onchange="loadSelfie(0, this)" style="margin-top:6px;width:100%;font-size:11px;">
-            <img id="selfie-prev-0" alt="селфи 1">
-          </div>
-          <div class="selfie-slot">
-            <b>2. Кіндікті мешіті</b><br>
-            <input type="file" accept="image/*" onchange="loadSelfie(1, this)" style="margin-top:6px;width:100%;font-size:11px;">
-            <img id="selfie-prev-1" alt="селфи 2">
-          </div>
-          <div class="selfie-slot">
-            <b>3. Әулеттік қорым</b><br>
-            <input type="file" accept="image/*" onchange="loadSelfie(2, this)" style="margin-top:6px;width:100%;font-size:11px;">
-            <img id="selfie-prev-2" alt="селфи 3">
-          </div>
-          <div class="selfie-slot">
-            <b>4. Бақанас мектебі</b><br>
-            <input type="file" accept="image/*" onchange="loadSelfie(3, this)" style="margin-top:6px;width:100%;font-size:11px;">
-            <img id="selfie-prev-3" alt="селфи 4">
-          </div>
+          <div class="selfie-slot"><b>1. Садырбай мазары</b><br><input type="file" accept="image/*" onchange="loadSelfie(0, this)" style="margin-top:6px;width:100%;font-size:11px;"><img id="selfie-prev-0" alt="селфи 1"></div>
+          <div class="selfie-slot"><b>2. Кіндікті мешіті</b><br><input type="file" accept="image/*" onchange="loadSelfie(1, this)" style="margin-top:6px;width:100%;font-size:11px;"><img id="selfie-prev-1" alt="селфи 2"></div>
+          <div class="selfie-slot"><b>3. Әулеттік қорым</b><br><input type="file" accept="image/*" onchange="loadSelfie(2, this)" style="margin-top:6px;width:100%;font-size:11px;"><img id="selfie-prev-2" alt="селфи 3"></div>
+          <div class="selfie-slot"><b>4. Бақанас мектебі</b><br><input type="file" accept="image/*" onchange="loadSelfie(3, this)" style="margin-top:6px;width:100%;font-size:11px;"><img id="selfie-prev-3" alt="селфи 4"></div>
         </div>
         <div class="cert-form">
           <input type="text" id="prem-name" placeholder="Оқушының аты-жөні" />
@@ -642,6 +722,20 @@
           <input type="text" id="prem-supervisor" placeholder="Жетекшісінің аты-жөні (міндетті емес)" />
         </div>
         <button class="btn-accent" onclick="generateCertificate('prem')">Премиум сертификатты жасау</button>
+      </div>
+
+      <!-- ЗЕРТТЕУШІЛЕР ТІЗІМІ (ҚҰПИЯЛЫЛЫҚ САҚТАЛҒАН) -->
+      <div id="section-explorers" style="display:none;">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+          Дерек құпиясына сәйкес қоғамдық тізімде тек сертификат иесінің <b>бас әріптері</b> (мысалы: <i>Е. М.</i>) және мектебі көрсетіледі. Толық тізім тек модераторға қолжетімді.
+        </p>
+        <div class="stats-row" id="explorers-stats"></div>
+        <div class="verify-row">
+          <input type="text" id="verify-code" class="verify-input" placeholder="Сертификат № тексеру (мысалы: SHB-GOLD-2026-1141)" />
+          <button class="btn-primary" onclick="verifyCertificate()">Тексеру</button>
+        </div>
+        <div id="verify-result" style="font-size:13px;margin-bottom:12px;font-weight:600;"></div>
+        <div id="explorers-public-list"></div>
       </div>
 
       <div class="cert-preview" id="cert-preview" style="display:none;">
@@ -656,119 +750,114 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
   <script>
+    // ====== НЕГІЗГІ БАПТАУЛАР ======
+    const MOD_PASS = 'shubartau2026'; // Модератор құпиясөзі (қаласаңыз өзгерте аласыз)
+    let currentLang = 'kk';
+    let isNightTheme = false;
+    const selfies = [null, null, null, null];
+
     const places = [
       {
         id: 1,
-        name: "Жаманбала Садырбай мазары",
+        name: "Жаманбала Садырбай мазары", nameEn: "Zhamanbala–Sadyrbai Mausoleum",
         shortDesc: "1860–1870 жж. салынған қос шошақ күмбезді кесене",
-        lat: 47.479386,
-        lng: 79.034511,
-        model: "sadyrbai_mazar-v1.glb",
-        photo: "sadyrbai.JPG",
+        shortDescEn: "Twin-domed mausoleum built in 1860–1870",
+        lat: 47.479386, lng: 79.034511,
+        model: "sadyrbai_mazar-v1.glb", photo: "sadyrbai.JPG",
         guides: [
-          {
-            title: "Тарихы және «Біржан–Сара» айтысы",
-            html: `<p>Жаманбала мен Садырбайдың есімдері Әріп Тәңірбергенұлы нұсқасындағы <b>«Біржан мен Сара айтысында»</b> Найман ішіндегі ықпалды тұлғалар ретінде аталады (Әлбеков, 2013: 183):</p>
-                   <div class="poem-box">Садырбай, Жаманбала, Арқабайым,<br>Төлемген екі енені марқадайын,<br>Есілге, Едіреймен қамалған қу,<br>Көкмайса жерің бар ма Арқадайын.</div>
-                   <p>Олар XIX ғасырдың ортасында дүниеден озған соң, <b>Серікбай қажы 1860–1870 жылдары</b> арнайы кесене тұрғызған. Садырбай қайтыс болар алдында жерленетін орнын өзі көрсетіп кеткен.</p>`
-          },
-          {
-            title: "Орналасуы және кіру бағыты",
-            html: `<p>Маршрутымыз осы бірінші нүктеден басталады. Кесене Кіндікті төбесінен шамамен <b>2 км солтүстік-батысқа қарай, Бақанас өзенінің жағасында</b> орналасқан.</p>
-                   <p>Өзенге жақын салынғанымен, табиғи жер бедерінің ерекшелігіне байланысты айналасына су жиналмайды. Алдыңғы аласа қоршау қабырғасындағы ойық арқылы ішкі аулаға кіресіз.</p>`
-          },
-          {
-            title: "3D Сәулеті және қасиетті қорым",
-            html: `<p>3D модельде айқын көрініп тұрғандай, мазар қатар тұрған <b>қос шошақ күмбезден</b> және кең қоршаудан тұрады. Айналасында <b>жетпіске жуық жерлеу орны</b> анықталды.</p>`
-          }
+          { title: "Тарихы және «Біржан–Сара» айтысы", html: `<p>Жаманбала мен Садырбайдың есімдері Әріп Тәңірбергенұлы нұсқасындағы <b>«Біржан мен Сара айтысында»</b> Найман ішіндегі ықпалды тұлғалар ретінде аталады (Әлбеков, 2013: 183):</p><div class="poem-box">Садырбай, Жаманбала, Арқабайым,<br>Төлемген екі енені марқадайын,<br>Есілге, Едіреймен қамалған қу,<br>Көкмайса жерің бар ма Арқадайын.</div><p>Олар XIX ғасырдың ортасында дүниеден озған соң, <b>Серікбай қажы 1860–1870 жылдары</b> арнайы кесене тұрғызған.</p>` },
+          { title: "Орналасуы", html: `<p>Кесене Кіндікті төбесінен <b>2 км солтүстік-батысқа қарай, Бақанас өзенінің жағасында</b> орналасқан.</p>` },
+          { title: "3D Сәулеті", html: `<p>Мазар қатар тұрған <b>қос шошақ күмбезден</b> және кең қоршаудан тұрады. Айналасында <b>70-ке жуық жерлеу орны</b> анықталды.</p>` }
+        ],
+        guidesEn: [
+          { title: "History & Aitys", html: `<p>Zhamanbala and Sadyrbai are celebrated in the 19th-century <i>Aitys of Birzhan and Sara</i> as influential figures of the Naiman tribe. In <b>1860–1870</b>, Serikbai Qazhy erected this mausoleum in their honor.</p>` },
+          { title: "Location", html: `<p>Situated <b>2 km northwest of Kindikti Hill</b> along the natural elevated bank of the Bakanas River.</p>` },
+          { title: "3D Architecture", html: `<p>Features twin conical domes inside a wide enclosure surrounded by nearly <b>70 burial sites</b>.</p>` }
         ]
       },
       {
         id: 2,
-        name: "Серікбай қажы ашқан Кіндікті мешіті",
+        name: "Серікбай қажы ашқан Кіндікті мешіті", nameEn: "Kindikti Mosque & Madrasah",
         shortDesc: "1870 жылы салынған өңірдегі исламдық білім ордасы",
-        lat: 47.464712,
-        lng: 79.043753,
-        model: "meshit_medresse.glb",
-        photo: "meshit.JPG",
+        shortDescEn: "Islamic educational center founded in 1870",
+        lat: 47.464712, lng: 79.043753,
+        model: "meshit_medresse.glb", photo: "meshit.JPG",
         guides: [
-          {
-            title: "Тарихы және Бұхарамен байланыс",
-            html: `<p><b>1870 жылы</b> Серікбай қажы Кіндікті қыстауында мешіт пен медресе салдырып, <b>Бұхарадан</b> мударис <b>Ғалиақпар Мұхаметжанұлын</b> шақыртты (Кәрібаев, 2013: 41). Халық бұл нысанды «Қажы мешіті» немесе «Кіндікті мешіті» деп атайды.</p>`
-          },
-          {
-            title: "Кіреберіс және келесі бағыт",
-            html: `<p>Мешіт Кіндікті төбесінде орналасқан. Ғимаратқа шығыс беткейіндегі негізгі есік арқылы кіресіз, төргі қабырға Құбылаға бағытталған. Оңтүстік-шығыста 215 м жерде — Серікбай қажы әулетінің қорымы.</p>`
-          },
-          {
-            title: "3D Мешіт-медресе сәулеті",
-            html: `<p>Бұл нысан шәкірттер тұрақты білім алған медресе кешені болғандықтан, бірнеше бөлмелі құрылымнан тұрады.</p>`
-          }
+          { title: "Тарихы және Бұхара", html: `<p><b>1870 жылы</b> Серікбай қажы Кіндікті қыстауында мешіт пен медресе салдырып, <b>Бұхарадан</b> мударис <b>Ғалиақпар Мұхаметжанұлын</b> шақыртты.</p>` },
+          { title: "Кіреберіс", html: `<p>Ғимарат Кіндікті төбесінде орналасқан, төргі қабырға Құбылаға бағытталған.</p>` },
+          { title: "3D Сәулеті", html: `<p>Бұл нысан шәкірттер тұрақты білім алған бірнеше бөлмелі медресе кешені болған.</p>` }
+        ],
+        guidesEn: [
+          { title: "History & Bukhara", html: `<p>In <b>1870</b>, Serikbai Qazhy founded this mosque-madrasah and invited scholar <b>Galiakpar Mukhametzhanuly</b> from Bukhara.</p>` },
+          { title: "Layout", html: `<p>Located on Kindikti Hill with its main prayer wall oriented toward the Qibla.</p>` },
+          { title: "3D Architecture", html: `<p>A multi-room educational complex serving residential pupils from across the steppe.</p>` }
         ]
       },
       {
         id: 3,
-        name: "Серікбай қажы әулетіне қарасты қорым",
+        name: "Серікбай қажы әулетіне қарасты қорым", nameEn: "Serikbai Qazhy Family Necropolis",
         shortDesc: "XIX ғ. соңындағы әулеттік пантеон (20–30 жерлеу орны)",
-        lat: 47.463354,
-        lng: 79.045773,
-        model: "qorym-v1.glb",
-        photo: "qorym.JPG",
+        shortDescEn: "Late 19th-century family pantheon (20–30 burials)",
+        lat: 47.463354, lng: 79.045773,
+        model: "qorym-v1.glb", photo: "qorym.JPG",
         guides: [
-          {
-            title: "Серікбай қажының тарихи тұлғасы",
-            html: `<p>1898 жылы Көшбикедегі сайлау кезінде Абайға қарсы жасалған оқиғадан кейін әділ билік айтқан билердің қатарында <b>Серікбай қажы</b> болған.</p>
-                   <div class="poem-box">«Абайдың қасына айттың әділ билік,<br>Қажеке, бір ісің жоқ бұған жетер...»</div>`
-          },
-          {
-            title: "Орналасуы және құлпытас",
-            html: `<p>Қорым Кіндікті төбесінің оңтүстік беткейінде орналасқан. Құлпытас арқылы Серікбай қажының өмір сүрген жылдары <b>1842–1905</b> екені нақтыланды.</p>`
-          },
-          {
-            title: "3D Құрылымы мен пантеон",
-            html: `<p>Қорым аумағында <b>20–30 жерлеу орны</b> тіркелген, бірнеше бөліктен тұратын төртбұрышты қабырғалармен қоршалған.</p>`
-          }
+          { title: "Тарихи тұлға", html: `<p>1898 жылы Көшбикедегі сайлауда Абайға қарсы оқиғадан кейін әділ билік айтқан билердің қатарында <b>Серікбай қажы</b> болған.</p><div class="poem-box">«Абайдың қасына айттың әділ билік,<br>Қажеке, бір ісің жоқ бұған жетер...»</div>` },
+          { title: "Құлпытас", html: `<p>Қорым Кіндікті төбесінің оңтүстік беткейінде орналасқан. Құлпытас арқылы өмір сүрген жылдары <b>1842–1905</b> екені нақтыланды.</p>` },
+          { title: "3D Құрылымы", html: `<p>Қорым аумағында <b>20–30 жерлеу орны</b> тіркелген.</p>` }
+        ],
+        guidesEn: [
+          { title: "Historical Legacy", html: `<p>In 1898, Serikbai Qazhy delivered a just verdict defending Abai after the Koshbike incident.</p>` },
+          { title: "The Headstone", html: `<p>Epigraphic reading of his tombstone confirmed his exact lifespan: <b>1842–1905</b>.</p>` },
+          { title: "3D Structure", html: `<p>Contains <b>20–30 documented family burials</b> enclosed by rectangular walls.</p>` }
         ]
       },
       {
         id: 4,
-        name: "Бақанастағы алғашқы жаңашыл мектеп",
+        name: "Бақанастағы алғашқы жаңашыл мектеп", nameEn: "First Modern School in Bakanas",
         shortDesc: "1920 жылы ашылған өңірдегі алғашқы білім ордасы",
-        lat: 47.451535,
-        lng: 79.053514,
-        model: "mektepp-v1.glb",
-        photo: "mektep.JPG",
+        shortDescEn: "First secular Kazakh school opened in 1920",
+        lat: 47.451535, lng: 79.053514,
+        model: "mektepp-v1.glb", photo: "mektep.JPG",
         guides: [
-          {
-            title: "Тарихы мен негізін қалаушылар",
-            html: `<p><b>1920 жылы</b> «Ғалия» медресесінің түлегі <b>Әбілғазы Иманбекұлы</b>, сондай-ақ <b>Нұрмади Жиылысов</b> пен <b>Шериаздан Сәметов</b> ашқан. Мұнда Сәкен Нұғыманов пен тарихшы Тілеуқажы Шойынбаев білім алған.</p>`
-          },
-          {
-            title: "Бағыт-бағдар",
-            html: `<p>Бақанас өзені жағалауындағы орталық жолдан оңтүстік-шығыс беткейге қарай орналасқан.</p>`
-          },
-          {
-            title: "3D Сәулет ерекшелігі",
-            html: `<p>Ескі мектеп іргетасы табиғи тастан қаланып, терезелері күн сәулесі молынан түсетіндей етіп жасалған.</p>`
-          }
+          { title: "Тарихы", html: `<p><b>1920 жылы</b> «Ғалия» медресесінің түлегі <b>Әбілғазы Иманбекұлы</b>, <b>Нұрмади Жиылысов</b> пен <b>Шериаздан Сәметов</b> ашқан.</p>` },
+          { title: "Бағыт-бағдар", html: `<p>Бақанас өзені жағалауындағы орталық жолдан оңтүстік-шығыс беткейге қарай орналасқан.</p>` },
+          { title: "3D Сәулеті", html: `<p>Іргетасы табиғи тастан қаланып, терезелері жарық молынан түсетіндей етіп салынған.</p>` }
+        ],
+        guidesEn: [
+          { title: "History", html: `<p>Founded in <b>1920</b> by Galiya Madrasah alumnus <b>Abilgazy Imanbekuly</b>, Nurmadi Zhylysov, and Sheriazdan Sametov.</p>` },
+          { title: "Location", html: `<p>Positioned southeast of the central Bakanas riverbank road.</p>` },
+          { title: "3D Architecture", html: `<p>Built on a natural stone foundation with wide windows designed for bright classroom lighting.</p>` }
         ]
       }
     ];
 
-    // Мақала бойынша 10 викторина сұрағы (8/10 = 80%)
     const quizData = [
       { q: "1. Серікбай қажының Кіндікті мешіт-медресесін салдырған жылы?", opts: ["1860 жыл", "1870 жыл", "1898 жыл", "1920 жыл"], ans: 1 },
       { q: "2. Серікбай қажы Бұхарадан шақыртқан білікті мударистің есімі кім?", opts: ["Ғалиақпар Мұхаметжанұлы", "Сабыржан Ғаббасов", "Мұхамеджан Тынышбайұлы", "Омар Қаймолдин"], ans: 0 },
       { q: "3. Құлпытас жазуы бойынша Серікбай қажының өмір сүрген жылдары?", opts: ["1835–1900 жж.", "1842–1905 жж.", "1850–1912 жж.", "1848–1918 жж."], ans: 1 },
       { q: "4. Құлпытастағы «Хажил-Харамаин» атағы нені білдіреді?", opts: ["Болыс болғанын", "Мешіт салғанын", "Мекке мен Мәдинаға қажылыққа барғанын", "Абаймен құда болғанын"], ans: 2 },
       { q: "5. Серікбай қажының құда болған ұлы ақыны кім?", opts: ["Шәкәрім Құдайбердіұлы", "Біржан сал", "Абай Құнанбайұлы", "Уәйіс ақын"], ans: 2 },
-      { q: "6. Құдайбергеннің үйіне ағаш тасыған керуен ауа райына байланысты жүк түсірген жер қалай аталады?", opts: ["Қызылшілік", "Ағаш үйген", "Көшбике", "Ақшатау"], ans: 1 },
+      { q: "6. Құдайбергеннің үйіне ағаш тасыған керуен жүк түсірген жер қалай аталады?", opts: ["Қызылшілік", "Ағаш үйген", "Көшбике", "Ақшатау"], ans: 1 },
       { q: "7. Семей мен Қазанда оқып келіп, Кіндікті медресесінде дәріс берген Серікбай қажының ұлы?", opts: ["Құдайберген", "Керімтай", "Әбдірахман қари", "Тәңірберген"], ans: 2 },
-      { q: "8. Кіндікті медресесінен бастап, Уфадағы «Ғалия» медресесін бітіріп, Сергиопольде тұңғыш қазақ мектебін ашқан шәкірт?", opts: ["Әбілғазы Иманбекұлы", "Сәкен Нұғыманов", "Тілеуқажы Шойынбаев", "Қазы Нұрмұхамедұлы"], ans: 0 },
-      { q: "9. 1898 жылы Көшбике қонысында өткен сайлауда Абайға қарсы оқиғадан кейін әділ билік айтқан Серікбай қажыға арнап өлең жазған ақын?", opts: ["Әріп Тәңірбергенұлы", "Уәйіс ақын", "Біржан сал", "Ақтамберді жырау"], ans: 1 },
+      { q: "8. Уфадағы «Ғалия» медресесін бітіріп, Сергиопольде тұңғыш қазақ мектебін ашқан шәкірт?", opts: ["Әбілғазы Иманбекұлы", "Сәкен Нұғыманов", "Тілеуқажы Шойынбаев", "Қазы Нұрмұхамедұлы"], ans: 0 },
+      { q: "9. Көшбикедегі сайлауда әділ билік айтқан Серікбай қажыға өлең арнаған ақын?", opts: ["Әріп Тәңірбергенұлы", "Уәйіс ақын", "Біржан сал", "Ақтамберді жырау"], ans: 1 },
       { q: "10. Әбдірахман қари өмірінің соңғы кезеңінде қай қалада тұрып, 1931 жылы дүние салған?", opts: ["Бұхара", "Уфа", "Семей (Алаш қаласы)", "Қазан"], ans: 2 }
     ];
 
+    const quizDataEn = [
+      { q: "1. In what year did Serikbai Qazhy build the Kindikti Mosque and Madrasah?", opts: ["1860", "1870", "1898", "1920"], ans: 1 },
+      { q: "2. Who was the scholar (mudarris) invited from Bukhara?", opts: ["Galiakpar Mukhametzhanuly", "Sabyrzhan Gabbasov", "Mukhamedzhan Tynyshbaiuly", "Omar Kaimoldin"], ans: 0 },
+      { q: "3. What lifespan is recorded on Serikbai Qazhy's headstone?", opts: ["1835–1900", "1842–1905", "1850–1912", "1848–1918"], ans: 1 },
+      { q: "4. What does the title 'Hajj al-Haramain' signify?", opts: ["Volost ruler", "Mosque builder", "Pilgrimage to Mecca & Medina", "In-law of Abai"], ans: 2 },
+      { q: "5. Which great Kazakh poet became Serikbai Qazhy's in-law?", opts: ["Shakarim", "Birzhan Sal", "Abai Kunanbayuly", "Uais"], ans: 2 },
+      { q: "6. What is the place called where timber was unloaded in a storm?", opts: ["Kyzylshilik", "Aghash Uigen", "Koshbike", "Akshatau"], ans: 1 },
+      { q: "7. Which son studied in Semey and Kazan and taught at Kindikti?", opts: ["Kudaiberdi", "Kerimtai", "Abdirakhman Qari", "Tanirbergen"], ans: 2 },
+      { q: "8. Which Galiya alumnus opened the first Kazakh school in Sergiopol?", opts: ["Abilgazy Imanbekuly", "Saken Nugymanov", "Tileukazhy Shoyinbaev", "Kazy Nurmukhameduly"], ans: 0 },
+      { q: "9. Who praised Serikbai Qazhy's just verdict at Koshbike in verse?", opts: ["Arip Tanirbergenuly", "Uais", "Birzhan Sal", "Aktamberdi"], ans: 1 },
+      { q: "10. Where did Abdirakhman Qari pass away in 1931?", opts: ["Bukhara", "Ufa", "Semey (Alash)", "Kazan"], ans: 2 }
+    ];
+
+    // ====== КАРТА ======
     const map = L.map('map', { zoomControl: false }).setView([47.464712, 79.043753], 14);
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: 'Esri Satellite' }).addTo(map);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { opacity: 0.35, attribution: '© OpenStreetMap' }).addTo(map);
@@ -777,27 +866,34 @@
     const routeCoords = places.map(p => [p.lat, p.lng]);
     const routeLine = L.polyline(routeCoords, { color: '#f59e0b', weight: 5, opacity: 0.9, dashArray: '10, 8' }).addTo(map);
 
+    function renderCards() {
+      cardsContainer.innerHTML = '';
+      places.forEach((place, index) => {
+        const card = document.createElement('div');
+        card.className = `place-card ${visited.has(index) ? 'visited' : ''} ${currentPlaceIndex === index ? 'active' : ''}`;
+        card.id = `card-${index}`;
+        const n = currentLang === 'en' ? place.nameEn : place.name;
+        const d = currentLang === 'en' ? place.shortDescEn : place.shortDesc;
+        card.innerHTML = `
+          <span class="place-badge">${currentLang === 'en' ? `Point ${place.id}` : `${place.id}-нүкте`}</span>
+          <h3>${n}</h3>
+          <p>${d}</p>
+          <div class="card-actions">
+            <button class="btn-outline" onclick="focusPlace(${index})">${currentLang === 'en' ? 'Map' : 'Картадан'}</button>
+            <button class="btn-accent" onclick="open3DModal(${index})">${currentLang === 'en' ? '3D Guide' : '3D Гид'}</button>
+            <button class="btn-primary" onclick="buildRouteTo(${index})">${currentLang === 'en' ? 'Route' : 'Бағыт'}</button>
+          </div>
+        `;
+        cardsContainer.appendChild(card);
+      });
+    }
+
     places.forEach((place, index) => {
       const markerHtml = `<div style="background:#1e3a8a;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.4);">${place.id}</div>`;
       const icon = L.divIcon({ html: markerHtml, className: '', iconSize: [30, 30], iconAnchor: [15, 15] });
       const marker = L.marker([place.lat, place.lng], { icon }).addTo(map);
-      marker.bindPopup(`<b>${place.id}. ${place.name}</b><br><button onclick="open3DModal(${index})" style="margin-top:6px;background:#d97706;color:#fff;border:none;padding:5px 10px;border-radius:6px;cursor:pointer;">3D Нұсқаулықты ашу</button>`);
+      marker.bindPopup(`<b>${place.id}. ${place.name}</b><br><button onclick="open3DModal(${index})" style="margin-top:6px;background:#d97706;color:#fff;border:none;padding:5px 10px;border-radius:6px;cursor:pointer;">3D Нұсқаулық</button>`);
       marker.on('click', () => walkToPlace(index));
-
-      const card = document.createElement('div');
-      card.className = 'place-card';
-      card.id = `card-${index}`;
-      card.innerHTML = `
-        <span class="place-badge">${place.id}-нүкте</span>
-        <h3>${place.name}</h3>
-        <p>${place.shortDesc}</p>
-        <div class="card-actions">
-          <button class="btn-outline" onclick="focusPlace(${index})">Картадан</button>
-          <button class="btn-accent" onclick="open3DModal(${index})">3D Гид</button>
-          <button class="btn-primary" onclick="buildRouteTo(${index})">Бағыт</button>
-        </div>
-      `;
-      cardsContainer.appendChild(card);
     });
 
     let toastTimer;
@@ -811,8 +907,8 @@
 
     const charIcon = L.divIcon({ html: `<div class="character-marker"></div>`, className: '', iconSize: [40, 40], iconAnchor: [20, 20] });
     let charMarker = L.marker(routeCoords[0], { icon: charIcon, zIndexOffset: 1000 }).addTo(map);
-    let walkInterval = null;
-    let currentPlaceIndex = 0;
+    let walkInterval = null, currentPlaceIndex = 0;
+    const visited = new Set();
 
     function walkToPlace(targetIndex) {
       if (walkInterval) clearInterval(walkInterval);
@@ -820,164 +916,58 @@
       const target = places[targetIndex];
       const endPos = L.latLng(target.lat, target.lng);
       document.querySelectorAll('.place-card').forEach(c => c.classList.remove('active'));
-      document.getElementById(`card-${targetIndex}`).classList.add('active');
+      const activeCard = document.getElementById(`card-${targetIndex}`);
+      if (activeCard) activeCard.classList.add('active');
       if (startPos.distanceTo(endPos) < 5) {
-        currentPlaceIndex = targetIndex;
-        map.flyTo(endPos, 16, { duration: 0.8 });
-        return;
+        currentPlaceIndex = targetIndex; map.flyTo(endPos, 16, { duration: 0.8 }); return;
       }
       let step = 0;
-      const totalSteps = 50;
       walkInterval = setInterval(() => {
         step++;
-        const t = step / totalSteps;
+        const t = step / 50;
         charMarker.setLatLng([startPos.lat + (endPos.lat - startPos.lat) * t, startPos.lng + (endPos.lng - startPos.lng) * t]);
         map.panTo(charMarker.getLatLng(), { animate: false });
-        if (step >= totalSteps) {
-          clearInterval(walkInterval);
-          currentPlaceIndex = targetIndex;
-          showToast(`Жеттік: ${target.name}`);
+        if (step >= 50) {
+          clearInterval(walkInterval); currentPlaceIndex = targetIndex;
+          showToast(`${currentLang === 'en' ? 'Arrived' : 'Жеттік'}: ${currentLang === 'en' ? target.nameEn : target.name}`);
         }
       }, 30);
     }
     function focusPlace(index) { walkToPlace(index); }
     function startVirtualWalk() { walkToPlace((currentPlaceIndex + 1) % places.length); }
 
-    // ===== ФОНДЫҚ ӘУЕН (saryarqa.m4a) =====
-    const bgMusic = document.getElementById('bg-music');
-    const audioBtn = document.getElementById('audio-toggle');
-    const audioIcon = document.getElementById('audio-icon');
-    const audioLabel = document.getElementById('audio-label');
-    let audioStarted = false, isMuted = false;
-    const iconOn = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>`;
-    const iconOff = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>`;
-    function updateAudioUI() {
-      audioBtn.classList.toggle('muted', isMuted || bgMusic.muted);
-      audioIcon.innerHTML = (isMuted || bgMusic.muted) ? iconOff : iconOn;
-      audioLabel.textContent = (isMuted || bgMusic.muted) ? 'Дыбыссыз' : 'Әуен';
+    // ===== ТІЛ АУЫСТЫРҒЫШ (KK / EN) =====
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('lang-kk').classList.toggle('active', lang === 'kk');
+      document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+      document.getElementById('hdr-title').textContent = lang === 'en' ? 'Shubartau — Bakanas 3D Guide' : 'Шұбартау — Бақанас 3D Гид';
+      document.getElementById('btn-article').textContent = lang === 'en' ? 'Article' : 'Мақала';
+      document.getElementById('btn-shezhire').textContent = lang === 'en' ? 'Audio Lore' : 'Аудио-шежіре';
+      document.getElementById('btn-quiz').textContent = lang === 'en' ? 'Quiz & Cert' : 'Викторина & Сертификат';
+      document.getElementById('btn-next').textContent = lang === 'en' ? 'Next Site' : 'Келесі нысан';
+      document.getElementById('theme-label').textContent = isNightTheme ? (lang === 'en' ? '☀️ Day' : '☀️ Күндіз') : (lang === 'en' ? '🌙 Night' : '🌙 Түн');
+      document.getElementById('amb-wind').textContent = lang === 'en' ? 'Steppe Wind' : 'Дала желі';
+      document.getElementById('amb-off').textContent = lang === 'en' ? 'Off' : 'Өшіру';
+      document.getElementById('article-body-kk').style.display = lang === 'kk' ? 'block' : 'none';
+      document.getElementById('article-body-en').style.display = lang === 'en' ? 'block' : 'none';
+      updateStatusText();
+      renderCards();
+      renderQuizQuestions();
     }
-    function startAudioIfNeeded() {
-      if (audioStarted || isMuted || currentAmbient !== 'kui') return;
-      audioStarted = true;
-      bgMusic.volume = 0.4;
-      bgMusic.play().catch(() => { audioStarted = false; });
-    }
-    function toggleAudio() {
-      if (currentAmbient !== 'kui') {
-        setAmbient('kui');
-        return;
-      }
-      if (!audioStarted && !isMuted) {
-        isMuted = false; audioStarted = true; bgMusic.volume = 0.4; bgMusic.play().catch(() => {});
-      } else {
-        isMuted = !isMuted; bgMusic.muted = isMuted;
-        if (!isMuted && bgMusic.paused) bgMusic.play().catch(() => {});
-      }
-      updateAudioUI();
-    }
-    document.addEventListener('pointerdown', startAudioIfNeeded, { once: true });
-
-    // ===== ДЫБЫСТЫҚ ЛАНДШАФТ (Web Audio API — файлсыз генерация) =====
-    let audioCtx = null;
-    let ambientNode = null;
-    let currentAmbient = 'kui';
-
-    function stopGeneratedAmbient() {
-      if (ambientNode) {
-        try { ambientNode.source.stop(); } catch (e) {}
-        try { ambientNode.gain.disconnect(); } catch (e) {}
-        if (ambientNode.lfo) { try { ambientNode.lfo.stop(); } catch (e) {} }
-        ambientNode = null;
-      }
+    function updateStatusText() {
+      document.getElementById('route-status').textContent = currentLang === 'en'
+        ? `${places.length} heritage sites. Explored: ${visited.size}`
+        : `${places.length} тарихи нысан. Зерттелгені: ${visited.size}`;
     }
 
-    function startGeneratedAmbient(mode) {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      stopGeneratedAmbient();
-
-      const bufferSize = audioCtx.sampleRate * 3;
-      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-      const data = buffer.getChannelData(0);
-
-      // Қоңыр / қызғылт шу генерациясы
-      let lastOut = 0.0;
-      for (let i = 0; i < bufferSize; i++) {
-        const white = Math.random() * 2 - 1;
-        data[i] = (lastOut + (0.02 * white)) / 1.02;
-        lastOut = data[i];
-        data[i] *= (mode === 'wind' ? 3.5 : 2.2);
-      }
-
-      const source = audioCtx.createBufferSource();
-      source.buffer = buffer;
-      source.loop = true;
-
-      const filter = audioCtx.createBiquadFilter();
-      const gain = audioCtx.createGain();
-      const lfo = audioCtx.createOscillator();
-      const lfoGain = audioCtx.createGain();
-
-      if (mode === 'wind') {
-        // Дала желі: төмен жиіліктегі баяу тербеліс
-        filter.type = 'bandpass';
-        filter.frequency.value = 320;
-        filter.Q.value = 1.4;
-        gain.gain.value = 0.22;
-        lfo.frequency.value = 0.14;
-        lfoGain.gain.value = 140;
-      } else {
-        // Бақанас өзенінің сылдыры: жоғарырақ, майда ағын үні
-        filter.type = 'bandpass';
-        filter.frequency.value = 1100;
-        filter.Q.value = 0.7;
-        gain.gain.value = 0.14;
-        lfo.frequency.value = 0.35;
-        lfoGain.gain.value = 220;
-      }
-
-      lfo.connect(lfoGain);
-      lfoGain.connect(filter.frequency);
-      source.connect(filter);
-      filter.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      source.start();
-      lfo.start();
-      ambientNode = { source, gain, lfo };
-    }
-
-    function setAmbient(mode) {
-      currentAmbient = mode;
-      ['kui', 'wind', 'river', 'off'].forEach(m => {
-        document.getElementById(`amb-${m}`).classList.toggle('active', m === mode);
-      });
-
-      if (mode === 'kui') {
-        stopGeneratedAmbient();
-        isMuted = false;
-        bgMusic.muted = false;
-        bgMusic.volume = 0.4;
-        bgMusic.play().catch(() => {});
-        audioStarted = true;
-      } else if (mode === 'wind' || mode === 'river') {
-        bgMusic.pause();
-        startGeneratedAmbient(mode);
-      } else {
-        bgMusic.pause();
-        stopGeneratedAmbient();
-        isMuted = true;
-      }
-      updateAudioUI();
-    }
-
-    // ===== КҮН / ТҮН (ЖАРЫҚТАНДЫРУ) РЕЖИМІ =====
-    function setLighting(mode) {
+    // ===== КҮНДІЗ / ТҮН (БҮКІЛ ПЛАТФОРМА) =====
+    function toggleTheme() {
+      isNightTheme = !isNightTheme;
+      document.body.classList.toggle('night-theme', isNightTheme);
       const container = document.getElementById('viewer-container');
       const mv = document.getElementById('mv');
-      document.getElementById('btn-day').classList.toggle('active', mode === 'day');
-      document.getElementById('btn-night').classList.toggle('active', mode === 'night');
-      if (mode === 'night') {
+      if (isNightTheme) {
         container.classList.add('night-mode');
         mv.setAttribute('exposure', '0.55');
         mv.setAttribute('shadow-intensity', '2');
@@ -988,25 +978,93 @@
         mv.setAttribute('shadow-intensity', '1');
         mv.style.filter = 'none';
       }
+      document.getElementById('theme-label').textContent = isNightTheme
+        ? (currentLang === 'en' ? '☀️ Day' : '☀️ Күндіз')
+        : (currentLang === 'en' ? '🌙 Night' : '🌙 Түн');
     }
 
+    // ===== ФОНДЫҚ ӘУЕН ЖӘНЕ ДАЛА ЖЕЛІ =====
+    const bgMusic = document.getElementById('bg-music');
+    const audioBtn = document.getElementById('audio-toggle');
+    const audioIcon = document.getElementById('audio-icon');
+    const audioLabel = document.getElementById('audio-label');
+    let audioStarted = false, isMuted = false, audioCtx = null, ambientNode = null, currentAmbient = 'kui';
+    const iconOn = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>`;
+    const iconOff = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>`;
+
+    function updateAudioUI() {
+      audioBtn.classList.toggle('muted', isMuted || bgMusic.muted);
+      audioIcon.innerHTML = (isMuted || bgMusic.muted) ? iconOff : iconOn;
+      audioLabel.textContent = (isMuted || bgMusic.muted) ? (currentLang === 'en' ? 'Muted' : 'Дыбыссыз') : (currentLang === 'en' ? 'Music' : 'Әуен');
+    }
+    function startAudioIfNeeded() {
+      if (audioStarted || isMuted || currentAmbient !== 'kui') return;
+      audioStarted = true; bgMusic.volume = 0.4; bgMusic.play().catch(() => { audioStarted = false; });
+    }
+    function toggleAudio() {
+      if (currentAmbient !== 'kui') { stopGeneratedAmbient(); currentAmbient = 'kui'; isMuted = false; bgMusic.muted = false; bgMusic.play().catch(() => {}); updateAudioUI(); return; }
+      if (!audioStarted && !isMuted) { isMuted = false; audioStarted = true; bgMusic.volume = 0.4; bgMusic.play().catch(() => {}); }
+      else { isMuted = !isMuted; bgMusic.muted = isMuted; if (!isMuted && bgMusic.paused) bgMusic.play().catch(() => {}); }
+      updateAudioUI();
+    }
+    document.addEventListener('pointerdown', startAudioIfNeeded, { once: true });
+
+    function stopGeneratedAmbient() {
+      if (ambientNode) {
+        try { ambientNode.source.stop(); } catch (e) {}
+        try { ambientNode.gain.disconnect(); } catch (e) {}
+        if (ambientNode.lfo) { try { ambientNode.lfo.stop(); } catch (e) {} }
+        ambientNode = null;
+      }
+    }
+    function startGeneratedAmbient() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      stopGeneratedAmbient();
+      const bufferSize = audioCtx.sampleRate * 3;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        data[i] = (lastOut + (0.02 * white)) / 1.02;
+        lastOut = data[i]; data[i] *= 3.5;
+      }
+      const source = audioCtx.createBufferSource(); source.buffer = buffer; source.loop = true;
+      const filter = audioCtx.createBiquadFilter(); filter.type = 'bandpass'; filter.frequency.value = 320; filter.Q.value = 1.4;
+      const gain = audioCtx.createGain(); gain.gain.value = 0.22;
+      const lfo = audioCtx.createOscillator(); lfo.frequency.value = 0.14;
+      const lfoGain = audioCtx.createGain(); lfoGain.gain.value = 140;
+      lfo.connect(lfoGain); lfoGain.connect(filter.frequency);
+      source.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+      source.start(); lfo.start();
+      ambientNode = { source, gain, lfo };
+    }
+    function setAmbient(mode) {
+      currentAmbient = mode;
+      ['wind', 'off'].forEach(m => { document.getElementById(`amb-${m}`).classList.toggle('active', m === mode); });
+      if (mode === 'wind') { bgMusic.pause(); startGeneratedAmbient(); isMuted = false; }
+      else { bgMusic.pause(); stopGeneratedAmbient(); isMuted = true; }
+      updateAudioUI();
+    }
+
+    // ===== GPS ЖӘНЕ БАҒЫТ =====
     let userMarker = null, navLine = null, userCoords = null;
     function locateUser() {
       if (!navigator.geolocation) { showToast("Браузер GPS-ті қолдамайды"); return; }
-      showToast("Сіздің нақты орныңыз анықталуда...");
+      showToast(currentLang === 'en' ? "Locating..." : "Сіздің нақты орныңыз анықталуда...");
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           userCoords = [pos.coords.latitude, pos.coords.longitude];
           if (userMarker) map.removeLayer(userMarker);
           userMarker = L.circleMarker(userCoords, { radius: 9, fillColor: "#2563eb", color: "#fff", weight: 3, fillOpacity: 1 }).addTo(map).bindPopup("Сіз осындасыз").openPopup();
           map.flyTo(userCoords, 15);
-          showToast("GPS орныңыз анықталды!");
+          showToast(currentLang === 'en' ? "GPS located!" : "GPS орныңыз анықталды!");
         },
         () => showToast("GPS қосылмаған. Телефонда геолокацияға рұқсат беріңіз."),
         { enableHighAccuracy: true }
       );
     }
-
     async function buildRouteTo(index) {
       const target = places[index];
       const hadGps = !!userCoords;
@@ -1020,46 +1078,34 @@
           if (navLine) map.removeLayer(navLine);
           navLine = L.polyline(coords, { color: '#2563eb', weight: 6 }).addTo(map);
           map.fitBounds(navLine.getBounds(), { padding: [60, 60] });
-          showToast(`Бағыт сызылды: ${(route.distance / 1000).toFixed(2)} км`);
+          showToast(`${currentLang === 'en' ? 'Distance' : 'Бағыт'}: ${(route.distance / 1000).toFixed(2)} km`);
         }
       } catch (e) { showToast("Интернет байланысын тексеріңіз"); }
       if (!hadGps) userCoords = null;
     }
 
+    // ===== 3D / ФОТО =====
     function switchView(mode) {
-      const mv = document.getElementById('mv');
-      const photoView = document.getElementById('photo-view');
-      const ambBar = document.getElementById('ambient-bar');
       document.getElementById('btn-view-3d').classList.toggle('active', mode === '3d');
       document.getElementById('btn-view-photo').classList.toggle('active', mode === 'photo');
-      mv.style.display = mode === '3d' ? 'block' : 'none';
-      photoView.style.display = mode === 'photo' ? 'flex' : 'none';
-      ambBar.style.display = mode === '3d' ? 'flex' : 'none';
+      document.getElementById('mv').style.display = mode === '3d' ? 'block' : 'none';
+      document.getElementById('photo-view').style.display = mode === 'photo' ? 'flex' : 'none';
+      document.getElementById('ambient-bar').style.display = mode === '3d' ? 'flex' : 'none';
     }
-
-    const visited = new Set();
-    const statusEl = document.getElementById('route-status');
     function open3DModal(index) {
       const place = places[index];
-      document.getElementById('modal-title').textContent = `${place.id}. ${place.name}`;
+      document.getElementById('modal-title').textContent = `${place.id}. ${currentLang === 'en' ? place.nameEn : place.name}`;
       document.getElementById('mv').src = place.model;
       document.getElementById('modal-photo').src = place.photo;
       switchView('3d');
       visited.add(index);
-      document.getElementById(`card-${index}`).classList.add('visited');
-      statusEl.textContent = `${places.length} тарихи нысан. Зерттелгені: ${visited.size}`;
+      const c = document.getElementById(`card-${index}`); if (c) c.classList.add('visited');
+      updateStatusText();
+      const guides = currentLang === 'en' ? place.guidesEn : place.guides;
       const tabsEl = document.getElementById('guide-tabs');
       const contentEl = document.getElementById('guide-content');
       tabsEl.innerHTML = '';
-      const addNext = () => {
-        if (index >= places.length - 1) return;
-        const b = document.createElement('button');
-        b.className = 'btn-primary next-btn';
-        b.textContent = 'Келесі нысанға өту';
-        b.onclick = () => { focusPlace(index + 1); open3DModal(index + 1); };
-        contentEl.appendChild(b);
-      };
-      place.guides.forEach((g, idx) => {
+      guides.forEach((g, idx) => {
         const btn = document.createElement('button');
         btn.className = `guide-tab ${idx === 0 ? 'active' : ''}`;
         btn.textContent = g.title;
@@ -1067,78 +1113,198 @@
           document.querySelectorAll('.guide-tab').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           contentEl.innerHTML = `<h4>${g.title}</h4>${g.html}`;
-          addNext();
         };
         tabsEl.appendChild(btn);
       });
-      contentEl.innerHTML = `<h4>${place.guides[0].title}</h4>${place.guides[0].html}`;
-      addNext();
+      contentEl.innerHTML = `<h4>${guides[0].title}</h4>${guides[0].html}`;
       document.getElementById('modal-3d').classList.add('open');
       document.querySelector('.guide-panel').scrollTop = 0;
     }
     function close3DModal() { document.getElementById('modal-3d').classList.remove('open'); }
-
-    // Мақала (көне хат) терезесі
     function openArticle() { document.getElementById('article-modal').classList.add('open'); }
     function closeArticle() { document.getElementById('article-modal').classList.remove('open'); }
 
-    // Викторина және Сертификат
-    const qContainer = document.getElementById('quiz-questions');
-    quizData.forEach((item, qi) => {
-      const div = document.createElement('div');
-      div.className = 'q-item';
-      div.innerHTML = `<p>${item.q}</p>` + item.opts.map((opt, oi) =>
-        `<label class="q-opt"><input type="radio" name="q${qi}" value="${oi}"> ${opt}</label>`
-      ).join('');
-      qContainer.appendChild(div);
-    });
-
-    function openQuizModal() { document.getElementById('quiz-modal').classList.add('open'); }
-    function closeQuizModal() { document.getElementById('quiz-modal').classList.remove('open'); }
-    function switchCertTab(tab) {
-      document.getElementById('tab-gold').classList.toggle('active', tab === 'gold');
-      document.getElementById('tab-prem').classList.toggle('active', tab === 'prem');
-      document.getElementById('section-gold').style.display = tab === 'gold' ? 'block' : 'none';
-      document.getElementById('section-prem').style.display = tab === 'prem' ? 'block' : 'none';
-      document.getElementById('cert-preview').style.display = 'none';
+    // ===== АУДИО-ШЕЖІРЕ ЖӘНЕ МОДЕРАТОР (localStorage) =====
+    let shezhireList = JSON.parse(localStorage.getItem('sh_shezhire') || '[]');
+    function openShezhire() { document.getElementById('shezhire-modal').classList.add('open'); renderShezhire(); }
+    function closeShezhire() { document.getElementById('shezhire-modal').classList.remove('open'); }
+    function switchShTab(tab) {
+      ['listen', 'submit', 'mod'].forEach(t => {
+        document.getElementById(`sh-tab-${t}`).classList.toggle('active', t === tab);
+        document.getElementById(`sh-sec-${t}`).style.display = t === tab ? 'block' : 'none';
+      });
+      if (tab === 'listen') renderShezhire();
+      if (tab === 'mod') renderModPanel();
+    }
+    function toggleOtherPlace() {
+      const val = document.getElementById('sh-place').value;
+      document.getElementById('sh-other-wrap').style.display = val === '__other__' ? 'block' : 'none';
+    }
+    function submitShezhire() {
+      let place = document.getElementById('sh-place').value;
+      if (place === '__other__') place = document.getElementById('sh-other-place').value.trim();
+      const narrator = document.getElementById('sh-narrator').value.trim();
+      const author = document.getElementById('sh-author').value.trim();
+      const desc = document.getElementById('sh-desc').value.trim();
+      const fileInput = document.getElementById('sh-file');
+      if (!place || !narrator || !author) { showToast("Мекен, айтушы және тіркеген адам өрістерін толтырыңыз!"); return; }
+      const saveRecord = (audioData) => {
+        shezhireList.unshift({ id: Date.now(), place, narrator, author, desc, audio: audioData || '', status: 'pending', date: new Date().toLocaleDateString('kk-KZ') });
+        localStorage.setItem('sh_shezhire', JSON.stringify(shezhireList));
+        showToast("Шежіре тексеруге жіберілді! Модератор мақұлдаған соң жарияланады.");
+        document.getElementById('sh-narrator').value = '';
+        document.getElementById('sh-author').value = '';
+        document.getElementById('sh-desc').value = '';
+        fileInput.value = '';
+      };
+      if (fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => saveRecord(e.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else { saveRecord(''); }
+    }
+    function renderShezhire() {
+      const approved = shezhireList.filter(i => i.status === 'approved');
+      const el = document.getElementById('sh-approved-list');
+      if (!approved.length) {
+        el.innerHTML = `<p style="font-size:13.5px;color:var(--muted);">Әзірге мақұлданған аудио-шежіре жоқ. Алғашқы болып <b>«Шежіре қосу»</b> бөлімінен қоса аласыз!</p>`;
+        return;
+      }
+      el.innerHTML = approved.map(i => `
+        <div class="audio-card">
+          <span class="place-tag">${i.place}</span>
+          <h4>${i.narrator}</h4>
+          <div class="audio-meta">${i.desc || ''}<br>Тіркеген: ${i.author} • ${i.date}</div>
+          ${i.audio ? `<audio controls src="${i.audio}"></audio>` : ''}
+        </div>
+      `).join('');
+    }
+    let isModLogged = false;
+    function loginModerator() {
+      const p = document.getElementById('mod-pass-input').value;
+      if (p === MOD_PASS) { isModLogged = true; document.getElementById('mod-login-box').style.display = 'none'; document.getElementById('mod-panel').style.display = 'block'; renderModPanel(); }
+      else showToast("Құпиясөз қате!");
+    }
+    function modApprove(id) {
+      const item = shezhireList.find(i => i.id === id);
+      if (item) { item.status = 'approved'; localStorage.setItem('sh_shezhire', JSON.stringify(shezhireList)); renderModPanel(); showToast("Мақұлданды!"); }
+    }
+    function modDelete(id) {
+      shezhireList = shezhireList.filter(i => i.id !== id);
+      localStorage.setItem('sh_shezhire', JSON.stringify(shezhireList));
+      renderModPanel(); showToast("Өшірілді.");
+    }
+    function renderModPanel() {
+      if (!isModLogged) return;
+      const pend = shezhireList.filter(i => i.status === 'pending');
+      document.getElementById('mod-pending-list').innerHTML = pend.length ? pend.map(i => `
+        <div class="audio-card">
+          <span class="place-tag pending">Тексеруде • ${i.place}</span>
+          <h4>${i.narrator}</h4>
+          <div class="audio-meta">${i.desc || ''}<br>Тіркеген: ${i.author} • ${i.date}</div>
+          ${i.audio ? `<audio controls src="${i.audio}"></audio>` : ''}
+          <div style="margin-top:8px;display:flex;gap:8px;">
+            <button class="btn-primary" onclick="modApprove(${i.id})">✅ Мақұлдау</button>
+            <button class="btn-danger" onclick="modDelete(${i.id})">🗑 Өшіру</button>
+          </div>
+        </div>
+      `).join('') : `<p style="font-size:13px;color:var(--muted);">Тексеруде ештеңе жоқ.</p>`;
+      const exps = JSON.parse(localStorage.getItem('sh_explorers') || '[]');
+      document.getElementById('mod-explorers-full').innerHTML = exps.length ? exps.map(e => `
+        <div class="explorer-item">
+          <div><b>${e.name}</b> (${e.school || '—'})<br><small>${e.type} • ${e.code} • ${e.date}</small></div>
+        </div>
+      `).join('') : `<p style="font-size:13px;color:var(--muted);">Әзірге сертификат алғандар жоқ.</p>`;
     }
 
-    let quizScore = 0;
+    // ===== ВИКТОРИНА, СЕРТИФИКАТ ЖӘНЕ ЗЕРТТЕУШІЛЕР ТІЗІМІ =====
+    function renderQuizQuestions() {
+      const qContainer = document.getElementById('quiz-questions');
+      const data = currentLang === 'en' ? quizDataEn : quizData;
+      qContainer.innerHTML = '';
+      data.forEach((item, qi) => {
+        const div = document.createElement('div');
+        div.className = 'q-item';
+        div.innerHTML = `<p>${item.q}</p>` + item.opts.map((opt, oi) =>
+          `<label class="q-opt"><input type="radio" name="q${qi}" value="${oi}"> ${opt}</label>`
+        ).join('');
+        qContainer.appendChild(div);
+      });
+    }
+    function openQuizModal() { document.getElementById('quiz-modal').classList.add('open'); renderExplorersPublic(); }
+    function closeQuizModal() { document.getElementById('quiz-modal').classList.remove('open'); }
+    function switchCertTab(tab) {
+      ['gold', 'prem', 'explorers'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
+        document.getElementById(`section-${t}`).style.display = t === tab ? 'block' : 'none';
+      });
+      document.getElementById('cert-preview').style.display = 'none';
+      if (tab === 'explorers') renderExplorersPublic();
+    }
     function checkQuiz() {
       let score = 0;
       quizData.forEach((item, qi) => {
         const checked = document.querySelector(`input[name="q${qi}"]:checked`);
         if (checked && Number(checked.value) === item.ans) score++;
       });
-      quizScore = score;
       const resEl = document.getElementById('quiz-result');
       if (score >= 8) {
         resEl.style.color = '#2f5d58';
-        resEl.textContent = `Құттықтаймыз! Нәтиже: ${score} / ${quizData.length} (${Math.round(score / quizData.length * 100)}%). Алтын сертификат ашылды!`;
+        resEl.textContent = `Құттықтаймыз! Нәтиже: ${score} / 10 (${score * 10}%). Алтын сертификат ашылды!`;
         document.getElementById('gold-cert-form').style.display = 'block';
       } else {
         resEl.style.color = '#9a3412';
-        resEl.textContent = `Нәтиже: ${score} / ${quizData.length} (${Math.round(score / quizData.length * 100)}%). Сертификат алу үшін кемінде 8 дұрыс жауап (80%) қажет. Мақаланы қайта оқып көріңіз!`;
+        resEl.textContent = `Нәтиже: ${score} / 10 (${score * 10}%). Кемінде 8 дұрыс жауап (80%) қажет.`;
         document.getElementById('gold-cert-form').style.display = 'none';
       }
     }
 
-    const certGoldImg = new Image();
-    certGoldImg.src = 'cert-gold.jpg.jpeg';
-    const certPremImg = new Image();
-    certPremImg.src = 'cert-prem.jpg.jpeg';
+    function getInitials(fullName) {
+      const parts = fullName.trim().split(/\s+/).filter(Boolean);
+      return parts.slice(0, 2).map(p => p[0].toUpperCase() + '.').join(' ');
+    }
+    function renderExplorersPublic() {
+      const exps = JSON.parse(localStorage.getItem('sh_explorers') || '[]');
+      const gold = exps.filter(e => e.type === 'GOLD').length;
+      const prem = exps.filter(e => e.type === 'PREM').length;
+      document.getElementById('explorers-stats').innerHTML = `
+        <div class="stat-box"><b>${exps.length}</b><span>Барлығы</span></div>
+        <div class="stat-box"><b>${gold}</b><span>Алтын</span></div>
+        <div class="stat-box"><b>${prem}</b><span>Премиум</span></div>
+      `;
+      document.getElementById('explorers-public-list').innerHTML = exps.length ? exps.map(e => `
+        <div class="explorer-item">
+          <div><b>${getInitials(e.name)}</b> — ${e.school || '—'}</div>
+          <span class="place-tag">${e.code}</span>
+        </div>
+      `).join('') : `<p style="font-size:13px;color:var(--muted);">Әзірге сертификат алған зерттеушілер тіркелмеген.</p>`;
+    }
+    function verifyCertificate() {
+      const code = document.getElementById('verify-code').value.trim().toUpperCase();
+      const exps = JSON.parse(localStorage.getItem('sh_explorers') || '[]');
+      const found = exps.find(e => e.code.toUpperCase() === code);
+      const res = document.getElementById('verify-result');
+      if (found) {
+        res.style.color = '#2f5d58';
+        res.textContent = `✅ Расталды! Иесі: ${getInitials(found.name)} • Мектебі: ${found.school || '—'} • Күні: ${found.date}`;
+      } else {
+        res.style.color = '#9a3412';
+        res.textContent = '❌ Бұл нөмір бойынша сертификат табылмады.';
+      }
+    }
+
+    const certGoldImg = new Image(); certGoldImg.src = 'cert-gold.jpg.jpeg';
+    const certPremImg = new Image(); certPremImg.src = 'cert-prem.jpg.jpeg';
 
     function loadSelfie(idx, input) {
-      const file = input.files[0];
-      if (!file) return;
+      const file = input.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
           selfies[idx] = img;
           const prev = document.getElementById(`selfie-prev-${idx}`);
-          prev.src = e.target.result;
-          prev.style.display = 'block';
+          prev.src = e.target.result; prev.style.display = 'block';
         };
         img.src = e.target.result;
       };
@@ -1154,49 +1320,37 @@
       const canvas = document.getElementById('cert-canvas');
       const ctx = canvas.getContext('2d');
       const W = canvas.width, H = canvas.height;
-
       const bgImg = type === 'prem' ? certPremImg : certGoldImg;
       if (!bgImg.complete || bgImg.naturalWidth === 0) {
-        showToast("Сертификат шаблоны жүктелуде, 1 секундтан соң қайта басыңыз!");
-        return;
+        showToast("Сертификат шаблоны жүктелуде, 1 секундтан соң қайта басыңыз!"); return;
       }
 
-      // Негізгі дизайнды (суретті) фонға салу
       ctx.drawImage(bgImg, 0, 0, W, H);
+      ctx.textAlign = 'left'; ctx.fillStyle = '#1f2326';
 
-      const textColor = '#1f2326';
-      ctx.textAlign = 'left';
-      ctx.fillStyle = textColor;
-
-     // 1. Оқушының аты-жөні (сызықтың үстіне)
+      // Нақтыланған дәл координаталар
       ctx.font = 'bold 26px "Noto Serif", serif';
       ctx.fillText(name, 595, 444);
+      if (school) { ctx.font = '600 22px "Noto Sans", sans-serif'; ctx.fillText(school, 635, 486); }
+      if (supervisor) { ctx.font = '600 22px "Noto Sans", sans-serif'; ctx.fillText(supervisor, 540, 530); }
 
-      // 2. Мектебі мен сыныбы
-      if (school) {
-        ctx.font = '600 22px "Noto Sans", sans-serif';
-        ctx.fillText(school, 635, 486);
-      }
-
-      // 3. Жетекшісі
-      if (supervisor) {
-        ctx.font = '600 22px "Noto Sans", sans-serif';
-        ctx.fillText(supervisor, 540, 530);
-      }
-
-      // 4. Күні және нөмірі (төменгі оң жақ)
       const today = new Date().toLocaleDateString('kk-KZ');
       const num = Math.floor(1000 + Math.random() * 9000);
       const year = new Date().getFullYear();
+      const code = `SHB-${type === 'gold' ? 'GOLD' : 'PREM'}-${year}-${num}`;
 
       ctx.font = 'bold 20px "Noto Sans", sans-serif';
       ctx.fillText(today, 895, 715);
       ctx.fillText(`${year}-${num}`, 978, 762);
 
+      // Зерттеушілер тізіміне тіркеу
+      const exps = JSON.parse(localStorage.getItem('sh_explorers') || '[]');
+      exps.unshift({ name, school, supervisor, type: type === 'gold' ? 'GOLD' : 'PREM', code, date: today });
+      localStorage.setItem('sh_explorers', JSON.stringify(exps));
+
       document.getElementById('cert-preview').style.display = 'block';
     }
 
-  
     function downloadCert() {
       const canvas = document.getElementById('cert-canvas');
       const link = document.createElement('a');
@@ -1205,7 +1359,9 @@
       link.click();
     }
 
-    // Кіріспе экран
+    // Бастапқы іске қосу
+    renderCards();
+    renderQuizQuestions();
     (() => {
       const intro = document.createElement('div');
       intro.className = 'intro';
