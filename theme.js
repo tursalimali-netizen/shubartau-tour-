@@ -3,18 +3,22 @@
   const make = (tag, id) => Object.assign(document.createElement(tag), { id });
   const nav = make('nav', 'nav'), tools = make('div', 'tools'), menu = make('button', 'menu-btn');
 
-  // Бар батырмалар тек орнын ауыстырады, функциялары сақталады
+  // 4 негізгі бөлім
   ['btn-article', 'btn-shezhire', 'btn-quiz', 'btn-next']
     .forEach(id => nav.appendChild(document.getElementById(id)));
+
+  // Мәзір ішінде тек қосымша баптаулар (Әуен сыртта қалады!)
   tools.append(
     document.querySelector('.lang-switch'),
     document.getElementById('theme-toggle'),
-    document.getElementById('audio-toggle'),
     document.querySelector('[onclick="locateUser()"]')
   );
+
   const label = () => menu.textContent = currentLang === 'en' ? '☰ Menu' : '☰ Мәзір';
   label();
-  controls.append(nav, menu, tools);
+
+  // Реті: [4 бөлім] [🔊 Әуен] [☰ Мәзір]
+  controls.append(nav, document.getElementById('audio-toggle'), menu, tools);
 
   menu.onclick = () => tools.classList.toggle('open');
   document.addEventListener('click', e => {
