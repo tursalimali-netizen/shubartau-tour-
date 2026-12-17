@@ -142,8 +142,31 @@
       position: relative; width: 100%; height: 100%; min-height: 0; min-width: 0;
       background: radial-gradient(circle at 50% 40%, #f1ede3, #b8b2a3);
       display: flex; align-items: center; justify-content: center; overflow: hidden;
+      transition: background 0.5s ease;
     }
-    model-viewer { width: 100%; height: 100%; --poster-color: transparent; }
+    .viewer-container.night-mode {
+      background: radial-gradient(circle at 50% 25%, #233042 0%, #111827 55%, #090d16 100%);
+    }
+    model-viewer { width: 100%; height: 100%; --poster-color: transparent; transition: filter 0.4s ease; }
+
+    /* Күн/Түн және Дыбыстық ландшафт басқару панелі */
+    .ambient-bar {
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+      z-index: 20; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+      background: rgba(25, 30, 32, 0.78); backdrop-filter: blur(8px);
+      border: 1px solid rgba(216, 201, 168, 0.35);
+      padding: 6px 10px; border-radius: 999px; max-width: 96%;
+    }
+    .ambient-bar .sep {
+      width: 1px; background: rgba(216, 201, 168, 0.35); margin: 2px 2px;
+    }
+    .amb-btn {
+      background: transparent; color: #f3ecdc; border: 1px solid transparent;
+      padding: 4px 10px; min-height: 28px; font-size: 11.5px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .amb-btn:hover { background: rgba(255,255,255,0.12); }
+    .amb-btn.active { background: var(--accent); color: #fff; border-color: #d8c9a8; }
 
     #photo-view {
       display: none; width: 100%; height: 100%; min-height: 0; min-width: 0;
@@ -331,6 +354,7 @@
       #map { top: 148px; }
       .toast { top: 158px; width: 90%; }
       .parchment { padding: 24px 18px; }
+      .ambient-bar { border-radius: 14px; padding: 5px 8px; }
     }
     @media (min-width: 760px) {
       #map { left: 340px; }
@@ -391,10 +415,21 @@
       <button class="btn-outline" onclick="close3DModal()">Жабу</button>
     </div>
 
-    <div class="viewer-container">
-      <model-viewer id="mv" src="" alt="3D модель" auto-rotate camera-controls shadow-intensity="1" ar></model-viewer>
+    <div class="viewer-container" id="viewer-container">
+      <model-viewer id="mv" src="" alt="3D модель" auto-rotate camera-controls shadow-intensity="1" exposure="1" ar></model-viewer>
       <div id="photo-view">
         <img id="modal-photo" src="" alt="Тарихи нысанның нақты фотосуреті" />
+      </div>
+
+      <!-- Күн/Түн режимі және Дыбыстық ландшафт -->
+      <div class="ambient-bar" id="ambient-bar">
+        <button id="btn-day" class="amb-btn active" onclick="setLighting('day')">Күндіз</button>
+        <button id="btn-night" class="amb-btn" onclick="setLighting('night')">Түн</button>
+        <span class="sep"></span>
+        <button id="amb-kui" class="amb-btn active" onclick="setAmbient('kui')">Күй</button>
+        <button id="amb-wind" class="amb-btn" onclick="setAmbient('wind')">Дала желі</button>
+        <button id="amb-river" class="amb-btn" onclick="setAmbient('river')">Өзен сылдыры</button>
+        <button id="amb-off" class="amb-btn" onclick="setAmbient('off')">Өшіру</button>
       </div>
     </div>
 
@@ -722,56 +757,16 @@
 
     // Мақала бойынша 10 викторина сұрағы (8/10 = 80%)
     const quizData = [
-      {
-        q: "1. Серікбай қажының Кіндікті мешіт-медресесін салдырған жылы?",
-        opts: ["1860 жыл", "1870 жыл", "1898 жыл", "1920 жыл"],
-        ans: 1
-      },
-      {
-        q: "2. Серікбай қажы Бұхарадан шақыртқан білікті мударистің есімі кім?",
-        opts: ["Ғалиақпар Мұхаметжанұлы", "Сабыржан Ғаббасов", "Мұхамеджан Тынышбайұлы", "Омар Қаймолдин"],
-        ans: 0
-      },
-      {
-        q: "3. Құлпытас жазуы бойынша Серікбай қажының өмір сүрген жылдары?",
-        opts: ["1835–1900 жж.", "1842–1905 жж.", "1850–1912 жж.", "1848–1918 жж."],
-        ans: 1
-      },
-      {
-        q: "4. Құлпытастағы «Хажил-Харамаин» атағы нені білдіреді?",
-        opts: ["Болыс болғанын", "Мешіт салғанын", "Мекке мен Мәдинаға қажылыққа барғанын", "Абаймен құда болғанын"],
-        ans: 2
-      },
-      {
-        q: "5. Серікбай қажының құда болған ұлы ақыны кім?",
-        opts: ["Шәкәрім Құдайбердіұлы", "Біржан сал", "Абай Құнанбайұлы", "Уәйіс ақын"],
-        ans: 2
-      },
-      {
-        q: "6. Құдайбергеннің үйіне ағаш тасыған керуен ауа райына байланысты жүк түсірген жер қалай аталады?",
-        opts: ["Қызылшілік", "Ағаш үйген", "Көшбике", "Ақшатау"],
-        ans: 1
-      },
-      {
-        q: "7. Семей мен Қазанда оқып келіп, Кіндікті медресесінде дәріс берген Серікбай қажының ұлы?",
-        opts: ["Құдайберген", "Керімтай", "Әбдірахман қари", "Тәңірберген"],
-        ans: 2
-      },
-      {
-        q: "8. Кіндікті медресесінен бастап, Уфадағы «Ғалия» медресесін бітіріп, Сергиопольде тұңғыш қазақ мектебін ашқан шәкірт?",
-        opts: ["Әбілғазы Иманбекұлы", "Сәкен Нұғыманов", "Тілеуқажы Шойынбаев", "Қазы Нұрмұхамедұлы"],
-        ans: 0
-      },
-      {
-        q: "9. 1898 жылы Көшбике қонысында өткен сайлауда Абайға қарсы оқиғадан кейін әділ билік айтқан Серікбай қажыға арнап өлең жазған ақын?",
-        opts: ["Әріп Тәңірбергенұлы", "Уәйіс ақын", "Біржан сал", "Ақтамберді жырау"],
-        ans: 1
-      },
-      {
-        q: "10. Әбдірахман қари өмірінің соңғы кезеңінде қай қалада тұрып, 1931 жылы дүние салған?",
-        opts: ["Бұхара", "Уфа", "Семей (Алаш қаласы)", "Қазан"],
-        ans: 2
-      }
+      { q: "1. Серікбай қажының Кіндікті мешіт-медресесін салдырған жылы?", opts: ["1860 жыл", "1870 жыл", "1898 жыл", "1920 жыл"], ans: 1 },
+      { q: "2. Серікбай қажы Бұхарадан шақыртқан білікті мударистің есімі кім?", opts: ["Ғалиақпар Мұхаметжанұлы", "Сабыржан Ғаббасов", "Мұхамеджан Тынышбайұлы", "Омар Қаймолдин"], ans: 0 },
+      { q: "3. Құлпытас жазуы бойынша Серікбай қажының өмір сүрген жылдары?", opts: ["1835–1900 жж.", "1842–1905 жж.", "1850–1912 жж.", "1848–1918 жж."], ans: 1 },
+      { q: "4. Құлпытастағы «Хажил-Харамаин» атағы нені білдіреді?", opts: ["Болыс болғанын", "Мешіт салғанын", "Мекке мен Мәдинаға қажылыққа барғанын", "Абаймен құда болғанын"], ans: 2 },
+      { q: "5. Серікбай қажының құда болған ұлы ақыны кім?", opts: ["Шәкәрім Құдайбердіұлы", "Біржан сал", "Абай Құнанбайұлы", "Уәйіс ақын"], ans: 2 },
+      { q: "6. Құдайбергеннің үйіне ағаш тасыған керуен ауа райына байланысты жүк түсірген жер қалай аталады?", opts: ["Қызылшілік", "Ағаш үйген", "Көшбике", "Ақшатау"], ans: 1 },
+      { q: "7. Семей мен Қазанда оқып келіп, Кіндікті медресесінде дәріс берген Серікбай қажының ұлы?", opts: ["Құдайберген", "Керімтай", "Әбдірахман қари", "Тәңірберген"], ans: 2 },
+      { q: "8. Кіндікті медресесінен бастап, Уфадағы «Ғалия» медресесін бітіріп, Сергиопольде тұңғыш қазақ мектебін ашқан шәкірт?", opts: ["Әбілғазы Иманбекұлы", "Сәкен Нұғыманов", "Тілеуқажы Шойынбаев", "Қазы Нұрмұхамедұлы"], ans: 0 },
+      { q: "9. 1898 жылы Көшбике қонысында өткен сайлауда Абайға қарсы оқиғадан кейін әділ билік айтқан Серікбай қажыға арнап өлең жазған ақын?", opts: ["Әріп Тәңірбергенұлы", "Уәйіс ақын", "Біржан сал", "Ақтамберді жырау"], ans: 1 },
+      { q: "10. Әбдірахман қари өмірінің соңғы кезеңінде қай қалада тұрып, 1931 жылы дүние салған?", opts: ["Бұхара", "Уфа", "Семей (Алаш қаласы)", "Қазан"], ans: 2 }
     ];
 
     const map = L.map('map', { zoomControl: false }).setView([47.464712, 79.043753], 14);
@@ -848,7 +843,7 @@
     function focusPlace(index) { walkToPlace(index); }
     function startVirtualWalk() { walkToPlace((currentPlaceIndex + 1) % places.length); }
 
-    // Фондық әуен (saryarqa.m4a)
+    // ===== ФОНДЫҚ ӘУЕН (saryarqa.m4a) =====
     const bgMusic = document.getElementById('bg-music');
     const audioBtn = document.getElementById('audio-toggle');
     const audioIcon = document.getElementById('audio-icon');
@@ -862,12 +857,16 @@
       audioLabel.textContent = (isMuted || bgMusic.muted) ? 'Дыбыссыз' : 'Әуен';
     }
     function startAudioIfNeeded() {
-      if (audioStarted || isMuted) return;
+      if (audioStarted || isMuted || currentAmbient !== 'kui') return;
       audioStarted = true;
       bgMusic.volume = 0.4;
       bgMusic.play().catch(() => { audioStarted = false; });
     }
     function toggleAudio() {
+      if (currentAmbient !== 'kui') {
+        setAmbient('kui');
+        return;
+      }
       if (!audioStarted && !isMuted) {
         isMuted = false; audioStarted = true; bgMusic.volume = 0.4; bgMusic.play().catch(() => {});
       } else {
@@ -877,6 +876,119 @@
       updateAudioUI();
     }
     document.addEventListener('pointerdown', startAudioIfNeeded, { once: true });
+
+    // ===== ДЫБЫСТЫҚ ЛАНДШАФТ (Web Audio API — файлсыз генерация) =====
+    let audioCtx = null;
+    let ambientNode = null;
+    let currentAmbient = 'kui';
+
+    function stopGeneratedAmbient() {
+      if (ambientNode) {
+        try { ambientNode.source.stop(); } catch (e) {}
+        try { ambientNode.gain.disconnect(); } catch (e) {}
+        if (ambientNode.lfo) { try { ambientNode.lfo.stop(); } catch (e) {} }
+        ambientNode = null;
+      }
+    }
+
+    function startGeneratedAmbient(mode) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      stopGeneratedAmbient();
+
+      const bufferSize = audioCtx.sampleRate * 3;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+
+      // Қоңыр / қызғылт шу генерациясы
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        data[i] = (lastOut + (0.02 * white)) / 1.02;
+        lastOut = data[i];
+        data[i] *= (mode === 'wind' ? 3.5 : 2.2);
+      }
+
+      const source = audioCtx.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+
+      if (mode === 'wind') {
+        // Дала желі: төмен жиіліктегі баяу тербеліс
+        filter.type = 'bandpass';
+        filter.frequency.value = 320;
+        filter.Q.value = 1.4;
+        gain.gain.value = 0.22;
+        lfo.frequency.value = 0.14;
+        lfoGain.gain.value = 140;
+      } else {
+        // Бақанас өзенінің сылдыры: жоғарырақ, майда ағын үні
+        filter.type = 'bandpass';
+        filter.frequency.value = 1100;
+        filter.Q.value = 0.7;
+        gain.gain.value = 0.14;
+        lfo.frequency.value = 0.35;
+        lfoGain.gain.value = 220;
+      }
+
+      lfo.connect(lfoGain);
+      lfoGain.connect(filter.frequency);
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      source.start();
+      lfo.start();
+      ambientNode = { source, gain, lfo };
+    }
+
+    function setAmbient(mode) {
+      currentAmbient = mode;
+      ['kui', 'wind', 'river', 'off'].forEach(m => {
+        document.getElementById(`amb-${m}`).classList.toggle('active', m === mode);
+      });
+
+      if (mode === 'kui') {
+        stopGeneratedAmbient();
+        isMuted = false;
+        bgMusic.muted = false;
+        bgMusic.volume = 0.4;
+        bgMusic.play().catch(() => {});
+        audioStarted = true;
+      } else if (mode === 'wind' || mode === 'river') {
+        bgMusic.pause();
+        startGeneratedAmbient(mode);
+      } else {
+        bgMusic.pause();
+        stopGeneratedAmbient();
+        isMuted = true;
+      }
+      updateAudioUI();
+    }
+
+    // ===== КҮН / ТҮН (ЖАРЫҚТАНДЫРУ) РЕЖИМІ =====
+    function setLighting(mode) {
+      const container = document.getElementById('viewer-container');
+      const mv = document.getElementById('mv');
+      document.getElementById('btn-day').classList.toggle('active', mode === 'day');
+      document.getElementById('btn-night').classList.toggle('active', mode === 'night');
+      if (mode === 'night') {
+        container.classList.add('night-mode');
+        mv.setAttribute('exposure', '0.55');
+        mv.setAttribute('shadow-intensity', '2');
+        mv.style.filter = 'brightness(0.85) contrast(1.08) hue-rotate(-8deg)';
+      } else {
+        container.classList.remove('night-mode');
+        mv.setAttribute('exposure', '1');
+        mv.setAttribute('shadow-intensity', '1');
+        mv.style.filter = 'none';
+      }
+    }
 
     let userMarker = null, navLine = null, userCoords = null;
     function locateUser() {
@@ -917,10 +1029,12 @@
     function switchView(mode) {
       const mv = document.getElementById('mv');
       const photoView = document.getElementById('photo-view');
+      const ambBar = document.getElementById('ambient-bar');
       document.getElementById('btn-view-3d').classList.toggle('active', mode === '3d');
       document.getElementById('btn-view-photo').classList.toggle('active', mode === 'photo');
       mv.style.display = mode === '3d' ? 'block' : 'none';
       photoView.style.display = mode === 'photo' ? 'flex' : 'none';
+      ambBar.style.display = mode === '3d' ? 'flex' : 'none';
     }
 
     const visited = new Set();
