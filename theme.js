@@ -3,12 +3,13 @@
   const make = (tag, id) => Object.assign(document.createElement(tag), { id });
   const nav = make('nav', 'nav'), tools = make('div', 'tools'), menu = make('button', 'menu-btn');
 
-  // 4 негізгі бөлім
-  ['btn-article', 'btn-shezhire', 'btn-quiz', 'btn-next']
+  // 3 негізгі бөлім (төменгі панельде қалатындар)
+  ['btn-article', 'btn-quiz', 'btn-next']
     .forEach(id => nav.appendChild(document.getElementById(id)));
 
-  // Мәзір ішінде тек қосымша баптаулар (Әуен сыртта қалады!)
+  // Мәзір ішінде: Аудио-шежіре, Тіл, Түн режимі, GPS
   tools.append(
+    document.getElementById('btn-shezhire'),
     document.querySelector('.lang-switch'),
     document.getElementById('theme-toggle'),
     document.querySelector('[onclick="locateUser()"]')
@@ -17,7 +18,7 @@
   const label = () => menu.textContent = currentLang === 'en' ? '☰ Menu' : '☰ Мәзір';
   label();
 
-  // Реті: [4 бөлім] [🔊 Әуен] [☰ Мәзір]
+  // Реті: [3 бөлім] [🔊 Әуен] [☰ Мәзір]
   controls.append(nav, document.getElementById('audio-toggle'), menu, tools);
 
   menu.onclick = () => tools.classList.toggle('open');
