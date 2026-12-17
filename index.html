@@ -1170,18 +1170,18 @@
 
       // 1. Оқушының аты-жөні (сызықтың үстіне)
       ctx.font = 'bold 26px "Noto Serif", serif';
-      ctx.fillText(name, 595, 360);
+      ctx.fillText(name, 595, 460);
 
       // 2. Мектебі мен сыныбы
       if (school) {
         ctx.font = '600 22px "Noto Sans", sans-serif';
-        ctx.fillText(school, 635, 412);
+        ctx.fillText(school, 635, 504);
       }
 
       // 3. Жетекшісі
       if (supervisor) {
         ctx.font = '600 22px "Noto Sans", sans-serif';
-        ctx.fillText(supervisor, 560, 464);
+        ctx.fillText(supervisor, 560, 548);
       }
 
       // 4. Күні және нөмірі (төменгі оң жақ)
@@ -1190,8 +1190,8 @@
       const year = new Date().getFullYear();
 
       ctx.font = 'bold 20px "Noto Sans", sans-serif';
-      ctx.fillText(today, 895, 695);
-      ctx.fillText(`${year}-${num}`, 978, 750);
+      ctx.fillText(today, 895, 715);
+      ctx.fillText(`${year}-${num}`, 978, 762);
 
       document.getElementById('cert-preview').style.display = 'block';
     }
