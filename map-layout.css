@@ -13,9 +13,45 @@
 .panel-root>*{flex:none!important;min-width:0!important;width:100%!important}
 .panel-root .place-card p{display:block!important}
 
-/* ☰ Тарихи нысандар: рамканың сол жақ жоғарғы бұрышында */
-.panel-toggle{position:absolute!important;z-index:1050;top:12px;left:12px;transition:left var(--ease)}
-@media(min-width:760px){.map-frame.panel-open .panel-toggle{left:12px}}
-@media(max-width:759px){
- .panel-toggle{top:8px;left:8px;font-size:11.5px;padding:5px 9px;min-height:32px}
+/* ☰ Тарихи нысандар: сайттың күңгірт-алтын стиліне сай */
+.panel-toggle {
+  position: absolute !important;
+  z-index: 1050;
+  top: 12px;
+  left: 12px;
+  background: rgba(20, 26, 30, 0.9) !important;
+  color: #efe4c8 !important;
+  border: 1px solid rgba(212, 175, 95, 0.55) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+  backdrop-filter: blur(6px);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  transition: left var(--ease), background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.panel-toggle:hover {
+  background: rgba(31, 39, 45, 0.96) !important;
+  border-color: rgba(232, 198, 122, 0.85) !important;
+  color: #fff6df !important;
+}
+
+.panel-toggle:active {
+  transform: scale(0.98);
+}
+
+@media (min-width: 760px) {
+  .map-frame.panel-open .panel-toggle {
+    left: 12px;
+  }
+}
+
+@media (max-width: 759px) {
+  .panel-toggle {
+    top: 8px;
+    left: 8px;
+    font-size: 11.5px;
+    padding: 5px 9px;
+    min-height: 32px;
+  }
 }
