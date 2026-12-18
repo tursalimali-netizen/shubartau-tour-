@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Шұбартау — Киелі мекендерге 3D саяхат</title>
+  <title>Ayagoz Mura — Киелі мекендерге 3D саяхат</title>
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script>
@@ -77,7 +77,7 @@
     .header-title h1 { font-size: 18px; font-weight: 700; color: #f3ecdc; }
     .header-title p { font-size: 12px; color: var(--sand); }
 
-    /* === «ШҰБАРТАУ ШЕЖІРЕСІ» ЖОЛАҒЫ === */
+    /* === «AYAGOZ MURA» 47 ЕЛДІ МЕКЕН ЖОЛАҒЫ === */
     .shezhire-ticker {
       position: relative;
       flex-shrink: 0;
@@ -101,7 +101,7 @@
       width: max-content;
       white-space: nowrap;
       will-change: transform;
-      animation: sh-marquee 44s linear infinite;
+      animation: sh-marquee 110s linear infinite;
     }
     .shezhire-ticker:hover .shezhire-track,
     .shezhire-ticker:active .shezhire-track { animation-play-state: paused; }
@@ -323,12 +323,94 @@
     .explorer-item { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #d8d3c8; border-radius: 6px; padding: 10px 14px; margin-bottom: 8px; }
     .verify-row { display: flex; gap: 8px; margin-bottom: 14px; }
     .toast { position: fixed; top: 126px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; border: 1px solid var(--accent); padding: 8px 16px; border-radius: 6px; font-size: 13px; z-index: 3500; display: none; }
-    .intro { position: fixed; inset: 0; z-index: 3000; background: var(--ink) var(--topo); color: #f3ecdc; display: flex; align-items: center; padding: 8vw; }
-    .intro div { max-width: 620px; }
-    .intro h2 { font-size: clamp(30px, 6vw, 58px); line-height: 1.2; margin-bottom: 18px; }
-    .intro p { color: var(--sand); line-height: 1.7; margin-bottom: 28px; }
-    .intro button { margin: 0 8px 8px 0; padding: 12px 20px; }
-    .intro .btn-outline { color: #f3ecdc; }
+
+    /* === ЖАҢА AYAGOZ MURA #INTRO ЭКРАНЫ === */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background:
+        radial-gradient(circle at 50% 38%, #263236 0%, #141a1d 60%, #0d1113 100%),
+        var(--topo);
+      color: #f3ecdc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #intro.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .intro-inner {
+      max-width: 620px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .intro-logo {
+      width: 124px;
+      height: 124px;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 8px 24px rgba(212, 163, 89, 0.28));
+    }
+    .intro-logo path,
+    .intro-logo circle,
+    .intro-logo polygon {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawLogo 1.8s ease forwards;
+    }
+    .intro-logo .delay-1 { animation-delay: 0.25s; }
+    .intro-logo .delay-2 { animation-delay: 0.55s; }
+    @keyframes drawLogo {
+      to { stroke-dashoffset: 0; }
+    }
+    .intro-badge {
+      font-size: 11.5px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #d4a359;
+      margin-bottom: 10px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.4s forwards;
+    }
+    #intro h2 {
+      font-size: clamp(28px, 5.5vw, 48px);
+      line-height: 1.18;
+      margin-bottom: 12px;
+      color: #f3ecdc;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.6s forwards;
+    }
+    #intro p {
+      color: var(--sand);
+      font-size: clamp(14px, 2vw, 16px);
+      line-height: 1.65;
+      margin-bottom: 26px;
+      max-width: 520px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.85s forwards;
+    }
+    .intro-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.1s forwards;
+    }
+    #intro button { padding: 12px 22px; font-size: 13.5px; }
+    #intro .btn-outline { color: #f3ecdc; border-color: #d8c9a8; }
+    #intro .btn-outline:hover { background: rgba(255,255,255,0.08); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     /* === МОБИЛЬДІ НҰСҚА (759px-ке дейін) === */
     @media (max-width: 759px) {
@@ -407,7 +489,7 @@
   <div class="app-shell">
     <header>
       <div class="header-title">
-        <h1 id="hdr-title">Шұбартау — Бақанас 3D Гид</h1>
+        <h1 id="hdr-title">Ayagoz Mura — 3D Гид</h1>
         <p id="route-status">4 тарихи нысан. Зерттелгені: 0</p>
       </div>
       <div class="controls">
@@ -440,7 +522,7 @@
       </div>
     </header>
 
-    <div class="shezhire-ticker" aria-label="Шұбартау шежіресі — елді мекендер">
+    <div class="shezhire-ticker" aria-label="Ayagoz Mura — 47 елді мекен">
       <div class="shezhire-track" id="shezhire-track"></div>
     </div>
 
@@ -782,7 +864,7 @@
       </div>
       <div class="parchment-footer">
         <button class="btn-accent" onclick="closeArticle(); openQuizModal();" id="btn-art-quiz">Мақала бойынша викторинаны бастау</button>
-        <div class="wax-seal">ШҰБАРТАУ<br>1870</div>
+        <div class="wax-seal">АЯГӨЗ<br>1870</div>
       </div>
     </div>
   </div>
@@ -870,6 +952,25 @@
       <div class="cert-preview" id="cert-preview" style="display:none;">
         <canvas id="cert-canvas" width="1200" height="850"></canvas>
         <div style="margin-top:10px;"><button class="btn-primary" onclick="downloadCert()">Сертификатты жүктеп алу (PNG)</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЖАҢА AYAGOZ MURA #INTRO ЭКРАНЫ -->
+  <div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="intro-inner">
+      <svg class="intro-logo" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" stroke="#d4a359" stroke-width="2" />
+        <polygon class="delay-1" points="60,18 98,60 60,102 22,60" stroke="#f3ecdc" stroke-width="1.6" />
+        <path class="delay-2" d="M36 74 L60 32 L84 74 M45 60 L75 60" stroke="#d4a359" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <circle class="delay-2" cx="60" cy="82" r="4" stroke="#f3ecdc" stroke-width="2" />
+      </svg>
+      <div class="intro-badge">Аягөз өңірінің цифрлық мұрасы</div>
+      <h2 id="intro-title">Ayagoz Mura — Қош келдіңіз!</h2>
+      <p>Бақанас пен Аягөз өңіріндегі киелі мекендерді 3D форматта зерттеңіз: кесене, мешіт, әулеттік қорым және алғашқы жаңашыл мектеп.</p>
+      <div class="intro-actions">
+        <button class="btn-accent" id="intro-start">Экспедицияны бастау</button>
+        <button class="btn-outline" id="intro-explore">Картаны ашу</button>
       </div>
     </div>
   </div>
@@ -1141,7 +1242,7 @@
       currentLang = lang;
       document.getElementById('lang-kk').classList.toggle('active', lang === 'kk');
       document.getElementById('lang-en').classList.toggle('active', lang === 'en');
-      document.getElementById('hdr-title').textContent = lang === 'en' ? 'Shubartau — Bakanas 3D Guide' : 'Шұбартау — Бақанас 3D Гид';
+      document.getElementById('hdr-title').textContent = lang === 'en' ? 'Ayagoz Mura — 3D Guide' : 'Ayagoz Mura — 3D Гид';
       document.getElementById('drawer-label').textContent = lang === 'en' ? '☰ Heritage Sites' : '☰ Тарихи нысандар';
       document.getElementById('btn-article').textContent = lang === 'en' ? 'Article' : 'Мақала';
       document.getElementById('btn-shezhire').textContent = lang === 'en' ? 'Audio Lore' : 'Аудио-шежіре';
@@ -1314,7 +1415,7 @@
     }
     function renderShezhire() {
       const app = shezhireList.filter(i => i.status === 'approved');
-      document.getElementById('sh-approved-list').innerHTML = app.length ? app.map(i => `<div class="audio-card"><span class="place-tag">Шұбартау</span><h4>${i.narrator}</h4><div class="audio-meta">${i.desc || ''}<br>${i.author} • ${i.date}</div></div>`).join('') : `<p style="font-size:13.5px;color:var(--muted);">Әзірге мақұлданған аудио-шежіре жоқ.</p>`;
+      document.getElementById('sh-approved-list').innerHTML = app.length ? app.map(i => `<div class="audio-card"><span class="place-tag">Аягөз</span><h4>${i.narrator}</h4><div class="audio-meta">${i.desc || ''}<br>${i.author} • ${i.date}</div></div>`).join('') : `<p style="font-size:13.5px;color:var(--muted);">Әзірге мақұлданған аудио-шежіре жоқ.</p>`;
     }
     function loginModerator() {
       if (document.getElementById('mod-pass-input').value === MOD_PASS) { isModLogged = true; document.getElementById('mod-login-box').style.display = 'none'; document.getElementById('mod-panel').style.display = 'block'; renderModPanel(); }
@@ -1385,12 +1486,16 @@
       localStorage.setItem('sh_explorers', JSON.stringify(exps));
       document.getElementById('cert-preview').style.display = 'block';
     }
-    function downloadCert() { const a = document.createElement('a'); a.download = 'shubartau-certificate.png'; a.href = document.getElementById('cert-canvas').toDataURL('image/png'); a.click(); }
+    function downloadCert() { const a = document.createElement('a'); a.download = 'ayagoz-mura-certificate.png'; a.href = document.getElementById('cert-canvas').toDataURL('image/png'); a.click(); }
 
+    /* 47 ЕЛДІ МЕКЕН (Қарабұлақ екі рет сақталды) */
     const shVillages = [
-      "Айғыз", "Көксала", "Баршатас", "Бидайық",
-      "Шағырай", "Емелтау", "Жорға", "Қосағаш",
-      "Көктал", "Мәдениет", "Бақанас", "Байқошқар"
+      "Аягөз", "Ақтоғай", "Айғыз", "Көксала", "Баршатас", "Бидайық", "Шағырай", "Емелтау",
+      "Жорға", "Қосағаш", "Көктал", "Мәдениет", "Бақанас", "Байқошқар", "Ақшәулі", "Аққияқ",
+      "Мыңбұлақ", "Сарыарқа", "Тарбағатай", "Мамырсу", "Ақши", "Алтыншоқы", "Тарлаулы", "Ортаарал",
+      "Ақбұлақ", "Қарабұлақ", "Қарауылтөбе", "Кеңес", "Қорық", "Малгелді", "Нарын", "Өркен",
+      "Ақшатау", "Шынқожа", "Қарағаш", "Ай", "Ақтүбек", "Бозай", "Ескене", "Жаңаауыл",
+      "Қарабұлақ", "Қызылқия", "Сарыөлең", "Таңсық", "Шыңғыстау", "Үшбиік", "Көкпекті"
     ];
     (() => {
       const track = document.getElementById('shezhire-track');
@@ -1402,14 +1507,20 @@
     renderCards();
     renderQuizQuestions();
     updateAudioButtonUI();
+
     (() => {
-      const intro = document.createElement('div');
-      intro.className = 'intro';
-      intro.innerHTML = `<div><h2>Шұбартаудың киелі мекендеріне экспедиция</h2><p>Бақанас бойымен төрт тарихи нысанды зерттеңіз: кесене, мешіт, қорым және алғашқы жаңашыл мектеп.</p><button class="btn-accent">Экспедицияны бастау</button><button class="btn-outline">Картаны ашу</button></div>`;
-      document.body.appendChild(intro);
-      const [start, explore] = intro.querySelectorAll('button');
-      start.onclick = () => { startAudioIfNeeded(); intro.remove(); focusPlace(0); map.invalidateSize({ pan: false }); };
-      explore.onclick = () => { startAudioIfNeeded(); intro.remove(); map.invalidateSize({ pan: false }); };
+      const intro = document.getElementById('intro');
+      const startBtn = document.getElementById('intro-start');
+      const exploreBtn = document.getElementById('intro-explore');
+      const closeIntro = (shouldFocus) => {
+        startAudioIfNeeded();
+        intro.classList.add('hide');
+        setTimeout(() => intro.remove(), 460);
+        if (shouldFocus) focusPlace(0);
+        map.invalidateSize({ pan: false });
+      };
+      startBtn.onclick = () => closeIntro(true);
+      exploreBtn.onclick = () => closeIntro(false);
       map.invalidateSize({ pan: false });
       map.fitBounds(routeLine.getBounds(), { padding: [50, 50] });
     })();
