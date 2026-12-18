@@ -881,20 +881,64 @@
     let currentLang = 'kk', isNightTheme = false, isDrawerOpen = false;
     const selfies = [null, null, null, null];
 
-    const places = [
-      { id: 1, name: "Жаманбала Садырбай мазары", nameEn: "Zhamanbala–Sadyrbai Mausoleum", shortDesc: "1860–1870 жж. салынған қос шошақ күмбезді кесене", shortDescEn: "Twin-domed mausoleum built in 1860–1870", lat: 47.479386, lng: 79.034511, model: "sadyrbai_mazar-v1.glb", photo: "sadyrbai.JPG",
-        guides: [{ title: "Тарихы", html: `<p><b>Серікбай қажы 1860–1870 жылдары</b> арнайы кесене тұрғызған.</p>` }],
-        guidesEn: [{ title: "History", html: `<p>Built in <b>1860–1870</b> by Serikbai Qazhy.</p>` }] },
-      { id: 2, name: "Серікбай қажы ашқан Кіндікті мешіті", nameEn: "Kindikti Mosque & Madrasah", shortDesc: "1870 жылы салынған өңірдегі исламдық білім ордасы", shortDescEn: "Islamic educational center founded in 1870", lat: 47.464712, lng: 79.043753, model: "meshit_medresse.glb", photo: "meshit.JPG",
-        guides: [{ title: "Тарихы", html: `<p><b>1870 жылы</b> Бұхарадан мударис Ғалиақпар Мұхаметжанұлын шақыртты.</p>` }],
-        guidesEn: [{ title: "History", html: `<p>Founded in <b>1870</b> with scholar Ghaliakpar Mukhametzhanuly from Bukhara.</p>` }] },
-      { id: 3, name: "Серікбай қажы әулетіне қарасты қорым", nameEn: "Serikbai Qazhy Family Necropolis", shortDesc: "XIX ғ. соңындағы әулеттік пантеон (20–30 жерлеу орны)", shortDescEn: "Late 19th-century family pantheon", lat: 47.463354, lng: 79.045773, model: "qorym-v1.glb", photo: "qorym.JPG",
-        guides: [{ title: "Құлпытас", html: `<p>Өмір сүрген жылдары: <b>1842–1905</b>.</p>` }],
-        guidesEn: [{ title: "Headstone", html: `<p>Lifespan confirmed: <b>1842–1905</b>.</p>` }] },
-      { id: 4, name: "Бақанастағы алғашқы жаңашыл мектеп", nameEn: "First Modern School in Bakanas", shortDesc: "1920 жылы ашылған өңірдегі алғашқы білім ордасы", shortDescEn: "First secular Kazakh school opened in 1920", lat: 47.451535, lng: 79.053514, model: "mektepp-v1.glb", photo: "mektep.JPG",
-        guides: [{ title: "Тарихы", html: `<p><b>1920 жылы</b> ашылған алғашқы жаңаша мектеп.</p>` }],
-        guidesEn: [{ title: "History", html: `<p>Opened in <b>1920</b> by Abylghazy Imanbekuly.</p>` }] }
-    ];
+   const places = [
+  {
+    id: 1, name: "Жаманбала Садырбай мазары", nameEn: "Zhamanbala-Sadyrbai Mausoleum",
+    shortDesc: "1860–1870 жж. салынған қос шошақ күмбезді кесене",
+    shortDescEn: "Twin-domed mausoleum built in 1860–1870",
+    lat: 47.479386, lng: 79.034511, model: "sadyrbai_mazar-v1.glb", photo: "sadyrbai.JPG",
+    guides: [
+      { title: "Тарихы", html: `<p><b>Серікбай қажы 1860–1870 жылдары</b> арнайы кесене тұрғызған.</p><p>Шұбартау өңіріндегі діни-рухани және әулеттік мемориалдық ескерткіштердің бірі ретінде танылады.</p>` },
+      { title: "Сәулеті", html: `<p>Қос шошақ күмбезді композиция мен қоршалған ауласы бар ерекше сәулеттік ескерткіш.</p>` }
+    ],
+    guidesEn: [
+      { title: "History", html: `<p>Built in <b>1860–1870</b> by Serikbai Qazhy.</p><p>Recognized as one of the notable memorial and spiritual landmarks of the Shubartau region.</p>` },
+      { title: "Architecture", html: `<p>Distinctive twin-domed mausoleum complex with an enclosed courtyard.</p>` }
+    ]
+  },
+  {
+    id: 2, name: "Серікбай қажы ашқан Кіндікті мешіті", nameEn: "Kindikti Mosque & Madrasah",
+    shortDesc: "1870 жылы салынған өңірдегі исламдық білім ордасы",
+    shortDescEn: "Islamic educational center founded in 1870",
+    lat: 47.464712, lng: 79.043753, model: "meshit_medresse.glb", photo: "meshit.JPG",
+    guides: [
+      { title: "Тарихы", html: `<p><b>1870 жылы</b> Бұхарадан мударис Ғалиақпар Мұхаметжанұлын шақыртты.</p><p>Бұл мешіт-медресе өңірдегі сауат ашу мен исламдық білім берудің маңызды орталығы болды.</p>` },
+      { title: "Маңызы", html: `<p>Жергілікті жастардың діни әрі рухани білім алуына жол ашқан тарихи орда.</p>` }
+    ],
+    guidesEn: [
+      { title: "History", html: `<p>Founded in <b>1870</b> with scholar Ghaliakpar Mukhametzhanuly invited from Bukhara.</p><p>Served as a key center for literacy and Islamic education in the region.</p>` },
+      { title: "Significance", html: `<p>A historic institution that opened access to spiritual and scholarly learning for local youth.</p>` }
+    ]
+  },
+  {
+    id: 3, name: "Серікбай қажы әулетіне қарасты қорым", nameEn: "Serikbai Qazhy Family Necropolis",
+    shortDesc: "XIX ғ. соңындағы әулеттік пантеон (20-30 жерлеу орны)",
+    shortDescEn: "Late 19th-century family pantheon",
+    lat: 47.463354, lng: 79.045773, model: "qorym-v1.glb", photo: "qorym.JPG",
+    guides: [
+      { title: "Құлпытас", html: `<p>Өмір сүрген жылдары: <b>1842–1905</b>.</p><p>Қорымда XIX ғасырдың соңына тиесілі 20–30 шақты жерлеу орны орналасқан.</p>` },
+      { title: "Ерекшелігі", html: `<p>Әулеттік пантеон ретінде сақталған, жерлеу дәстүрі мен құлпытас мәдениетін зерттеуге құнды дереккөз.</p>` }
+    ],
+    guidesEn: [
+      { title: "Headstone", html: `<p>Lifespan confirmed: <b>1842–1905</b>.</p><p>The necropolis contains roughly 20–30 burial sites dating to the late 19th century.</p>` },
+      { title: "Significance", html: `<p>Preserved as a family pantheon, offering valuable insight into local burial traditions and epigraphy.</p>` }
+    ]
+  },
+  {
+    id: 4, name: "Бақанастағы алғашқы жаңашыл мектеп", nameEn: "First Modern School in Bakanas",
+    shortDesc: "1920 жылы ашылған өңірдегі алғашқы білім ордасы",
+    shortDescEn: "First secular Kazakh school opened in 1920",
+    lat: 47.451535, lng: 79.053514, model: "mektepp-v1.glb", photo: "mektep.JPG",
+    guides: [
+      { title: "Тарихы", html: `<p><b>1920 жылы</b> ашылған өңірдегі алғашқы зайырлы білім ордасы.</p><p>Аймақтағы заманауи мектеп білімінің іргетасын қалаған тарихи ғимарат.</p>` },
+      { title: "Мұрасы", html: `<p>Көптеген жергілікті шәкірттердің сауат ашып, білім жолына түсуіне ықпал еткен.</p>` }
+    ],
+    guidesEn: [
+      { title: "History", html: `<p>Opened in <b>1920</b> as the region's first secular school.</p><p>A historic building that laid the foundation for modern schooling in the area.</p>` },
+      { title: "Legacy", html: `<p>Helped generations of local students gain literacy and pursue further education.</p>` }
+    ]
+  }
+];
 
     const quizData = [
       { q: "1. Серікбай қажының Кіндікті мешіт-медресесін салдырған жылы?", opts: ["1860 жыл", "1870 жыл", "1898 жыл", "1920 жыл"], ans: 1 },
@@ -1072,10 +1116,42 @@
       }
       updateAudioButtonUI();
     }
+    function startWindAmbient() {
+      if (ambientNode) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!window._windCtx) window._windCtx = new Ctx();
+        const ctx = window._windCtx;
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        const buf = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.25;
+        const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+        const filter = ctx.createBiquadFilter(); filter.type = 'bandpass'; filter.frequency.value = 320; filter.Q.value = 1.2;
+        const gain = ctx.createGain(); gain.gain.value = 0.14;
+        src.connect(filter); filter.connect(gain); gain.connect(ctx.destination); src.start();
+        ambientNode = { source: src, ctx: ctx };
+      } catch (e) {}
+    }
+    function stopWindAmbient() {
+      if (!ambientNode) return;
+      try { ambientNode.source.stop(); } catch (e) {}
+      ambientNode = null;
+    }
     function setAmbient(mode) {
       currentAmbient = mode;
-      ['wind', 'off'].forEach(m => document.getElementById(`amb-${m}`).classList.toggle('active', m === mode));
-      if (mode === 'off') { bgMusic.pause(); if (ambientNode) { try { ambientNode.source.stop(); } catch(e){} ambientNode = null; } }
+      ['wind', 'off'].forEach(m => { const el = document.getElementById(`amb-${m}`); if (el) el.classList.toggle('active', m === mode); });
+      if (mode === 'off') {
+        bgMusic.pause();
+        stopWindAmbient();
+      } else {
+        isMuted = false; audioStarted = true;
+        bgMusic.muted = false; bgMusic.volume = 0.4;
+        bgMusic.play().catch(() => {});
+        startWindAmbient();
+        if (typeof updateAudioButtonUI === 'function') updateAudioButtonUI();
+      }
     }
     document.addEventListener('pointerdown', startAudioIfNeeded, { once: true });
 
