@@ -281,7 +281,7 @@
     #photo-view { display: none; width: 100%; height: 100%; align-items: center; justify-content: center; padding: 12px; background: var(--ink); }
     #photo-view img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
     .guide-panel { background: var(--card); padding: 20px; overflow-y: auto; }
-    .guide-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .guide-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .guide-tab { background: none; color: var(--muted); padding: 7px 14px; border-bottom: 3px solid transparent; }
     .guide-tab.active { color: var(--text); border-color: var(--accent); }
     .guide-content h4 { font-size: 19px; margin-bottom: 10px; }
@@ -485,7 +485,7 @@
   <div class="letter-overlay" id="article-modal">
     <div class="parchment">
       <button class="parchment-close" onclick="closeArticle()" id="btn-close-art">Жабу</button>
-            <div id="article-body-kk">
+      <div id="article-body-kk">
         <div class="parchment-stamp">Ғылыми-зерттеу қолжазбасы</div>
         <h2>СЕРІКБАЙ ҚАЖЫНЫҢ АҒАРТУШЫЛЫҚ ҚЫЗМЕТІ ЖӘНЕ АЯГӨЗ ӨҢІРІНДЕГІ ҚАЗАҚ ЖАҢАШЫЛ МЕКТЕПТЕРІНІҢ ҚАЛЫПТАСУЫ</h2>
         <div class="parchment-meta">Авторы: <b>Нұртөлеуов Сұлтанбейбарыс Талғатұлы</b></div>
@@ -644,8 +644,7 @@
         <p>Nurtoleuov Sultanbeibarys – Master’s degree student in the educational program 7M01601 “History”, Junior Researcher at the Scientific Center for History and Archaeology. Shakarim University. Kazakhstan/Semey. E-mail: nurtoleuovsultan@gmail.com https://orcid.org/0009-0002-5217-2165</p>
       </div>
 
-      <!-- ТОЛЫҚ САУАТТЫ АҒЫЛШЫНША МӘТІН -->
-            <div id="article-body-en" style="display:none;">
+      <div id="article-body-en" style="display:none;">
         <div class="parchment-stamp">Scholarly Research Manuscript</div>
         <h2>THE ENLIGHTENMENT ACTIVITY OF SERIKBAI QAZHY AND THE FORMATION OF MODERN KAZAKH SCHOOLS IN THE AYAGOZ REGION</h2>
         <div class="parchment-meta">Author: <b>Sultanbeibarys Talgatuly Nurtoleuov</b></div>
@@ -881,64 +880,147 @@
     let currentLang = 'kk', isNightTheme = false, isDrawerOpen = false;
     const selfies = [null, null, null, null];
 
-   const places = [
-  {
-    id: 1, name: "Жаманбала Садырбай мазары", nameEn: "Zhamanbala-Sadyrbai Mausoleum",
-    shortDesc: "1860–1870 жж. салынған қос шошақ күмбезді кесене",
-    shortDescEn: "Twin-domed mausoleum built in 1860–1870",
-    lat: 47.479386, lng: 79.034511, model: "sadyrbai_mazar-v1.glb", photo: "sadyrbai.JPG",
-    guides: [
-      { title: "Тарихы", html: `<p><b>Серікбай қажы 1860–1870 жылдары</b> арнайы кесене тұрғызған.</p><p>Шұбартау өңіріндегі діни-рухани және әулеттік мемориалдық ескерткіштердің бірі ретінде танылады.</p>` },
-      { title: "Сәулеті", html: `<p>Қос шошақ күмбезді композиция мен қоршалған ауласы бар ерекше сәулеттік ескерткіш.</p>` }
-    ],
-    guidesEn: [
-      { title: "History", html: `<p>Built in <b>1860–1870</b> by Serikbai Qazhy.</p><p>Recognized as one of the notable memorial and spiritual landmarks of the Shubartau region.</p>` },
-      { title: "Architecture", html: `<p>Distinctive twin-domed mausoleum complex with an enclosed courtyard.</p>` }
-    ]
-  },
-  {
-    id: 2, name: "Серікбай қажы ашқан Кіндікті мешіті", nameEn: "Kindikti Mosque & Madrasah",
-    shortDesc: "1870 жылы салынған өңірдегі исламдық білім ордасы",
-    shortDescEn: "Islamic educational center founded in 1870",
-    lat: 47.464712, lng: 79.043753, model: "meshit_medresse.glb", photo: "meshit.JPG",
-    guides: [
-      { title: "Тарихы", html: `<p><b>1870 жылы</b> Бұхарадан мударис Ғалиақпар Мұхаметжанұлын шақыртты.</p><p>Бұл мешіт-медресе өңірдегі сауат ашу мен исламдық білім берудің маңызды орталығы болды.</p>` },
-      { title: "Маңызы", html: `<p>Жергілікті жастардың діни әрі рухани білім алуына жол ашқан тарихи орда.</p>` }
-    ],
-    guidesEn: [
-      { title: "History", html: `<p>Founded in <b>1870</b> with scholar Ghaliakpar Mukhametzhanuly invited from Bukhara.</p><p>Served as a key center for literacy and Islamic education in the region.</p>` },
-      { title: "Significance", html: `<p>A historic institution that opened access to spiritual and scholarly learning for local youth.</p>` }
-    ]
-  },
-  {
-    id: 3, name: "Серікбай қажы әулетіне қарасты қорым", nameEn: "Serikbai Qazhy Family Necropolis",
-    shortDesc: "XIX ғ. соңындағы әулеттік пантеон (20-30 жерлеу орны)",
-    shortDescEn: "Late 19th-century family pantheon",
-    lat: 47.463354, lng: 79.045773, model: "qorym-v1.glb", photo: "qorym.JPG",
-    guides: [
-      { title: "Құлпытас", html: `<p>Өмір сүрген жылдары: <b>1842–1905</b>.</p><p>Қорымда XIX ғасырдың соңына тиесілі 20–30 шақты жерлеу орны орналасқан.</p>` },
-      { title: "Ерекшелігі", html: `<p>Әулеттік пантеон ретінде сақталған, жерлеу дәстүрі мен құлпытас мәдениетін зерттеуге құнды дереккөз.</p>` }
-    ],
-    guidesEn: [
-      { title: "Headstone", html: `<p>Lifespan confirmed: <b>1842–1905</b>.</p><p>The necropolis contains roughly 20–30 burial sites dating to the late 19th century.</p>` },
-      { title: "Significance", html: `<p>Preserved as a family pantheon, offering valuable insight into local burial traditions and epigraphy.</p>` }
-    ]
-  },
-  {
-    id: 4, name: "Бақанастағы алғашқы жаңашыл мектеп", nameEn: "First Modern School in Bakanas",
-    shortDesc: "1920 жылы ашылған өңірдегі алғашқы білім ордасы",
-    shortDescEn: "First secular Kazakh school opened in 1920",
-    lat: 47.451535, lng: 79.053514, model: "mektepp-v1.glb", photo: "mektep.JPG",
-    guides: [
-      { title: "Тарихы", html: `<p><b>1920 жылы</b> ашылған өңірдегі алғашқы зайырлы білім ордасы.</p><p>Аймақтағы заманауи мектеп білімінің іргетасын қалаған тарихи ғимарат.</p>` },
-      { title: "Мұрасы", html: `<p>Көптеген жергілікті шәкірттердің сауат ашып, білім жолына түсуіне ықпал еткен.</p>` }
-    ],
-    guidesEn: [
-      { title: "History", html: `<p>Opened in <b>1920</b> as the region's first secular school.</p><p>A historic building that laid the foundation for modern schooling in the area.</p>` },
-      { title: "Legacy", html: `<p>Helped generations of local students gain literacy and pursue further education.</p>` }
-    ]
-  }
-];
+    const places = [
+      {
+        id: 1,
+        name: "Жаманбала Садырбай мазары",
+        nameEn: "Zhamanbala-Sadyrbai Mausoleum",
+        shortDesc: "1860-1870 жж. салынған қос шошақ күмбезді кесене",
+        shortDescEn: "Twin-domed mausoleum built in 1860-1870",
+        lat: 47.479386,
+        lng: 79.034511,
+        model: "sadyrbai_mazar-v1.glb",
+        photo: "sadyrbai.JPG",
+        guides: [
+          {
+            title: "Тарихы",
+            html: `<p>Жаманбала мен Садырбайдың есімдері XIX ғасырдағы қазақ ауыз әдебиетінің маңызды ескерткіштерінің бірі – Әріп Тәңірбергенұлының нұсқасындағы «Біржан мен Сара айтысында» да кездеседі:</p>
+<p style="font-style:italic; padding-left:12px; border-left:2px solid var(--accent,#9a6b32);">
+Садырбай, Жаманбала, Арқабайым,<br>
+Төлемген екі енені марқадайын,<br>
+Есілге, Едіреймен қамалған қу,<br>
+Көкмайса жерің бар ма Арқадайын (Әлбеков, 2013: 183).
+</p>
+<p>Айтыста Найман ішіндегі ықпалды тұлғалардың қатарында Жаманбала мен Садырбайдың аталуы олардың өз дәуірінде өңірге кеңінен танылған беделді адамдар болғанын көрсетеді. Бұл дерек шежірелік мәліметтерді толықтыра отырып, Серікбай қажы қалыптасқан әулеттің жергілікті қоғамдағы әлеуметтік беделін айғақтайды.</p>
+<p>Жаманбала мен Садырбай ХІХ ғасырдың ортасында дүниеден озады. Серікбай қажы <b>1860-1870 жылдары</b> Жаманбала мен Садырбайға арнайы кесене тұрғызған. Кесене Кіндікті төбесінен шамамен екі шақырым солтүстік-батысқа қарай, Бақанас өзенінің жағасында орналасқан.</p>`
+          },
+          {
+            title: "Сәулеті мен орналасуы",
+            html: `<p>Нысанның архитектуралық ерекшеліктері мен орналасқан жері назар аудартады. Кесене өзенге жақын салынғанымен, табиғи бедерінің ерекшелігіне байланысты оның айналасына су жиналмайды. Бұл құрылыс орнының алдын ала ойластырылып таңдалғанын аңғартады.</p>
+<p>Жергілікті тұрғындардан жазылып алынған ауызша мәліметтерге сәйкес, Садырбай қайтыс болар алдында жерленетін орнын алдын ала көрсетіп кеткен.</p>
+<p>Қазіргі уақытта кесене маңы өңірдің дәстүрлі қорымдарының біріне айналған. Далалық бақылау нәтижесінде оның айналасында <b>шамамен жетпіске жуық жерлеу орны</b> анықталды. Бұл жағдай кесененің тек әулеттік ескерткіш қана емес, жергілікті қауым үшін қасиетті тарихи-мәдени кеңістік ретінде қалыптасқанын көрсетеді.</p>`
+          }
+        ],
+        guidesEn: [
+          {
+            title: "History",
+            html: `<p>Zhamanbala and Sadyrbai are mentioned in one of the major monuments of 19th-century Kazakh oral literature — the <i>Birzhan and Sara Aitys</i> (Arip Tanirbergenuly version, Albekov, 2013: 183).</p>
+<p>Their mention among influential Naiman figures confirms the high social standing of Serikbai Qazhy’s lineage. Both passed away in the mid-19th century, and in <b>1860-1870</b> Serikbai Qazhy built this special mausoleum about two kilometers northwest of Kindikti Hill, on the bank of the Bakanas River.</p>`
+          },
+          {
+            title: "Architecture",
+            html: `<p>Although located near the river, water does not accumulate around the mausoleum due to the natural terrain — showing deliberate site selection. According to local oral accounts, Sadyrbai indicated his burial spot before his death.</p>
+<p>Field observation recorded around <b>70 burial sites</b> surrounding the mausoleum, confirming its status as a sacred historical and cultural space for the local community.</p>`
+          }
+        ]
+      },
+      {
+        id: 2,
+        name: "Серікбай қажы ашқан Кіндікті мешіті",
+        nameEn: "Kindikti Mosque & Madrasah",
+        shortDesc: "1870 жылы салынған өңірдегі исламдық білім ордасы",
+        shortDescEn: "Islamic educational center founded in 1870",
+        lat: 47.464712,
+        lng: 79.043753,
+        model: "meshit_medresse.glb",
+        photo: "meshit.JPG",
+        guides: [
+          {
+            title: "Тарихы",
+            html: `<p>XIX ғасырдың екінші жартысында Жаманбала мен Садырбайдың қайтыс болуынан кейін Серікбай қажы әулеттің ғана емес, Семіз-Найман ішіндегі қоғамдық істердің де негізгі ұйымдастырушысына айналды. Оның қызметі әкімшілік басқарумен шектелмей, діни-ағартушылық бағытта да жалғасын тапты.</p>
+<p>Осы мақсатта <b>1870 жылы</b> өзінің Кіндікті қыстауында мешіт пен медресе салдырып, өңірдегі исламдық білім беру жүйесінің дамуына негіз қалады.</p>`
+          },
+          {
+            title: "Мударис пен маңызы",
+            html: `<p>1870 жылы Кіндікті қыстауында жаңадан ашылған мешіт-медресеге Серікбай қажы дәстүрлі исламдық білім беру орталығы саналатын Бұхарадан қожа әулетінің өкілі, білікті мударис <b>Ғалиақпар Мұхаметжанұлын</b> арнайы шақыртты (Кәрібаев, 2013: 41).</p>
+<p>Бұл таңдау медреседе жоғары деңгейдегі діни білім беруді ұйымдастыруға ұмтылысты ғана емес, сонымен қатар Аягөз өңірінің Орта Азиядағы исламдық ғылыми орталықтармен тығыз рухани және интеллектуалдық байланыста болғанын көрсетеді.</p>
+<p>Ғалиақпардың келуімен Кіндікті медресесі тұрақты түрде шәкірт қабылдап, өңірдегі исламдық білім беру жүйесінің маңызды орталықтарының біріне айналды. Жергілікті халық бұл тарихи нысанды <b>«Қажы мешіті»</b> немесе <b>«Кіндікті мешіті»</b> деп атайды.</p>`
+          }
+        ],
+        guidesEn: [
+          {
+            title: "History",
+            html: `<p>After the passing of Zhamanbala and Sadyrbai in the second half of the 19th century, Serikbai Qazhy became the central organizer of public affairs among the Semiz-Naiman. In <b>1870</b>, he built a mosque and madrasah at his Kindikti winter settlement.</p>`
+          },
+          {
+            title: "Scholarship",
+            html: `<p>He invited qualified mudarris <b>Ghaliakpar Mukhametzhanuly</b> from Bukhara (Karibayev, 2013: 41), reflecting close spiritual and intellectual ties between the Ayagoz region and Central Asian centers of Islamic scholarship. Locals call this landmark <b>“Qazhy Mosque”</b> or <b>“Kindikti Mosque.”</b></p>`
+          }
+        ]
+      },
+      {
+        id: 3,
+        name: "Серікбай қажы әулетіне қарасты қорым",
+        nameEn: "Serikbai Qazhy Family Necropolis",
+        shortDesc: "XIX ғ. соңындағы әулеттік пантеон (20-30 жерлеу орны)",
+        shortDescEn: "Late 19th-century family pantheon",
+        lat: 47.463354,
+        lng: 79.045773,
+        model: "qorym-v1.glb",
+        photo: "qorym.JPG",
+        guides: [
+          {
+            title: "Серікбай қажы билігі",
+            html: `<p><b>1898 жылы</b> Ақшатаудағы Көшбике қонысында өткен Қоңыркөкше болысының сайлауы кезінде Абайға қарсы жасалған күш көрсету оқиғасынан кейін кінәлілерге билік айтып, құн кескен беделді билердің қатарында Серікбай қажы да болған.</p>
+<p>Осы оқиғаға қатысты деректерде ақын Уәйістің Абайды денесімен жауып қорғағаны, ал Серікбай қажының дау-жанжалдың құқықтық тұрғыдан шешілуіне қатысқаны баяндалады (Әлбеков, 2013: 183).</p>
+<p style="font-style:italic; padding-left:12px; border-left:2px solid var(--accent,#9a6b32);">
+«Абайдың қасына айттың әділ билік,<br>
+Қажеке, бір ісің жоқ бұған жетер...»
+</p>`
+          },
+          {
+            title: "Қорым сипаттамасы",
+            html: `<p>Далалық зерттеу барысында Серікбай қажы әулетіне тиесілі қорым анықталды. Қорым Серікбай қажы салдырған мешіт-медресе орналасқан Кіндікті төбесінің оңтүстік беткейінде орналасқан.</p>
+<p>Зерттеу барысында қорым аумағында Серікбай қажы әулетіне жататын <b>шамамен 20-30 жерлеу орны</b> тіркелді. Қорымның орналасуы мен жерлеулердің шоғырлануы бұл аумақтың әулеттік пантеон қызметін атқарғанын көрсетеді.</p>`
+          }
+        ],
+        guidesEn: [
+          {
+            title: "Historical Context",
+            html: `<p>In <b>1898</b>, following the incident against Abai at the Konyrkokshe volost election in Koshbike (Akshatau), Serikbai Qazhy was among the respected biys who delivered a fair legal ruling (Albekov, 2013: 183). Poet Uais immortalized his just verdict in verse.</p>`
+          },
+          {
+            title: "Necropolis",
+            html: `<p>Located on the southern slope of Kindikti Hill near the mosque-madrasah, field research documented <b>20-30 burial sites</b> belonging to Serikbai Qazhy’s lineage, serving as a family pantheon.</p>`
+          }
+        ]
+      },
+      {
+        id: 4,
+        name: "Бақанастағы алғашқы жаңашыл мектеп",
+        nameEn: "First Modern School in Bakanas",
+        shortDesc: "1920 жылы ашылған өңірдегі алғашқы білім ордасы",
+        shortDescEn: "First secular Kazakh school opened in 1920",
+        lat: 47.451535,
+        lng: 79.053514,
+        model: "mektepp-v1.glb",
+        photo: "mektep.JPG",
+        guides: [
+          {
+            title: "Тарихы",
+            html: `<p>Бұл мектептің негізін <b>1920 жылы</b> қазақтың ерте оянған ұлдары білім алған «Ғалия» медресесінің түлегі, Алаш мектебінің мұғалімі <b>Әбілғазы Иманбеков</b> пен жергілікті мұғалімдер <b>Нұрмади Жиылысов</b> және <b>Шериаздан Сәметов</b> ашқан.</p>
+<p>Бұл мектепте Бақанас өңірінің мақтанышы <b>Сәкен Нұғыманов</b> пен <b>Тілеуқажы Шойынбаев</b> білім алған.</p>`
+          }
+        ],
+        guidesEn: [
+          {
+            title: "History",
+            html: `<p>Founded in <b>1920</b> by Galiya madrasah graduate and Alash-era teacher <b>Abilgazy Imanbekov</b>, together with local educators <b>Nurmadi Zhylisov</b> and <b>Sheriazdan Sametov</b>.</p>
+<p>Notable alumni from the Bakanas region include <b>Saken Nugymanov</b> and <b>Tileukazhy Shoyynbayev</b>.</p>`
+          }
+        ]
+      }
+    ];
 
     const quizData = [
       { q: "1. Серікбай қажының Кіндікті мешіт-медресесін салдырған жылы?", opts: ["1860 жыл", "1870 жыл", "1898 жыл", "1920 жыл"], ans: 1 },
@@ -1112,7 +1194,7 @@
         isMuted = false; audioStarted = true; bgMusic.volume = 0.4; bgMusic.play().catch(() => {});
       } else {
         isMuted = !isMuted; bgMusic.muted = isMuted;
-        if (!isMuted && bgMusic.paused) bgMusic.play().catch(() => {});
+        if (!isMuted && bgMusic.paused && currentAmbient === 'kui') bgMusic.play().catch(() => {});
       }
       updateAudioButtonUI();
     }
@@ -1129,7 +1211,7 @@
         for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.25;
         const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
         const filter = ctx.createBiquadFilter(); filter.type = 'bandpass'; filter.frequency.value = 320; filter.Q.value = 1.2;
-        const gain = ctx.createGain(); gain.gain.value = 0.14;
+        const gain = ctx.createGain(); gain.gain.value = 0.3;
         src.connect(filter); filter.connect(gain); gain.connect(ctx.destination); src.start();
         ambientNode = { source: src, ctx: ctx };
       } catch (e) {}
@@ -1141,17 +1223,18 @@
     }
     function setAmbient(mode) {
       currentAmbient = mode;
-      ['wind', 'off'].forEach(m => { const el = document.getElementById(`amb-${m}`); if (el) el.classList.toggle('active', m === mode); });
+      ['wind', 'off'].forEach(m => {
+        const el = document.getElementById(`amb-${m}`);
+        if (el) el.classList.toggle('active', m === mode);
+      });
       if (mode === 'off') {
         bgMusic.pause();
         stopWindAmbient();
-      } else {
-        isMuted = false; audioStarted = true;
-        bgMusic.muted = false; bgMusic.volume = 0.4;
-        bgMusic.play().catch(() => {});
+      } else if (mode === 'wind') {
+        bgMusic.pause();
         startWindAmbient();
-        if (typeof updateAudioButtonUI === 'function') updateAudioButtonUI();
       }
+      if (typeof updateAudioButtonUI === 'function') updateAudioButtonUI();
     }
     document.addEventListener('pointerdown', startAudioIfNeeded, { once: true });
 
