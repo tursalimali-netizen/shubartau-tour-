@@ -1,16 +1,25 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Old+Turkic&display=swap');
 
 :root {
+  /* Біртұтас алтын шкала (Ayagoz Mura логотипімен үйлесім) */
+  --gold-hair: rgba(201, 164, 98, 0.28);
+  --gold-line: rgba(217, 179, 108, 0.48);
+  --gold-border: #c9a462;
+  --gold-accent: #d9b36c;
+  --gold-bright: #e6c27a;
+  --gold-glow: rgba(217, 179, 108, 0.22);
+
   --rock: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27300%27%20fill%3D%27none%27%20stroke%3D%27%23a98a55%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20opacity%3D%27.18%27%3E%3Cpath%20d%3D%27M30%2070h50l14-18M30%2070l-8%2020M42%2070l-3%2022M68%2070l3%2022M80%2070l8%2020M94%2052l12%204M94%2052C90%2020%2055%2018%2048%2040M94%2052C98%2028%2080%2022%2070%2030M30%2070l-9-10%27/%3E%3Ccircle%20cx%3D%27215%27%20cy%3D%2775%27%20r%3D%2714%27/%3E%3Cpath%20d%3D%27M215%2045v-10M237%2055l8-8M247%2075h11M193%2055l-8-8M183%2075h-11M215%2089v45M190%20108l25-8%2025%208M215%20134l-18%2028M215%20134l18%2028%27/%3E%3Cpath%20d%3D%27M60%20225h60l16-20%2014%205M60%20225l-12%2025M75%20225l-4%2027M108%20225l5%2027M120%20225l14%2022M60%20225l-16%208M92%20225v-30M92%20195l-14%2014M92%20202l30-22%27/%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%27186%27%20r%3D%277%27/%3E%3Cpath%20d%3D%27M215%20235c-25%200-25-35%200-30s15%2030%200%2020M215%20235c-25%200-25-35%200-30s-15%2030%200%2020M215%20235v30%27/%3E%3C/svg%3E");
 }
 
+/* Жоғарғы панель және навигация */
 header {
   z-index: 1100;
   height: 64px;
   flex-wrap: nowrap;
   padding: 0 14px;
   background: var(--ink);
-  border-bottom: 2px solid #c9a462;
+  border-bottom: 1.5px solid var(--gold-border);
 }
 
 .header-title { min-width: 0; }
@@ -23,18 +32,20 @@ header {
   flex: none !important;
   min-height: 38px;
   padding: 6px 10px;
-  border-color: #c9a462;
+  border: 1px solid var(--gold-line);
   color: #f3ecdc;
 }
+#audio-toggle:hover, #audio-toggle:focus-visible { border-color: var(--gold-bright); }
 
 #menu-btn {
   background: transparent;
   color: #f3ecdc;
-  border: 1px solid #c9a462;
+  border: 1px solid var(--gold-line);
   min-height: 38px;
   padding: 6px 12px;
   flex: none !important;
 }
+#menu-btn:hover, #menu-btn:focus-visible { border-color: var(--gold-bright); }
 
 #tools {
   display: none;
@@ -46,12 +57,13 @@ header {
   gap: 8px;
   flex-direction: column;
   background: var(--ink) var(--rock);
-  border: 1px solid #c9a462;
+  border: 1px solid var(--gold-line);
   border-radius: 12px;
   box-shadow: 0 16px 40px #0008;
 }
 #tools.open { display: flex; }
-#tools button { justify-content: center; min-height: 40px; flex: none; }
+#tools button { justify-content: center; min-height: 40px; flex: none; border: 1px solid var(--gold-hair); }
+#tools button:hover { border-color: var(--gold-accent); }
 #tools .lang-switch { display: flex; }
 #tools .lang-switch button { flex: 1; }
 
@@ -64,15 +76,58 @@ header {
   text-align: center;
   font-weight: 500;
 }
-#nav button:hover { color: #d9b36c !important; }
+#nav button:hover { color: var(--gold-accent) !important; }
 
-#map { top: 64px; }
+/* Шежіре жүгіртпе жолағы мен карта рамкасы */
+.shezhire-ticker, #shezhire-bar, .ticker-bar {
+  border-bottom: 1.5px solid var(--gold-line) !important;
+}
+
+#map {
+  top: 64px;
+  border: 1px solid var(--gold-line);
+}
+.leaflet-control-layers,
+.leaflet-bar {
+  border: 1px solid var(--gold-line) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+}
+.leaflet-bar a {
+  border-bottom-color: var(--gold-hair) !important;
+}
+
+/* Панельдер, карточкалар, модальдар */
 .bottom-sheet, .quiz-box, .shezhire-box, .guide-panel { background-image: var(--rock); }
+.guide-panel { border: 1px solid var(--gold-line); }
 .intro { background: var(--rock), var(--ink); }
-.modal-header { background: var(--ink); border-bottom: 2px solid #c9a462; }
-.quiz-box, .shezhire-box { border-radius: 16px; border-top: 6px solid var(--ink); }
-.place-card, .credits-box, .q-item, .audio-card { border-radius: 12px; }
-.toast { top: 74px; }
+.modal-header { background: var(--ink); border-bottom: 1.5px solid var(--gold-border); }
+.modal-content, .modal-box { border: 1px solid var(--gold-line); }
+.quiz-box, .shezhire-box {
+  border-radius: 16px;
+  border: 1px solid var(--gold-line);
+  border-top: 4px solid var(--gold-border);
+}
+.place-card, .credits-box, .q-item, .audio-card {
+  border-radius: 12px;
+  border: 1px solid var(--gold-hair);
+}
+.place-card:hover, .audio-card:hover, .q-item:hover {
+  border-color: var(--gold-line);
+}
+
+/* Форма элементтері мен хабарламалар */
+input, select, textarea {
+  border-color: var(--gold-hair);
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--gold-accent) !important;
+  box-shadow: 0 0 0 2px var(--gold-glow);
+  outline: none;
+}
+.toast {
+  top: 74px;
+  border: 1px solid var(--gold-line);
+}
 
 @media (max-width: 759px) {
   body, html {
@@ -92,7 +147,7 @@ header {
     gap: 6px;
     padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
     background: var(--ink);
-    border-top: 1.5px solid #c9a462;
+    border-top: 1.5px solid var(--gold-border);
   }
 
   #nav button {
@@ -106,13 +161,13 @@ header {
     line-height: 1.15;
     white-space: nowrap;
     border-radius: 999px !important;
-    border: 1px solid rgba(217, 179, 108, 0.75) !important;
+    border: 1px solid var(--gold-line) !important;
     background: rgba(217, 179, 108, 0.06) !important;
     color: #f3ecdc !important;
   }
   #nav button:active {
     background: rgba(217, 179, 108, 0.22) !important;
-    border-color: #e6c27a !important;
+    border-color: var(--gold-bright) !important;
   }
 
   /* Карта толық көрінеді, төменгі панельге тиіспейді */
@@ -123,6 +178,8 @@ header {
     right: 0 !important;
     bottom: 50px !important;
     height: auto !important;
+    border-left: 0;
+    border-right: 0;
   }
 
   /* Нысан карточкалары өз орнында тұрады */
@@ -140,7 +197,8 @@ header {
   .place-card {
     min-width: 235px;
     padding: 9px 11px;
-    border-top-width: 3px;
+    border: 1px solid var(--gold-line);
+    border-top: 3px solid var(--gold-border);
     border-radius: 12px;
     scroll-snap-align: center;
   }
@@ -153,9 +211,14 @@ header {
     text-overflow: ellipsis;
   }
   .place-badge { font-size: 10.5px; margin-bottom: 2px; }
-  .card-actions button { min-height: 32px; padding: 4px 7px; font-size: 11px; }
+  .card-actions button {
+    min-height: 32px;
+    padding: 4px 7px;
+    font-size: 11px;
+    border: 1px solid var(--gold-hair);
+  }
 
-  /* Авторлар блогы: төменге түскенде #nav панелінің астынан ашылатын таза блок */
+  /* Авторлар блогы */
   .credits-box {
     position: relative;
     z-index: 1095;
@@ -166,8 +229,8 @@ header {
     padding: 10px 12px;
     gap: 6px;
     border-radius: 12px;
-    border: 1px solid rgba(217, 179, 108, 0.7);
-    border-top: 2px solid #d9b36c;
+    border: 1px solid var(--gold-line);
+    border-top: 2px solid var(--gold-accent);
     background: var(--ink) var(--rock);
     color: #f3ecdc;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -176,20 +239,19 @@ header {
     padding: 4px 8px;
     gap: 8px;
     border-radius: 9px;
-    border: 1px solid rgba(217, 179, 108, 0.45);
+    border: 1px solid var(--gold-hair);
     background: rgba(255, 255, 255, 0.03);
     color: #f3ecdc;
   }
   .credit-avatar {
     width: 26px;
     height: 26px;
-    border-width: 1px;
-    border-color: #d9b36c;
+    border: 1px solid var(--gold-accent);
   }
   .credit-role {
     font-size: 8.5px;
     letter-spacing: 0.4px;
-    color: #d9b36c;
+    color: var(--gold-accent);
   }
   .credit-name {
     font-size: 10.5px;
@@ -207,7 +269,7 @@ header {
     font-size: 9.5px;
     line-height: 1.4;
     color: var(--sand);
-    border-top: 1px dashed rgba(217, 179, 108, 0.35);
+    border-top: 1px dashed var(--gold-hair);
     padding-top: 6px;
     white-space: normal;
   }
@@ -216,8 +278,8 @@ header {
   .modal-header h2 { width: 100%; font-size: 14px; }
   .quiz-overlay, .letter-overlay { padding: 8px; }
   .quiz-box, .shezhire-box { padding: 14px; }
-  .quiz-tabs { flex-wrap: nowrap; overflow-x: auto; }
-  .quiz-tab { flex: none; }
+  .quiz-tabs { flex-wrap: nowrap; overflow-x: auto; border-bottom: 1px solid var(--gold-hair); }
+  .quiz-tab { flex: none; border: 1px solid var(--gold-hair); }
   .parchment p { text-align: left; }
   input, select, textarea { font-size: 16px !important; }
   #audio-label { display: none; }
